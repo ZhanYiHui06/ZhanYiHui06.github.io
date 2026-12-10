@@ -410,8 +410,8 @@ em { font-style: normal; color: var(--ink); }
 .view-num > span { display: block; }
 .view-text { display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px; }
 .view-title { font: 400 20px/1.2 var(--serif); letter-spacing: 0.08em; }
-.view-meta, .view-camera { font: 11px/1.4 var(--mono); letter-spacing: 0.1em; color: var(--dim); }
-.view-meta:empty, .view-camera:empty { display: none; }
+.view-meta, .view-camera, .view-exposure { font: 11px/1.4 var(--mono); letter-spacing: 0.1em; color: var(--dim); }
+.view-meta:empty, .view-camera:empty, .view-exposure:empty { display: none; }
 
 .view-strip {
   position: absolute;

@@ -30,6 +30,11 @@ const schema = z.object({
         place: optionalText,
         date: optionalText,
         camera: optionalText,
+        lens: optionalText,
+        focal: optionalText,
+        aperture: optionalText,
+        shutter: optionalText,
+        iso: optionalText,
         alt: optionalText,
         credit: optionalText,
         source: optionalText,
@@ -54,6 +59,13 @@ export interface Photo {
   place: string;
   date: string;
   camera: string;
+  lens: string;
+  focal: string;
+  aperture: string;
+  shutter: string;
+  iso: string;
+  gear: string; // "camera · lens", shown under the enlarged photo
+  exposure: string; // "focal · aperture · shutter · ISO"
   alt: string;
   credit: string;
   source: string;
@@ -88,9 +100,12 @@ async function build(entry: z.infer<typeof schema>["photos"][number], index: num
     img.clone().resize(24).webp({ quality: 40 }).toBuffer(),
   ]);
 
+  const iso = entry.iso && !/^iso/i.test(entry.iso) ? `ISO ${entry.iso}` : entry.iso;
   return {
     index: index + 1,
     ...entry,
+    gear: [entry.camera, entry.lens].filter(Boolean).join(" · "),
+    exposure: [entry.focal, entry.aperture, entry.shutter, iso].filter(Boolean).join(" · "),
     width: meta.width,
     height: meta.height,
     avif: avif.srcSet.attribute,
