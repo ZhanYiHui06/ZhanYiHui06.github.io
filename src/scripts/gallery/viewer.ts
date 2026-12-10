@@ -10,6 +10,7 @@ interface Item {
   caption: string;
   gear: string;
   exposure: string;
+  thumb: string;
   alt: string;
   width: number;
   height: number;
@@ -21,7 +22,7 @@ interface Item {
 
 const OPEN: SpringParams = { stiffness: 150, damping: 20 };
 const CLOSE: SpringParams = { stiffness: 220, damping: 28 };
-const WIPE: SpringParams = { stiffness: 70, damping: 17 };
+const WIPE: SpringParams = { stiffness: 110, damping: 21 };
 const BACK: SpringParams = { stiffness: 300, damping: 26 };
 const QUICK: SpringParams = { stiffness: 500, damping: 46 };
 
@@ -89,18 +90,21 @@ function load(f: number, i: number, from?: HTMLElement | null) {
   const thumbImg = from?.querySelector("img");
   const usesAvif = /\.avif(\?|$)/.test(thumbImg?.currentSrc ?? "") || supportsAvif;
   frame.style.setProperty("--tone", item.color);
-  low.src = thumbImg?.currentSrc || item.blur;
+  // the wall tile when opening from it, else the strip thumbnail (already loaded),
+  // so the frame never sits on the 24px blur while the full photo arrives
+  low.src = thumbImg?.currentSrc || item.thumb || item.blur;
   hi.classList.remove("is-loaded");
   hi.onload = () => hi.classList.add("is-loaded");
   hi.sizes = `${Math.ceil(boxes[f].width)}px`;
   hi.srcset = usesAvif ? item.avif : item.webp;
   hi.alt = item.alt;
   if (hi.complete && hi.naturalWidth) hi.classList.add("is-loaded");
-  for (const j of [i - 1, i + 1]) {
-    const nb = items[(j + items.length) % items.length];
+  for (const j of [i - 1, i + 1, i + 2]) {
+    const k = (j + items.length) % items.length;
     const pre = new Image();
-    pre.sizes = hi.sizes;
-    pre.srcset = usesAvif ? nb.avif : nb.webp;
+    // size for the neighbour's own box: a landscape photo needs a wider file than a portrait one
+    pre.sizes = `${Math.ceil(restBox(k).width)}px`;
+    pre.srcset = usesAvif ? items[k].avif : items[k].webp;
   }
 }
 
@@ -213,6 +217,7 @@ export async function open(i: number, from: HTMLElement | null, instant = false)
 
 export async function close() {
   if (!isOpen) return;
+  wipe?.();
   running?.stop();
   busy = true;
   view.classList.remove("is-ui");
@@ -250,8 +255,13 @@ export async function close() {
 
 let current: T = { ...REST }; // live transform of the front frame (drags)
 
+// the wipe in progress, so a new click can jump it to its end instead of being ignored
+let wipe: (() => void) | null = null;
+
 async function go(to: number, dir: 1 | -1) {
-  if (!isOpen || busy || to === index) return;
+  if (!isOpen || to === index) return;
+  wipe?.();
+  if (busy) return;
   busy = true;
   running?.stop();
   const out = front;
@@ -278,23 +288,35 @@ async function go(to: number, dir: 1 | -1) {
     });
   } else {
     // the new photo is uncovered from the side it comes from, settling from a slight zoom,
-    // while the old one drifts the other way and dims
+    // while the old one drifts the other way and is gone before the wipe ends, so two
+    // photos of different shapes never sit side by side
     const drift = Math.min(window.innerWidth * 0.08, 90);
     running = spring(0, 1, WIPE, (p) => {
       const q = Math.max(0, Math.min(p, 1));
       const edge = `${((1 - q) * 100).toFixed(2)}%`;
       incoming.style.clipPath = dir > 0 ? `inset(0 0 0 ${edge})` : `inset(0 ${edge} 0 0)`;
       incoming.style.setProperty("--zoom", (1.14 - 0.14 * p).toFixed(4));
-      apply(out, { x: from.x - dir * drift * p, y: from.y, s: from.s }, 1 - q * 0.75);
+      apply(out, { x: from.x - dir * drift * p, y: from.y, s: from.s }, Math.max(0, 1 - q / 0.55));
     });
   }
-  await running.done;
-  incoming.style.clipPath = "";
-  incoming.style.removeProperty("--zoom");
-  frames[out].style.visibility = "hidden";
-  front = inn;
-  current = { ...REST };
-  busy = false;
+  const anim = running;
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    wipe = null;
+    anim.stop();
+    incoming.style.clipPath = "";
+    incoming.style.removeProperty("--zoom");
+    apply(inn, REST, 1);
+    frames[out].style.visibility = "hidden";
+    front = inn;
+    current = { ...REST };
+    busy = false;
+  };
+  wipe = finish;
+  await anim.done;
+  finish();
 }
 const step = (dir: 1 | -1) => go((index + dir + items.length) % items.length, dir);
 
