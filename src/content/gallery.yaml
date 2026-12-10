@@ -9,6 +9,8 @@
 meta:
   title: 摄影
   description: 詹毅辉拍的照片。
+  # 主页导航里的入口名字，留空就不进导航；draft 为 true 时也不显示。
+  nav: 摄影
 
 # 现在是示例照片：不让搜索引擎收录，并在页脚注明。换成自己的照片后改成 false。
 draft: true
