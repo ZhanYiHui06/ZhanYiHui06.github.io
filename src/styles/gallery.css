@@ -228,7 +228,7 @@ em { font-style: normal; color: var(--ink); }
 .w-item:hover .g-cap, .w-item:focus-visible .g-cap { opacity: 1; transform: none; }
 .is-dragging .w-item .g-cap { opacity: 0; }
 .g-num { font: italic 400 18px/1 var(--serif); color: var(--dim); }
-.g-cap-title { font-size: 13px; letter-spacing: 0.06em; }
+.g-cap-meta { font: 11px/1.4 var(--mono); letter-spacing: 0.1em; color: var(--ink); opacity: 0.85; }
 
 /* ——— about panel ——— */
 .g-info {
@@ -407,10 +407,13 @@ em { font-style: normal; color: var(--ink); }
   font: italic 400 clamp(64px, 7vw, 112px) / 0.8 var(--serif);
   padding: 0.06em 0.04em 0.04em;
 }
+.view-num { flex-shrink: 0; }
 .view-num > span { display: block; }
+.view-text { min-width: 0; }
 .view-text { display: flex; flex-direction: column; gap: 4px; padding-bottom: 6px; }
-.view-title { font: 400 20px/1.2 var(--serif); letter-spacing: 0.08em; }
-.view-meta, .view-camera, .view-exposure { font: 11px/1.4 var(--mono); letter-spacing: 0.1em; color: var(--dim); }
+/* no titles: place and date lead in the serif, the camera data sits under it in small mono */
+.view-meta { font: 400 19px/1.25 var(--serif); letter-spacing: 0.08em; margin-bottom: 4px; }
+.view-camera, .view-exposure { font: 11px/1.5 var(--mono); letter-spacing: 0.1em; color: var(--dim); }
 .view-meta:empty, .view-camera:empty, .view-exposure:empty { display: none; }
 
 .view-strip {
@@ -464,7 +467,10 @@ em { font-style: normal; color: var(--ink); }
   .view-nav { display: none; }
   .view-frame { box-shadow: none; }
   .view-cap { bottom: calc(76px + env(safe-area-inset-bottom)); }
-  .view-num { font-size: 64px; }
+  .view-num { font-size: 56px; }
+  .view-cap { gap: 14px; }
+  .view-meta { font-size: 17px; }
+  .view-camera, .view-exposure { font-size: 10px; letter-spacing: 0.04em; }
   .view-strip { left: var(--edge); right: var(--edge); bottom: max(18px, env(safe-area-inset-bottom)); max-width: none; justify-content: flex-start; }
 }
 

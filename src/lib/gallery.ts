@@ -26,7 +26,6 @@ const schema = z.object({
     .array(
       z.object({
         file: text,
-        title: optionalText,
         place: optionalText,
         date: optionalText,
         camera: optionalText,
@@ -55,7 +54,6 @@ const WIDTHS = [480, 800, 1200, 1600, 2400];
 
 export interface Photo {
   index: number;
-  title: string;
   place: string;
   date: string;
   camera: string;

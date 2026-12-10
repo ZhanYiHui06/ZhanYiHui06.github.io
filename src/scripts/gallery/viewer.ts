@@ -6,7 +6,6 @@ import { spring, lerp, reduceMotion, type Running, type SpringParams } from "./s
 import { pauseWall, tileFor } from "./wall";
 
 interface Item {
-  title: string;
   caption: string;
   gear: string;
   exposure: string;
@@ -35,7 +34,6 @@ const amb = Array.from(view.querySelectorAll<HTMLElement>(".view-amb span"));
 const thumbs = Array.from(view.querySelectorAll<HTMLButtonElement>(".view-thumb"));
 const counter = view.querySelector<HTMLElement>("[data-view-index]")!;
 const num = view.querySelector<HTMLElement>("[data-view-num]")!;
-const capTitle = view.querySelector<HTMLElement>(".view-title")!;
 const capMeta = view.querySelector<HTMLElement>(".view-meta")!;
 const capCamera = view.querySelector<HTMLElement>(".view-camera")!;
 const capExposure = view.querySelector<HTMLElement>(".view-exposure")!;
@@ -124,7 +122,6 @@ function setAmbient(i: number) {
 
 function setCaption(i: number, dir = 0) {
   counter.textContent = pad(i + 1);
-  capTitle.textContent = items[i].title;
   capMeta.textContent = items[i].caption;
   capCamera.textContent = items[i].gear;
   capExposure.textContent = items[i].exposure;
