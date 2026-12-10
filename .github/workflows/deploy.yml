@@ -24,6 +24,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Reuse optimized gallery images (AVIF/WebP variants) from earlier runs.
+      # Astro keeps them in node_modules/.astro/assets, so restore after npm ci.
+      # Unchanged photos are a cache hit; a new photo only re-optimizes itself.
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro/assets
+          key: astro-images-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/assets/**') }}
+          restore-keys: |
+            astro-images-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+            astro-images-${{ runner.os }}-
       - run: npm run build
         env:
           SITE_BASE: /
@@ -56,6 +66,16 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
+      # Reuse optimized gallery images (AVIF/WebP variants) from earlier runs.
+      # Astro keeps them in node_modules/.astro/assets, so restore after npm ci.
+      # Unchanged photos are a cache hit; a new photo only re-optimizes itself.
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro/assets
+          key: astro-images-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/assets/**') }}
+          restore-keys: |
+            astro-images-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+            astro-images-${{ runner.os }}-
       - run: npm run build
         env:
           # "/<repo>" for a project repo, "" for <user>.github.io or a custom domain
