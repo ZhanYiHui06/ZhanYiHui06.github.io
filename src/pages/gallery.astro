@@ -39,12 +39,11 @@ const springCss = `@supports (transition-timing-function: linear(0, 1)) { :root 
 
 // Viewer data, read by src/scripts/gallery/viewer.ts
 const viewerData = photos.map((p) => ({
-  title: p.title,
   caption: caption(p),
   gear: p.gear,
   exposure: p.exposure,
   thumb: p.thumb,
-  alt: p.alt || p.title,
+  alt: p.alt,
   width: p.width,
   height: p.height,
   avif: p.avif,
@@ -113,11 +112,11 @@ const words = (s: string) => s.split(/(\s+)/).filter(Boolean);
                   <span class="g-blur" style={`background-image:url(${p.blur})`} aria-hidden="true"></span>
                   <picture>
                     <source type="image/avif" srcset={p.avif} sizes="(min-width: 900px) 24vw, 48vw" />
-                    <img src={p.fallback} srcset={p.webp} sizes="(min-width: 900px) 24vw, 48vw" width={p.width} height={p.height} alt={p.alt || p.title} decoding="async" />
+                    <img src={p.fallback} srcset={p.webp} sizes="(min-width: 900px) 24vw, 48vw" width={p.width} height={p.height} alt={p.alt} decoding="async" />
                   </picture>
                   <span class="g-cap">
                     <span class="g-num">{pad(p.index)}</span>
-                    {p.title && <span class="g-cap-title">{p.title}</span>}
+                    {caption(p) && <span class="g-cap-meta">{caption(p)}</span>}
                   </span>
                 </span>
               </span>
@@ -139,7 +138,7 @@ const words = (s: string) => s.split(/(\s+)/).filter(Boolean);
             {credits.map((p) => (
               <li>
                 <span class="g-num">{pad(p.index)}</span>
-                <span class="g-credit-title">{p.title}</span>
+                <span class="g-credit-title">{caption(p)}</span>
                 {p.source ? <a href={p.source} target="_blank" rel="noopener">{p.credit}</a> : <span>{p.credit}</span>}
               </li>
             ))}
@@ -164,7 +163,6 @@ const words = (s: string) => s.split(/(\s+)/).filter(Boolean);
       <div class="view-cap" aria-live="polite">
         <span class="view-num" aria-hidden="true"><span data-view-num>01</span></span>
         <span class="view-text">
-          <span class="view-title"></span>
           <span class="view-meta"></span>
           <span class="view-camera"></span>
           <span class="view-exposure"></span>
@@ -172,7 +170,7 @@ const words = (s: string) => s.split(/(\s+)/).filter(Boolean);
       </div>
       <nav class="view-strip" aria-label="选择照片">
         {photos.map((p) => (
-          <button type="button" class="view-thumb" data-index={p.index - 1} aria-label={`第 ${p.index} 张${p.title ? `：${p.title}` : ""}`} style={`--thumb:url(${p.thumb});--ratio:${p.width}/${p.height}`}></button>
+          <button type="button" class="view-thumb" data-index={p.index - 1} aria-label={`第 ${p.index} 张${caption(p) ? `：${caption(p)}` : ""}`} style={`--thumb:url(${p.thumb});--ratio:${p.width}/${p.height}`}></button>
         ))}
       </nav>
       <button class="view-nav view-prev" type="button" aria-label="上一张"><span aria-hidden="true">←</span></button>
