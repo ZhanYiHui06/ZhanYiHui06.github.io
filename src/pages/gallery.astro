@@ -41,7 +41,8 @@ const springCss = `@supports (transition-timing-function: linear(0, 1)) { :root 
 const viewerData = photos.map((p) => ({
   title: p.title,
   caption: caption(p),
-  camera: p.camera,
+  gear: p.gear,
+  exposure: p.exposure,
   alt: p.alt || p.title,
   width: p.width,
   height: p.height,
@@ -165,6 +166,7 @@ const words = (s: string) => s.split(/(\s+)/).filter(Boolean);
           <span class="view-title"></span>
           <span class="view-meta"></span>
           <span class="view-camera"></span>
+          <span class="view-exposure"></span>
         </span>
       </div>
       <nav class="view-strip" aria-label="选择照片">

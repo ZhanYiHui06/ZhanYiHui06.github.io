@@ -8,6 +8,19 @@ import { z } from "astro/zod";
 // Resolved from the project root (npm scripts always run there); a path
 // relative to this module would break once Astro bundles it.
 const SITE_YAML = resolve(process.cwd(), "src/content/site.yaml");
+const GALLERY_YAML = resolve(process.cwd(), "src/content/gallery.yaml");
+
+// The /gallery page gets a nav entry only once it holds real photos
+// (draft: false) and gallery.yaml gives it a nav label.
+function galleryNav() {
+  try {
+    const g = parse(readFileSync(GALLERY_YAML, "utf8")) || {};
+    const label = typeof g.meta?.nav === "string" ? g.meta.nav.trim() : "";
+    return !g.draft && label ? [{ label, href: "/gallery", page: true }] : [];
+  } catch {
+    return [];
+  }
+}
 
 const text = z.string().trim().min(1);
 const optionalText = z.string().trim().optional().default("");
@@ -155,8 +168,9 @@ export function loadSite() {
   const shown = new Set(site.sections.map((s) => s.id));
   if (site.menu) site.menu.items = site.menu.items.filter((m) => shown.has(m.target));
   site.nav = [
-    ...site.sections.filter((s) => s.nav).map((s) => ({ label: s.nav, target: s.id })),
-    { label: "联系", target: "contact" },
+    ...site.sections.filter((s) => s.nav).map((s) => ({ label: s.nav, href: `#${s.id}` })),
+    ...galleryNav(),
+    { label: "联系", href: "#contact" },
   ];
   return site;
 }

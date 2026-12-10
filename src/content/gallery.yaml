@@ -4,14 +4,19 @@
 #   1. 把原图放进 src/assets/gallery/（jpg / png / webp 都行，直接放相机或手机导出的原图，
 #      构建时会自动压缩成多种尺寸的 AVIF 和 WebP，不用自己处理）
 #   2. 在下面 photos 里按想要的顺序列出来，file 写文件名
-# 横图、竖图、方图会自动排成错落的版式；顺序决定版式，可以多试几种排列。
+# 照片墙会自动把它们发到各列里；全屏浏览和编号按这里的顺序。
 
 meta:
   title: 摄影
   description: 詹毅辉拍的照片。
+  # 主页导航里的入口名字，留空就不进导航；draft 为 true 时也不显示。
+  nav: 摄影
 
-# 现在是示例照片：不让搜索引擎收录，并在页脚注明。换成自己的照片后改成 false。
-draft: true
+# draft: true 时页面不让搜索引擎收录，并在「关于」里注明是示例照片。
+draft: false
+
+# 标题和 alt 描述是根据画面先填的，地点只写了能认出来的，都可以随便改。
+# 器材和参数是从照片 EXIF 里读出来的；EXIF 里没有的就空着，知道的话可以补上。
 
 title: 留住的光
 en: Light, kept.
@@ -20,91 +25,298 @@ intro: 走路时停下来的那几秒。
 photos:
   # file 必填；其余都可以省略
   #   title  作品名        place  地点        date  时间（随便写，如 2025 秋）
-  #   camera 器材/参数，如 "X100V · f/2 · 1/500s"
+  #   全屏看大图时，下方会显示器材和参数，空着的项不显示：
+  #   camera 相机型号      lens 镜头型号
+  #   focal  焦段，如 "25mm"   aperture 光圈，如 "f/2.8"   shutter 快门，如 "1/250s"   iso 如 "200"
   #   alt    给读屏软件的画面描述（没写就用 title）
   #   credit / source  图片作者和出处（用别人的图时写，自己拍的不用）
-  # 下面是 Wikimedia Commons 上的 CC0 示例照片，换成自己的之后连同 src/assets/gallery/ 里的文件一起删掉
-  - file: 01-jetty-fog.jpg
-    title: 雾中栈桥
-    place: 瑞典 Holländaröd
-    date: "2018"
-    alt: 雾里伸进水面的木栈桥，远处什么也看不见
-    credit: W.carter · CC0 · Wikimedia Commons
-    source: "https://commons.wikimedia.org/wiki/File:Jetty_in_fog_at_Holländaröd_1.jpg"
-  - file: 02-barn-window.jpg
-    title: 谷仓的窗
-    place: 瑞典 Färlev
-    date: "2018"
-    alt: 红色木板谷仓墙上一扇旧白框窗
-    credit: W.carter · CC0 · Wikimedia Commons
-    source: "https://commons.wikimedia.org/wiki/File:Window_on_a_barn_in_Färlev.jpg"
-  - file: 03-boathouse-moon.jpg
-    title: 月光下的船屋
-    place: 瑞典 Holma
-    date: "2017"
-    alt: 夜里月光照着水边的红色船屋
-    credit: W.carter · CC0 · Wikimedia Commons
-    source: "https://commons.wikimedia.org/wiki/File:Holma_Boat_Club_by_the_light_of_the_moon.jpg"
-  - file: 04-stained-glass.jpg
-    title: 彩窗投下的光
-    place: 哥本哈根 大理石教堂
-    date: "2016"
-    alt: 彩色玻璃窗的蓝光投在教堂墙上的十字形光斑
-    credit: Jebulon · CC0 · Wikimedia Commons
-    source: "https://commons.wikimedia.org/wiki/File:Light_through_a_stained_glass_window,_cross,_wall_of_the_Marmor_(Frederiks)_Kirke_Copenhagen_Denmark.jpg"
-  - file: 05-morning-mist.jpg
-    title: 晨雾
-    place: 瑞典西海岸
-    date: "2018"
-    alt: 刚翻过的田地上，晨雾贴着地面散开
-    credit: W.carter · CC0 · Wikimedia Commons
-    source: "https://commons.wikimedia.org/wiki/File:Morning_mist_lifting_from_plowed_field_3.jpg"
-  - file: 06-snow-tracks.jpg
-    title: 钠灯下的雪
-    place: 瑞典
-    date: "2017"
-    alt: 橙色路灯下，雪地上交错的车辙
-    credit: W.carter · CC0 · Wikimedia Commons
-    source: "https://commons.wikimedia.org/wiki/File:Car_tire_tracks_in_snow_under_sodium_light.jpg"
-  - file: 07-thunder-cloud.jpg
-    title: 雷雨云
-    place: 瑞典 Gåseberg
-    date: "2017"
-    alt: 低矮房屋上方翻涌的灰色雷雨云
-    credit: W.carter · CC0 · Wikimedia Commons
-    source: "https://commons.wikimedia.org/wiki/File:Thunder_cloud_over_Gåseberg.jpg"
-  - file: 08-station-lights.jpg
-    title: 车站穹顶
-    place: 布拉格中央车站
-    date: "2025"
-    alt: 车站天花板上成排的红色圆形灯罩
-    credit: AVDLCZ · CC0 · Wikimedia Commons
-    source: "https://commons.wikimedia.org/wiki/File:Prague_Main_Railway_Station_Ceiling_Lights.jpg"
-  - file: 09-oakmoss.jpg
-    title: 枝上的地衣
-    place: 瑞典 Myrstigen
-    date: "2020"
-    alt: 细枝上挂着一簇灰绿色的地衣
-    credit: W.carter · CC0 · Wikimedia Commons
-    source: "https://commons.wikimedia.org/wiki/File:Oakmoss_at_Myrstigen_3.jpg"
-  - file: 10-half-moon.jpg
-    title: 上弦月
-    place: 瑞典 Brofjorden
-    date: "2019"
-    alt: 蓝调时分的峡湾，半月倒映在水面
-    credit: W.carter · CC0 · Wikimedia Commons
-    source: "https://commons.wikimedia.org/wiki/File:Waxing_half_moon_over_Brofjorden_1.jpg"
-  - file: 11-rain-marina.jpg
-    title: 雨落码头
-    place: 瑞典 Holma
-    date: "2018"
-    alt: 灰色雨幕里停满小船的码头
-    credit: W.carter · CC0 · Wikimedia Commons
-    source: "https://commons.wikimedia.org/wiki/File:Rain_over_Holma_marina.jpg"
-  - file: 12-last-light.jpg
-    title: 最后一缕光
-    place: 瑞典
-    date: "2019"
-    alt: 黄昏时带梯子的栈桥倒映在平静的水里
-    credit: W.carter · CC0 · Wikimedia Commons
-    source: "https://commons.wikimedia.org/wiki/File:Jetty_with_the_ladders_in_last_light_of_the_day.jpg"
+
+  # 2026.04 · 青岛（这组原图的 EXIF 里没有器材和参数）
+  - file: qd-01-marina.jpg
+    title: 港湾暮色
+    place: 青岛
+    date: "2026.04"
+    alt: 黄昏的游艇港，桅杆和远处的高楼倒映在平静的水面上
+  - file: qd-02-watcher.jpg
+    title: 看海的人
+    place: 青岛
+    date: "2026.04"
+    alt: 傍晚的海边栏杆旁，一个戴帽子的人背着相机望向海面，对岸是一排高楼
+  - file: qd-03-sentry.jpg
+    title: 站岗
+    place: 青岛
+    date: "2026.04"
+    alt: 逆光的码头上，一名穿白色水兵服的士兵站在栏杆后
+  - file: qd-04-deck.jpg
+    title: 甲板上
+    place: 青岛
+    date: "2026.04"
+    alt: 军舰甲板上两名白衣水兵并肩站着，头顶挂着彩色信号旗
+  - file: qd-05-buoy.jpg
+    title: 海上浮标
+    place: 青岛
+    date: "2026.04"
+    alt: 暮色里平静的海面，远处一排高楼，中间立着一个小小的浮标
+  - file: qd-06-118.jpg
+    title: 118 舰
+    place: 青岛
+    date: "2026.04"
+    alt: 近处一个举着相机的模糊背影，远处是舷号 118 的军舰和高楼
+  - file: qd-07-angler.jpg
+    title: 礁石上的人
+    place: 青岛
+    date: "2026.04"
+    alt: 戴宽檐帽的人站在长满青苔的礁石上，身后是泛着光的海面
+  - file: qd-08-night.jpg
+    title: 夜里的车灯
+    date: "2026.04"
+    alt: 夜晚的路口，路灯下一辆车开过，留下一道红色的光
+
+  # 2026
+  - file: 2026-07-afterglow.jpg
+    title: 火烧云
+    date: "2026.07"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
+    focal: "27mm (等效 56mm)"
+    aperture: "f/5"
+    shutter: "1/60s"
+    iso: "1250"
+    alt: 晚霞把云烧成橙色，下面是一栋圆柱形高楼和一片树林
+  - file: 2026-11-cup.jpg
+    title: 楼前的杯子
+    date: "2026.11"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
+    focal: "60mm (等效 124mm)"
+    aperture: "f/7.1"
+    shutter: "1/320s"
+    iso: "200"
+    alt: 栏杆上放着一只白色纸杯，后面是两栋玻璃高楼
+
+  # 上海 · 2024.07
+  - file: sh-01-temple.jpg
+    title: 金顶与车流
+    place: 上海 静安寺
+    date: "2024.07"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
+    focal: "53mm (等效 110mm)"
+    aperture: "f/7.1"
+    shutter: "1/400s"
+    iso: "200"
+    alt: 高楼之间金色的静安寺，楼下是排得满满的车流
+  - file: sh-02-road.jpg
+    title: 寺前的路
+    place: 上海 静安寺
+    date: "2024.07"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
+    focal: "36mm (等效 74mm)"
+    aperture: "f/8"
+    shutter: "1/250s"
+    iso: "200"
+    alt: 从天桥俯看通往静安寺的马路，车道一直延伸到金色的寺庙
+  - file: sh-03-red-gate.jpg
+    title: 穿过红门
+    date: "2024.07"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
+    focal: "60mm (等效 124mm)"
+    aperture: "f/6.3"
+    shutter: "1/320s"
+    iso: "200"
+    alt: 一个穿紫色上衣的男孩骑着共享单车经过一座绿瓦红柱的大门
+  - file: sh-04-dome.jpg
+    title: 圆顶下
+    date: "2024.07"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
+    focal: "12mm (等效 24mm)"
+    aperture: "f/3.5"
+    shutter: "1/60s"
+    iso: "200"
+    alt: 俯看一家店的圆形天井，金色立柱下人来人往
+  - file: sh-05-red-car.jpg
+    title: 夜里的红车
+    date: "2024.07"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
+    focal: "60mm (等效 124mm)"
+    aperture: "f/5.6"
+    shutter: "1/20s"
+    iso: "3200"
+    alt: 夜晚街口，一辆红色出租车停在路边，远处是路灯和行人
+  - file: sh-06-white-room.jpg
+    title: 白房间
+    date: "2024.07"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
+    focal: "20mm (等效 41mm)"
+    aperture: "f/6.3"
+    shutter: "1/200s"
+    iso: "200"
+    alt: 一间几乎全白的空房间，墙上一扇小窗，地面倒映着窗格
+  - file: sh-07-balcony.jpg
+    title: 高处的窗
+    date: "2024.07"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
+    focal: "32mm (等效 66mm)"
+    aperture: "f/5"
+    shutter: "1/80s"
+    iso: "400"
+    alt: 白色展厅高处的一扇方窗里，一群人靠着栏杆往下看
+  - file: sh-08-night-cruise.jpg
+    title: 江上夜航
+    place: 上海 黄浦江
+    date: "2024.07"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/125s"
+    iso: "1250"
+    alt: 暮色里一艘亮着灯的游船驶过江面，对岸是亮灯的老建筑
+  - file: sh-09-map.jpg
+    title: 发光的 MAP
+    place: 上海 浦东美术馆
+    date: "2024.07"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
+    focal: "36mm (等效 74mm)"
+    aperture: "f/5.3"
+    shutter: "1/80s"
+    iso: "320"
+    alt: 阴天傍晚，浦东美术馆外墙上发着橙光的 MAP 标志
+  - file: sh-10-window.jpg
+    title: 窗外的江
+    place: 上海 浦东美术馆
+    date: "2024.07"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
+    focal: "60mm (等效 124mm)"
+    aperture: "f/5.6"
+    shutter: "1/250s"
+    iso: "200"
+    alt: 从高大的窗框里望出去，江面上驶过一艘白色游船，对岸是外滩
+
+  # 2025 春
+  - file: 2025-01-flag.jpg
+    title: 树上的小旗
+    date: "2025.04"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/4000s"
+    iso: "200"
+    alt: 树干上系着一面小小的红色三角旗，背景是一片虚化的绿
+  - file: 2025-02-cedar.jpg
+    title: 雪松
+    date: "2025.04"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/640s"
+    iso: "200"
+    alt: 逆光里雪松垂下的枝叶
+  - file: 2025-03-cyclist.jpg
+    title: 骑车的人
+    date: "2025.04"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/125s"
+    iso: "400"
+    alt: 戴遮阳帽的女生骑着自行车从树下经过
+  - file: 2025-04-familymart.jpg
+    title: 全家
+    date: "2025.04"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/2000s"
+    iso: "200"
+    alt: 便利店绿白蓝的招牌，上面是一树新绿
+  - file: 2025-05-bridge.jpg
+    title: 桥边的楼
+    date: "2025.04"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/4000s"
+    iso: "200"
+    alt: 树丛和小石桥后面一栋白色的楼
+  - file: 2025-06-software-park.jpg
+    title: 叶子后面
+    date: "2025.04"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/3200s"
+    iso: "200"
+    alt: 树叶缝隙里露出一栋写着“上海软件园”的大楼
+  - file: 2025-07-tower.jpg
+    title: 远处的铁塔
+    place: 南通
+    date: "2025.04"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/4000s"
+    iso: "200"
+    alt: 树影后面的楼顶上立着一座铁塔
+  - file: 2025-08-arbor.jpg
+    title: 花架门
+    date: "2025.04"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/800s"
+    iso: "200"
+    alt: 石板小路尽头一座木头花架门
+  - file: 2025-09-cedar-building.jpg
+    title: 雪松与楼
+    date: "2025.04"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
+    focal: "30mm (等效 62mm)"
+    aperture: "f/5"
+    shutter: "1/2500s"
+    iso: "200"
+    alt: 蓝天下一棵雪松立在白色楼房前
+  - file: 2025-10-meadow.jpg
+    title: 白花草地
+    date: "2025.04"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/4000s"
+    iso: "200"
+    alt: 草地上开满细碎的白色小花
+  - file: 2025-11-wildflower.jpg
+    title: 一枝小花
+    date: "2025.04"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/4000s"
+    iso: "800"
+    alt: 落叶和草丛里伸出一枝白色的小野花
+  - file: 2025-12-fleabane.jpg
+    title: 一年蓬
+    date: "2025.04"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/4000s"
+    iso: "200"
+    alt: 虚化的背景前，一枝开着的一年蓬
+  - file: 2025-13-little-door.jpg
+    title: 树下的小门
+    date: "2025.05"
+    camera: Panasonic LUMIX GX9
+    shutter: "1/500s"
+    iso: "200"
+    alt: 石墩下一扇打开的绿色小木门，里面画着穿学士服的小动物
+
+  # 胶片（扫描件没有 EXIF，日期和器材可以自己补）
+  - file: film-01-bikes.jpg
+    title: 一排单车
+    alt: 路边整整齐齐排成一长排的青绿色共享单车
+  - file: film-02-blossom.jpg
+    title: 花树下
+    alt: 开满白花和粉花的树下停着两辆自行车，有人坐着看手机
+  - file: film-03-balustrade.jpg
+    title: 石栏杆
+    alt: 河边的石栏杆，旁边开着粉色的花
+  - file: film-04-path.jpg
+    title: 河边小路
+    alt: 一条弯弯的小路沿着草坪和河，旁边是教学楼
+  - file: film-05-river.jpg
+    title: 河面
+    alt: 阳光下泛着波光的河，近处是绿色的栏杆
+  - file: film-06-lifebuoy.jpg
+    title: 救生圈
+    alt: 木栈道栏杆上挂着一个橙色救生圈，远处是高楼
+  - file: film-07-gate-building.jpg
+    title: 光秃的树
+    alt: 光秃秃的树后面，一栋中间架空的大楼
+  - file: film-08-leaves.jpg
+    title: 落叶
+    alt: 林荫道下的草地铺满了落叶

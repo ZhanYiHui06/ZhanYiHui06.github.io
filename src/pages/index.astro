@@ -32,7 +32,13 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
     </svg>
     <a class="top-mark hand" href="#top"><HandText text={site.name} /></a>
     <nav class="top-nav" aria-label="导航">
-      {site.nav.map((item) => <a href={`#${item.target}`}>{item.label}</a>)}
+      {site.nav.map((item) =>
+        item.page ? (
+          <a class="nav-page" href={withBase(item.href)}>{item.label}<span class="nav-arrow" aria-hidden="true">↗</span></a>
+        ) : (
+          <a href={item.href}>{item.label}</a>
+        )
+      )}
     </nav>
   </header>
 

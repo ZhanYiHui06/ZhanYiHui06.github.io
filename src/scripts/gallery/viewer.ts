@@ -8,7 +8,8 @@ import { pauseWall, tileFor } from "./wall";
 interface Item {
   title: string;
   caption: string;
-  camera: string;
+  gear: string;
+  exposure: string;
   alt: string;
   width: number;
   height: number;
@@ -36,6 +37,7 @@ const num = view.querySelector<HTMLElement>("[data-view-num]")!;
 const capTitle = view.querySelector<HTMLElement>(".view-title")!;
 const capMeta = view.querySelector<HTMLElement>(".view-meta")!;
 const capCamera = view.querySelector<HTMLElement>(".view-camera")!;
+const capExposure = view.querySelector<HTMLElement>(".view-exposure")!;
 const closeBtn = view.querySelector<HTMLButtonElement>(".view-close")!;
 const prevBtn = view.querySelector<HTMLButtonElement>(".view-prev")!;
 const nextBtn = view.querySelector<HTMLButtonElement>(".view-next")!;
@@ -120,7 +122,8 @@ function setCaption(i: number, dir = 0) {
   counter.textContent = pad(i + 1);
   capTitle.textContent = items[i].title;
   capMeta.textContent = items[i].caption;
-  capCamera.textContent = items[i].camera;
+  capCamera.textContent = items[i].gear;
+  capExposure.textContent = items[i].exposure;
   thumbs.forEach((t, j) => t.setAttribute("aria-current", j === i ? "true" : "false"));
   thumbs[i].scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion.matches ? "auto" : "smooth" });
 
