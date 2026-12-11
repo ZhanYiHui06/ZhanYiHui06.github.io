@@ -28,8 +28,7 @@ const updated = `${part("year")}.${part("month")}`;
 // Folio card hover burst: PDF icons scatter out from behind the panel.
 // Hand-placed (not random) so every visit looks the same. All start together
 // and land at different times (d = duration). x / y: landing centre, % of the
-// tray; r: tilt; s: size; front: lands in front of the images instead of
-// peeking from behind them.
+// tray; r: tilt; s: size. All of them stay behind the images.
 const burst = [
   { x: 8, y: 15, r: -28, s: 1, d: 560, shape: "doc", paper: "#fff", band: "#E5484D", ink: "#fff" },
   { x: 23, y: 7, r: 17, s: 0.85, d: 720, shape: "app", paper: "#E5484D", ink: "#fff", edge: "rgba(0,0,0,0.06)" },
@@ -42,8 +41,8 @@ const burst = [
   { x: 93, y: 60, r: -22, s: 0.95, d: 700, shape: "round", paper: "#E5484D", ink: "#fff", edge: "rgba(0,0,0,0.06)" },
   { x: 10, y: 86, r: 41, s: 0.8, d: 940, shape: "doc", paper: "#F3F0E8", band: "#1A1A1A", ink: "#fff", label: "K" },
   { x: 90, y: 89, r: -9, s: 0.9, d: 590, shape: "pill", paper: "#fff", ink: "#E5484D", edge: "rgba(229,72,77,0.45)" },
-  { x: 63, y: 90, r: -31, s: 0.75, d: 780, shape: "app", paper: "#E5484D", ink: "#fff", edge: "rgba(0,0,0,0.06)", front: true },
-  { x: 18, y: 71, r: 22, s: 0.7, d: 860, shape: "doc", paper: "#fff", ink: "#E5484D", edge: "rgba(229,72,77,0.5)", front: true },
+  { x: 5, y: 36, r: -31, s: 0.75, d: 780, shape: "app", paper: "#E5484D", ink: "#fff", edge: "rgba(0,0,0,0.06)" },
+  { x: 73, y: 5, r: 22, s: 0.7, d: 860, shape: "doc", paper: "#fff", ink: "#E5484D", edge: "rgba(229,72,77,0.5)" },
 ];
 
 // section numbers run 01, 02, … through the sections, the note strip and contact
@@ -139,7 +138,7 @@ const countOf = (s: (typeof sections)[number]) =>
                   >
                     {w.media === "panel" && (
                       <span class="work-burst" aria-hidden="true">
-                        {burst.filter((b) => !b.front).map((b) => (
+                        {burst.map((b) => (
                           <span class="pdf-ico" style={`--x:${b.x}%;--y:${b.y}%;--r:${b.r}deg;--s:${b.s};--d:${b.d}ms`}>
                             <PdfIcon shape={b.shape as any} paper={b.paper} band={b.band} ink={b.ink} label={b.label} edge={b.edge} />
                           </span>
@@ -159,15 +158,6 @@ const countOf = (s: (typeof sections)[number]) =>
                         decoding="async"
                       />
                     )).reverse()}
-                    {w.media === "panel" && (
-                      <span class="work-burst is-front" aria-hidden="true">
-                        {burst.filter((b) => b.front).map((b) => (
-                          <span class="pdf-ico" style={`--x:${b.x}%;--y:${b.y}%;--r:${b.r}deg;--s:${b.s};--d:${b.d}ms`}>
-                            <PdfIcon shape={b.shape as any} paper={b.paper} band={b.band} ink={b.ink} label={b.label} edge={b.edge} />
-                          </span>
-                        ))}
-                      </span>
-                    )}
                   </Media>
                   <div class="work-text">
                     <div class="work-top">
