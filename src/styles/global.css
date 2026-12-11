@@ -681,7 +681,6 @@ a:focus-visible {
 }
 
 .work { grid-column: span 6; min-width: 0; }
-.work.is-featured { grid-column: 1 / -1; }
 
 .work-media {
   position: relative;
@@ -692,8 +691,6 @@ a:focus-visible {
   background: var(--soft);
   transition: background var(--d-base) var(--ease-out);
 }
-
-.work.is-featured .work-media { aspect-ratio: 21 / 9; }
 
 /* the screenshot sits inside the soft frame, anchored at the top and running
    off the bottom edge, like a window peeking out of a tray */
@@ -708,8 +705,6 @@ a:focus-visible {
   box-shadow: 0 0 0 0.5px rgba(26, 26, 26, 0.12), 0 2px 6px rgba(26, 26, 26, 0.06), 0 18px 40px -16px rgba(26, 26, 26, 0.28);
   transition: translate var(--d-slow) var(--ease-out), opacity var(--d-slow) var(--ease-out);
 }
-
-.work.is-featured .work-shot { left: 14%; right: 14%; width: 72%; top: 12%; }
 
 .work-shot.is-alt { opacity: 0; }
 
@@ -1098,8 +1093,6 @@ html[data-grid] .grid-overlay { display: block; }
   .collab-grid { row-gap: var(--s-6); }
   .works > .work { grid-column: 1 / -1; }
   .works { row-gap: var(--s-7); }
-  .work.is-featured .work-media { aspect-ratio: 4 / 3; }
-  .work.is-featured .work-shot { left: 9%; right: 9%; width: 82%; top: 11%; }
   .note-strip { row-gap: var(--s-5); }
   .research-item { row-gap: var(--s-2); }
 

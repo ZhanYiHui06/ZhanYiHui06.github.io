@@ -109,7 +109,7 @@ const countOf = (s: (typeof sections)[number]) =>
               const primary = shown(w.links)[0];
               const Media = primary ? "a" : "div";
               return (
-                <article class:list={["work", { "is-featured": i === 0 && s.items.length % 2 === 1 }]}>
+                <article class="work">
                   <Media class="work-media" {...(primary ? linkAttrs(primary.href) : {})} aria-label={primary ? `${w.name}：${primary.label}` : undefined}>
                     {w.images.slice(0, 2).map((img, k) => (
                       <img
