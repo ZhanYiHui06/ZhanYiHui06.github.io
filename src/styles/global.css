@@ -752,8 +752,8 @@ a:focus-visible {
   }
 }
 
-/* hover burst: PDF icons wait behind the panel, fan out along an arc on
-   hover and go back the same way when the pointer leaves */
+/* hover burst: PDF icons wait behind the panel and scatter on hover, all at
+   once, each landing in its own time; they go back the same way */
 .work-burst {
   position: absolute;
   inset: 0;
@@ -763,19 +763,19 @@ a:focus-visible {
 .pdf-ico {
   position: absolute;
   left: 46%;
-  top: 38%;
+  top: 40%;
   width: 6.5%;
   translate: -50% -50%;
-  scale: 0.5;
+  scale: 0.4;
   rotate: 0deg;
   opacity: 0;
   filter: drop-shadow(0 4px 8px rgba(26, 26, 26, 0.14));
   transition:
-    left var(--d-slow) var(--ease-apple) var(--out),
-    top var(--d-slow) var(--ease-apple) var(--out),
-    scale var(--d-slow) var(--ease-apple) var(--out),
-    rotate var(--d-slow) var(--ease-apple) var(--out),
-    opacity var(--d-base) ease var(--out);
+    left var(--d) var(--ease-apple),
+    top var(--d) var(--ease-apple),
+    scale var(--d) var(--ease-apple),
+    rotate var(--d) var(--ease-apple),
+    opacity calc(var(--d) * 0.5) ease;
 }
 
 .pdf-ico svg { display: block; width: 100%; height: auto; }
@@ -787,7 +787,6 @@ a:focus-visible {
     scale: var(--s, 1);
     rotate: var(--r);
     opacity: 1;
-    transition-delay: var(--in);
   }
 }
 
