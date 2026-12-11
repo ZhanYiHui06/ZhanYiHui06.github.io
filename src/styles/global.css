@@ -711,12 +711,12 @@ a:focus-visible {
   .work:hover .work-media:not(.is-stack) .work-shot { translate: 0 calc(-1 * var(--s-2)); }
 }
 
-/* stacked notifications: the pile sits low and right, sinks past the bottom
+/* stacked notifications: the pile is centred, sits low and sinks past the bottom
    edge of the tray, and the cards behind peek out above the front one.
    The screenshots carry their own rounded, transparent window corners, so the
    shadow is a drop-shadow that follows them rather than a square box-shadow. */
 .work-media.is-stack .work-shot {
-  left: 12%;
+  left: 8%;
   right: auto;
   top: 34%;
   width: 84%;
