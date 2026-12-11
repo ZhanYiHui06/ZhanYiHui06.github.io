@@ -110,17 +110,24 @@ const countOf = (s: (typeof sections)[number]) =>
               const Media = primary ? "a" : "div";
               return (
                 <article class="work">
-                  <Media class="work-media" {...(primary ? linkAttrs(primary.href) : {})} aria-label={primary ? `${w.name}：${primary.label}` : undefined}>
-                    {w.images.slice(0, 2).map((img, k) => (
+                  <Media
+                    class:list={["work-media", { "is-stack": w.images.length > 1 }]}
+                    {...(primary ? linkAttrs(primary.href) : {})}
+                    aria-label={primary ? `${w.name}：${primary.label}` : undefined}
+                  >
+                    {/* two or more pictures pile up like stacked notifications:
+                        the first in front, the rest peeking out above it */}
+                    {w.images.slice(0, 3).map((img, k) => (
                       <img
-                        class:list={["work-shot", { "is-alt": k === 1 }]}
+                        class="work-shot"
+                        data-depth={k}
                         src={withBase(img.src)}
                         alt={k === 0 ? img.alt || w.name : ""}
-                        aria-hidden={k === 1 ? "true" : undefined}
+                        aria-hidden={k > 0 ? "true" : undefined}
                         loading={i === 0 && k === 0 ? "eager" : "lazy"}
                         decoding="async"
                       />
-                    ))}
+                    )).reverse()}
                   </Media>
                   <div class="work-text">
                     <div class="work-top">

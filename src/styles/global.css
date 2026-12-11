@@ -706,12 +706,41 @@ a:focus-visible {
   transition: translate var(--d-slow) var(--ease-out), opacity var(--d-slow) var(--ease-out);
 }
 
-.work-shot.is-alt { opacity: 0; }
-
 @media (hover: hover) {
   .work:hover .work-media { background: #EDE9DF; }
-  .work:hover .work-shot { translate: 0 calc(-1 * var(--s-2)); }
-  .work:hover .work-shot.is-alt { opacity: 1; }
+  .work:hover .work-media:not(.is-stack) .work-shot { translate: 0 calc(-1 * var(--s-2)); }
+}
+
+/* stacked notifications: the pile sits low and right, sinks past the bottom
+   edge of the tray, and the cards behind peek out above the front one.
+   The screenshots carry their own rounded, transparent window corners, so the
+   shadow is a drop-shadow that follows them rather than a square box-shadow. */
+.work-media.is-stack .work-shot {
+  left: 12%;
+  right: auto;
+  top: 34%;
+  width: 84%;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 1px rgba(26, 26, 26, 0.10)) drop-shadow(0 16px 28px rgba(26, 26, 26, 0.16));
+  transform-origin: 50% 0;
+  transition:
+    translate var(--d-slow) var(--ease-spring),
+    scale var(--d-slow) var(--ease-spring),
+    opacity var(--d-base) ease;
+}
+
+.work-media.is-stack .work-shot[data-depth="1"] { translate: 0 -10%; scale: 0.92; opacity: 0.92; }
+.work-media.is-stack .work-shot[data-depth="2"] { translate: 0 -19%; scale: 0.84; opacity: 0.8; }
+
+@media (hover: hover) {
+  .work:hover .work-media.is-stack .work-shot[data-depth="0"] { translate: 0 2%; }
+  .work:hover .work-media.is-stack .work-shot[data-depth="1"] { translate: 0 -16%; opacity: 1; }
+  .work:hover .work-media.is-stack .work-shot[data-depth="2"] { translate: 0 -31%; opacity: 0.92; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-media.is-stack .work-shot { transition: none; }
 }
 
 .work-text { padding: var(--s-5) var(--s-1) 0; }

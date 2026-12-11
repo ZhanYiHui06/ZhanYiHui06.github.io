@@ -56,8 +56,9 @@ sections:
         links:
           - { label: GitHub, href: "https://github.com/ZhanYiHui06/PaperPilot" }
         images:
-          - { src: /images/works/paperpilot-overview.webp, alt: PaperPilot 项目概览页：研究进度流程、实验和代码版本统计、最近活动 }
           - { src: /images/works/paperpilot-projects.webp, alt: PaperPilot 项目列表：按选题、实验、待返修、已录用等阶段管理论文 }
+          - { src: /images/works/paperpilot-overview.webp, alt: PaperPilot 项目概览：研究进度流程和 Agent 改动记录 }
+          - { src: /images/works/paperpilot-experiments.webp, alt: PaperPilot 实验页：每组实验的数据集和各方法结果 }
       - name: Folio · Figma 印刷级 PDF 导出插件
         role: 独立开发者
         tagline: 把 Figma 画板导出成带出血和裁切标记的印刷级 CMYK PDF，开源免费。
