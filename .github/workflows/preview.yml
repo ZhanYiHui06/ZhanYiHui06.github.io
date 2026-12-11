@@ -1,17 +1,18 @@
-# Every push to an open pull request builds the site and publishes it to
-# https://preview.ruofu.site, so changes can be checked before merging.
-# There is one preview slot: the latest push to any PR wins.
+# Every push to a working branch (anything except main) builds the site and
+# publishes it to https://preview.ruofu.site, so changes can be checked
+# before any PR is opened. One preview slot: the latest push wins.
+# Open a PR only when a batch of changes looks right; merging to main deploys.
 # The server's Caddy serves it from <DEPLOY_PATH>/_preview with a noindex header.
 name: Preview
 
 on:
-  pull_request:
-    types: [opened, synchronize, reopened]
-  # manual run: preview any branch, e.g. a PR opened before this workflow existed
+  push:
+    branches-ignore: [main, gh-pages]
+  # manual run: re-show a branch on the preview without pushing
   workflow_dispatch:
     inputs:
       ref:
-        description: Branch, tag or commit to preview
+        description: Branch, tag or commit to preview (default = the branch selected above)
         required: false
 
 concurrency:
@@ -20,12 +21,10 @@ concurrency:
 
 jobs:
   preview:
-    # secrets are not available to PRs from forks
-    if: vars.DEPLOY_SERVER == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: vars.DEPLOY_SERVER == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pull-requests: write
     environment:
       name: preview
       url: https://preview.ruofu.site
@@ -67,20 +66,4 @@ jobs:
       - name: Summary
         run: |
           echo "### Preview deployed" >> "$GITHUB_STEP_SUMMARY"
-          echo "https://preview.ruofu.site — ${{ inputs.ref || github.head_ref || github.ref_name }} @ \`$(git rev-parse --short HEAD)\`" >> "$GITHUB_STEP_SUMMARY"
-      # one comment per PR, updated on every push
-      - if: github.event_name == 'pull_request'
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const marker = '<!-- preview-url -->';
-            const pr = context.payload.pull_request;
-            const sha = pr.head.sha.slice(0, 7);
-            const when = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
-            const body = `${marker}\n**Preview:** https://preview.ruofu.site\n\nBuilt from \`${sha}\` at ${when}. ` +
-              `The preview always shows the latest push to any open PR, so push again here if another PR has replaced it.`;
-            const { owner, repo } = context.repo;
-            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
-            const old = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
-            if (old) await github.rest.issues.updateComment({ owner, repo, comment_id: old.id, body });
-            else await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });
+          echo "https://preview.ruofu.site — ${{ inputs.ref || github.ref_name }} @ \`$(git rev-parse --short HEAD)\`" >> "$GITHUB_STEP_SUMMARY"
