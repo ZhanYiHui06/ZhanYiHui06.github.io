@@ -50,7 +50,8 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           # --delay-updates swaps files in at the end, so visitors never see a half-uploaded site
-          rsync -az --delete --delay-updates \
+          # _preview/ holds the PR preview (preview.yml); --exclude keeps --delete off it
+          rsync -az --delete --delay-updates --exclude=/_preview/ \
             -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" \
             dist/ "$SSH_USER@$SSH_HOST:$DEPLOY_PATH/"
 

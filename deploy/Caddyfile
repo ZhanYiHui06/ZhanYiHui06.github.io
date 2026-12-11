@@ -10,6 +10,9 @@ www.ruofu.site {
 
 ruofu.site {
 	root * /var/www/personal-page
+	# preview build lives in a subfolder; never serve it on the main domain
+	@preview path /_preview /_preview/*
+	error @preview 404
 	encode zstd gzip
 
 	# fingerprinted build assets never change, cache them for a year
@@ -25,6 +28,25 @@ ruofu.site {
 		-Server
 	}
 
+	file_server
+	handle_errors {
+		rewrite * /404.html
+		file_server
+	}
+}
+
+# Preview of the latest open-PR push (deployed by .github/workflows/preview.yml).
+# Needs a DNS A record: preview → this server (Cloudflare grey cloud).
+preview.ruofu.site {
+	root * /var/www/personal-page/_preview
+	encode zstd gzip
+	header {
+		X-Robots-Tag "noindex, nofollow"
+		Cache-Control "no-cache"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
 	file_server
 	handle_errors {
 		rewrite * /404.html
