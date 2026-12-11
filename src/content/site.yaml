@@ -62,7 +62,7 @@ sections:
       - name: Folio · Figma 印刷级 PDF 导出插件
         role: 独立开发者
         tagline: 把 Figma 画板导出成带出血和裁切标记的印刷级 CMYK PDF，开源免费。
-        media: panel # 图片是一个独立的插件面板（自带圆角和描边），居中显示，只加投影
+        media: panel # 第一张是插件面板（自带圆角和描边，只加投影），第二张是它后面的印刷页
         summary: 身边不少朋友用 Figma 做海报和画册，但 Figma 只能导出 RGB 的 PDF，送去印刷经常出现色差。社区里的 CMYK 插件我试了一圈，有的收费，有的又慢又不能调整页面顺序。于是我写了 Folio：拖拽排好页序，按 ICC 配置转成 CMYK，自动加出血和裁切标记，导出前再逐页检查分辨率和贴边问题。开源免费。
         facts:
           - { label: 给谁, value: 用 Figma 做平面与印刷物料的设计师 }
@@ -71,6 +71,7 @@ sections:
           - { label: GitHub, href: "https://github.com/ZhanYiHui06/Folio" }
         images:
           - { src: /images/works/folio-panel-settings.webp, alt: Folio 插件面板：CMYK 色彩、FOGRA39 配置文件、纯黑文字转单 K、3mm 出血和裁切标记 }
+          - { src: /images/works/folio-print-cover.jpg, alt: 带 3mm 出血和裁切标记的手册封面 }
       - name: DeepLearner 社团官网
         role: 独立开发者 · 1 个月
         tagline: 学校 AI 社团的官网，从整理资料、设计界面到写代码部署，一个人搭起来。

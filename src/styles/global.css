@@ -716,14 +716,35 @@ a:focus-visible {
    image carries its own smoothed corners and hairline border, so no radius,
    border or clipping here, only a drop-shadow that follows its outline. */
 .work-media.is-panel .work-shot {
-  left: 28%;
+  left: 14%;
   right: auto;
   top: 9%;
   width: 44%;
   border-radius: 0;
   box-shadow: none;
   filter: drop-shadow(0 1px 1px rgba(26, 26, 26, 0.10)) drop-shadow(0 16px 28px rgba(26, 26, 26, 0.16));
-  transition: translate var(--d-slow) var(--ease-apple);
+  transition:
+    translate var(--d-slow) var(--ease-apple),
+    rotate var(--d-slow) var(--ease-apple),
+    filter var(--d-slow) var(--ease-apple);
+}
+
+/* the printed page behind, to the right: a bit taller than the panel and
+   tilted a little, with its top-right crop marks inside the tray and sharp */
+.work-media.is-panel .work-shot[data-depth="1"] {
+  left: 40%;
+  top: 8%;
+  width: 52%;
+  rotate: 3deg;
+  filter: blur(0) drop-shadow(0 1px 1px rgba(26, 26, 26, 0.08)) drop-shadow(0 10px 22px rgba(26, 26, 26, 0.12));
+}
+
+@media (hover: hover) {
+  .work:hover .work-media.is-panel .work-shot[data-depth="1"] {
+    translate: var(--s-2) calc(-1 * var(--s-1));
+    rotate: 4deg;
+    filter: blur(0) drop-shadow(0 1px 1px rgba(26, 26, 26, 0.08)) drop-shadow(0 10px 22px rgba(26, 26, 26, 0.12));
+  }
 }
 
 /* stacked notifications: the pile is centred, sits low and sinks past the bottom
