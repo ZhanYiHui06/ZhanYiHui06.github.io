@@ -114,24 +114,6 @@ const schema = z.object({
     lead: optionalText,
     meta: z.array(text).default([]),
   }),
-  menu: z
-    .object({
-      title: text,
-      en: optionalText,
-      items: z
-        .array(
-          z.object({
-            name: text,
-            tag: optionalText,
-            ingredients: optionalText,
-            desc: optionalText,
-            target: text,
-          })
-        )
-        .default([]),
-      footnote: optionalText,
-    })
-    .optional(),
   sections: z.array(section).min(1),
   note: z.object({
     title: text,
@@ -147,8 +129,7 @@ const schema = z.object({
   }),
 });
 
-// A section with nothing in it is left off the page, along with its nav
-// entry and any menu item pointing at it.
+// A section with nothing in it is left off the page, along with its nav entry.
 function hasContent(s) {
   if (s.layout === "taste") return s.photos.length > 0 || s.tracks.length > 0;
   return s.items.length > 0;
@@ -165,8 +146,6 @@ export function loadSite() {
   }
   const site = result.data;
   site.sections = site.sections.filter(hasContent);
-  const shown = new Set(site.sections.map((s) => s.id));
-  if (site.menu) site.menu.items = site.menu.items.filter((m) => shown.has(m.target));
   site.nav = [
     ...site.sections.filter((s) => s.nav).map((s) => ({ label: s.nav, href: `#${s.id}` })),
     ...galleryNav(),
@@ -186,7 +165,6 @@ export function handTexts(site) {
     site.contact.title,
     site.contact.freetime?.title || "",
     ...site.sections.map((s) => s.title),
-    ...(site.menu ? [site.menu.title, ...site.menu.items.map((m) => m.name)] : []),
     "404找不到这一页回首页", // src/pages/404.astro
   ];
 }
