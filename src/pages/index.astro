@@ -4,6 +4,7 @@ import HandText from "../components/HandText.astro";
 import SectionTitle from "../components/SectionTitle.astro";
 import ImageStack from "../components/ImageStack.astro";
 import FreeTime from "../components/FreeTime.astro";
+import PdfIcon from "../components/PdfIcon.astro";
 import { loadSite } from "../lib/content.mjs";
 import { withBase, isExternal } from "../lib/url";
 
@@ -23,6 +24,20 @@ const updatedParts = new Intl.DateTimeFormat("en-CA", {
 }).formatToParts(new Date());
 const part = (t: string) => updatedParts.find((p) => p.type === t)?.value ?? "";
 const updated = `${part("year")}.${part("month")}`;
+
+// Folio card hover burst: PDF icons fan out from behind the panel along an
+// arc in the empty top of the tray. Positions are fixed, not random.
+// x / y: where each icon's centre lands (% of the tray); r: its tilt; s: its size;
+// inD / outD: stagger going out and coming back (last out, first back).
+const burst = [
+  { x: 9, s: 0.8, y: 32, r: -20, inD: 0, outD: 150, paper: "#fff", band: "#E5484D", ink: "#fff" },
+  { x: 19, s: 1.15, y: 12, r: -12, inD: 30, outD: 120, paper: "#1A1A1A", band: "#fff", ink: "#1A1A1A", edge: "rgba(255,255,255,0.18)" },
+  { x: 33, s: 0.9, y: 9, r: -5, inD: 60, outD: 90, paper: "#fff", band: "#00A3E0", ink: "#fff", label: "C" },
+  { x: 48, s: 1.3, y: 11, r: 3, inD: 90, outD: 60, paper: "#FBF4E4", band: "#D6336C", ink: "#fff", label: "M" },
+  { x: 63, s: 0.95, y: 9, r: 8, inD: 120, outD: 30, paper: "#fff", band: "#F2C230", ink: "#1A1A1A", label: "Y" },
+  { x: 79, s: 1.1, y: 12, r: 14, inD: 150, outD: 0, paper: "#F3F0E8", band: "#1A1A1A", ink: "#fff", label: "K" },
+  { x: 92, s: 0.75, y: 30, r: 22, inD: 180, outD: 0, paper: "#fff", band: "transparent", ink: "#E5484D" },
+];
 
 // section numbers run 01, 02, … through the sections, the note strip and contact
 const no = (i: number) => String(i + 1).padStart(2, "0");
@@ -115,6 +130,15 @@ const countOf = (s: (typeof sections)[number]) =>
                     {...(primary ? linkAttrs(primary.href) : {})}
                     aria-label={primary ? `${w.name}：${primary.label}` : undefined}
                   >
+                    {w.media === "panel" && (
+                      <span class="work-burst" aria-hidden="true">
+                        {burst.map((b) => (
+                          <span class="pdf-ico" style={`--x:${b.x}%;--y:${b.y}%;--r:${b.r}deg;--s:${b.s};--in:${b.inD}ms;--out:${b.outD}ms`}>
+                            <PdfIcon paper={b.paper} band={b.band} ink={b.ink} label={b.label} edge={b.edge} />
+                          </span>
+                        ))}
+                      </span>
+                    )}
                     {/* two or more pictures pile up like stacked notifications:
                         the first in front, the rest peeking out above it */}
                     {w.images.slice(0, 3).map((img, k) => (

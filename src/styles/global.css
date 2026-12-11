@@ -716,9 +716,9 @@ a:focus-visible {
    image carries its own smoothed corners and hairline border, so no radius,
    border or clipping here, only a drop-shadow that follows its outline. */
 .work-media.is-panel .work-shot {
-  left: 14%;
+  left: 17.5%;
   right: auto;
-  top: 9%;
+  top: 21%;
   width: 44%;
   border-radius: 0;
   box-shadow: none;
@@ -729,13 +729,13 @@ a:focus-visible {
     filter var(--d-slow) var(--ease-apple);
 }
 
-/* the printed page behind, to the right: taller than the panel, tilted a
+/* the page behind, to the right: about 1.1x the panel's height, tilted a
    little, with the panel's corner radius and hairline edge (scaled to the
    size the panel is drawn at) so the two read as one set */
 .work-media.is-panel .work-shot[data-depth="1"] {
-  left: 40%;
-  top: 8%;
-  width: 52%;
+  left: 43.5%;
+  top: 17%;
+  width: 39%;
   rotate: 3deg;
   border-radius: 10px;
   corner-shape: squircle;
@@ -750,6 +750,49 @@ a:focus-visible {
     rotate: 4deg;
     filter: blur(0) drop-shadow(0 1px 1px rgba(26, 26, 26, 0.08)) drop-shadow(0 10px 22px rgba(26, 26, 26, 0.12));
   }
+}
+
+/* hover burst: PDF icons wait behind the panel, fan out along an arc on
+   hover and go back the same way when the pointer leaves */
+.work-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pdf-ico {
+  position: absolute;
+  left: 46%;
+  top: 38%;
+  width: 6.5%;
+  translate: -50% -50%;
+  scale: 0.5;
+  rotate: 0deg;
+  opacity: 0;
+  filter: drop-shadow(0 4px 8px rgba(26, 26, 26, 0.14));
+  transition:
+    left var(--d-slow) var(--ease-apple) var(--out),
+    top var(--d-slow) var(--ease-apple) var(--out),
+    scale var(--d-slow) var(--ease-apple) var(--out),
+    rotate var(--d-slow) var(--ease-apple) var(--out),
+    opacity var(--d-base) ease var(--out);
+}
+
+.pdf-ico svg { display: block; width: 100%; height: auto; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work:hover .pdf-ico {
+    left: var(--x);
+    top: var(--y);
+    scale: var(--s, 1);
+    rotate: var(--r);
+    opacity: 1;
+    transition-delay: var(--in);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-burst { display: none; }
 }
 
 /* stacked notifications: the pile is centred, sits low and sinks past the bottom
