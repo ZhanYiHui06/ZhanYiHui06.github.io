@@ -729,13 +729,18 @@ a:focus-visible {
     filter var(--d-slow) var(--ease-apple);
 }
 
-/* the printed page behind, to the right: a bit taller than the panel and
-   tilted a little, with its top-right crop marks inside the tray and sharp */
+/* the printed page behind, to the right: taller than the panel, tilted a
+   little, with the panel's corner radius and hairline edge (scaled to the
+   size the panel is drawn at) so the two read as one set */
 .work-media.is-panel .work-shot[data-depth="1"] {
   left: 40%;
   top: 8%;
   width: 52%;
   rotate: 3deg;
+  border-radius: 10px;
+  corner-shape: squircle;
+  outline: 1px solid rgba(0, 0, 0, 0.12);
+  outline-offset: -1px;
   filter: blur(0) drop-shadow(0 1px 1px rgba(26, 26, 26, 0.08)) drop-shadow(0 10px 22px rgba(26, 26, 26, 0.12));
 }
 
