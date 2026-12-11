@@ -34,6 +34,8 @@ const rowItem = z.object({
   name: text,
   role: optionalText,
   tagline: optionalText,
+  // works layout: "panel" shows a single tall UI panel centred in the tray
+  media: z.enum(["shot", "panel"]).default("shot"),
   summary: optionalText,
   facts: z.array(z.object({ label: text, value: text })).default([]),
   links: z.array(link).default([]),

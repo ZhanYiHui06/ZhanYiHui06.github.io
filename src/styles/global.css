@@ -712,6 +712,20 @@ a:focus-visible {
   .work:hover .work-media:not(.is-stack) .work-shot { translate: 0 calc(-1 * var(--s-2)); }
 }
 
+/* a single plugin panel: centred, sinking past the bottom of the tray. The
+   image carries its own smoothed corners and hairline border, so no radius,
+   border or clipping here, only a drop-shadow that follows its outline. */
+.work-media.is-panel .work-shot {
+  left: 28%;
+  right: auto;
+  top: 9%;
+  width: 44%;
+  border-radius: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 1px 1px rgba(26, 26, 26, 0.10)) drop-shadow(0 16px 28px rgba(26, 26, 26, 0.16));
+  transition: translate var(--d-slow) var(--ease-apple);
+}
+
 /* stacked notifications: the pile is centred, sits low and sinks past the bottom
    edge of the tray, and the cards behind peek out above the front one.
    The screenshots carry their own rounded, transparent window corners, so the

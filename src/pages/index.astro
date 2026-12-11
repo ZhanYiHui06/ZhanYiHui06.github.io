@@ -111,7 +111,7 @@ const countOf = (s: (typeof sections)[number]) =>
               return (
                 <article class="work">
                   <Media
-                    class:list={["work-media", { "is-stack": w.images.length > 1 }]}
+                    class:list={["work-media", { "is-stack": w.images.length > 1, "is-panel": w.media === "panel" }]}
                     {...(primary ? linkAttrs(primary.href) : {})}
                     aria-label={primary ? `${w.name}：${primary.label}` : undefined}
                   >
