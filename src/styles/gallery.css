@@ -109,7 +109,8 @@ em { font-style: normal; color: var(--ink); }
   letter-spacing: 0.9em;
   padding-left: 0.9em; /* letter-spacing trails the last glyph; keep it centred */
 }
-.g-word { display: inline-block; overflow: hidden; padding: 0.04em 0.05em 0.16em; margin: -0.04em -0.05em -0.16em; vertical-align: top; }
+/* the mask reaches well past the 0.86 line box so italic ascenders (f, h, k) and descenders (p) are never cut */
+.g-word { display: inline-block; overflow: hidden; padding: 0.24em 0.08em 0.22em; margin: -0.24em -0.08em -0.22em; vertical-align: top; }
 .g-word > span { display: inline-block; }
 .is-exploring .g-hero { opacity: 0; transform: scale(0.94); filter: blur(10px); }
 
@@ -132,7 +133,8 @@ em { font-style: normal; color: var(--ink); }
 .is-exploring .g-hint { opacity: 0; }
 
 /* intro: title words rise, hint follows */
-.js .g-word > span { transform: translateY(108%); }
+/* far enough down that the tall italic letters (taller than the 0.86 line box) can't peek over the mask */
+.js .g-word > span { transform: translateY(160%); }
 .js .g-hero-zh, .js .g-hint { opacity: 0; }
 .is-ready .g-word > span { transform: none; transition: transform var(--dur-reveal) var(--ease-reveal) calc(var(--i) * 110ms + 450ms); }
 .is-ready .g-hero-zh { opacity: 1; transition: opacity 1.2s ease 900ms; }
