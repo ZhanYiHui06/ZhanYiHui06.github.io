@@ -16,11 +16,22 @@ const contactLinks = shown(contact.links);
 const linkAttrs = (href: string) =>
   isExternal(href) ? { href, target: "_blank", rel: "noopener" } : { href: withBase(href) };
 
-const updated = new Intl.DateTimeFormat("zh-CN", {
+const updatedParts = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Shanghai",
   year: "numeric",
   month: "2-digit",
-}).format(new Date());
+}).formatToParts(new Date());
+const part = (t: string) => updatedParts.find((p) => p.type === t)?.value ?? "";
+const updated = `${part("year")}.${part("month")}`;
+
+// section numbers run 01, 02, … through the sections, the note strip and contact
+const no = (i: number) => String(i + 1).padStart(2, "0");
+const countOf = (s: (typeof sections)[number]) =>
+  "items" in s && Array.isArray(s.items) && s.items.length > 0
+    ? s.items.length
+    : "photos" in s && Array.isArray(s.photos) && s.photos.length > 0
+      ? s.photos.length
+      : 0;
 ---
 <Base>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -55,11 +66,15 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
       {hero.meta.length > 0 && <ul class="hero-meta">{hero.meta.map((m) => <li>{m}</li>)}</ul>}
     </section>
 
-    {sections.map((s) => (
+    {sections.map((s, i) => (
       <section class="section" id={s.id}>
         <div class="section-head">
+          <div class="sec-meta">
+            <span class="sec-no">{no(i)}</span>
+            {s.en && <span lang="en">{s.en}</span>}
+            {countOf(s) > 0 && <span class="sec-count">{countOf(s)} 项</span>}
+          </div>
           <h2 class="hand"><SectionTitle title={s.title} image={s.titleImage} /></h2>
-          {s.en && <div class="en" lang="en">{s.en}</div>}
         </div>
         {s.intro && <p class="section-intro">{s.intro}</p>}
 
@@ -79,7 +94,7 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
                     </div>
                   )}
                   {shown(p.links).length > 0 && (
-                    <div class="item-links">{shown(p.links).map((l) => <a {...linkAttrs(l.href)}>{l.label} ↗</a>)}</div>
+                    <div class="item-links">{shown(p.links).map((l) => <a {...linkAttrs(l.href)}>{l.label} <span class="arr" aria-hidden="true">↗</span></a>)}</div>
                   )}
                 </div>
                 <ImageStack images={p.images} label={p.name} />
@@ -93,7 +108,7 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
             {s.items.map((c) => (
               <article class="collab">
                 <h3>{c.name}</h3>
-                {c.when && <div class="when">{c.when}</div>}
+                {c.when && <div class="when mono">{c.when}</div>}
                 {c.summary && <p>{c.summary}</p>}
                 {c.points.length > 0 && <ul>{c.points.map((pt) => <li>{pt}</li>)}</ul>}
               </article>
@@ -105,13 +120,13 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
           <div class="research-list">
             {s.items.map((r) => (
               <article class:list={["research-item", { "has-stack": r.images.length > 0 }]}>
-                <div class="year">{r.year}</div>
+                <div class="year mono">{r.year}</div>
                 <div class="research-body">
                   {r.badge && <div class="badge">{r.badge}</div>}
                   <h3>{r.name}</h3>
                   {r.summary && <p>{r.summary}</p>}
                   {shown(r.links).length > 0 && (
-                    <div class="item-links">{shown(r.links).map((l) => <a {...linkAttrs(l.href)}>{l.label} ↗</a>)}</div>
+                    <div class="item-links">{shown(r.links).map((l) => <a {...linkAttrs(l.href)}>{l.label} <span class="arr" aria-hidden="true">↗</span></a>)}</div>
                   )}
                 </div>
                 <ImageStack images={r.images} label={r.name} />
@@ -145,7 +160,7 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
                     </li>
                   ))}
                 </ol>
-                {s.playlist?.href && <div class="item-links"><a {...linkAttrs(s.playlist.href)}>{s.playlist.label} ↗</a></div>}
+                {s.playlist?.href && <div class="item-links"><a {...linkAttrs(s.playlist.href)}>{s.playlist.label} <span class="arr" aria-hidden="true">↗</span></a></div>}
               </div>
             )}
           </div>
@@ -155,13 +170,20 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
 
     <section class="note-strip" aria-labelledby="note-title">
       <div>
+        <div class="sec-meta">
+          <span class="sec-no">{no(sections.length)}</span>
+          {note.en && <span lang="en">{note.en}</span>}
+        </div>
         <h2 class="title hand" id="note-title"><HandText text={note.title} /></h2>
-        {note.en && <div class="en" lang="en">{note.en}</div>}
       </div>
       <div>{note.paragraphs.map((t) => <p>{t}</p>)}</div>
     </section>
 
     <section class="contact" id="contact">
+      <div class="sec-meta">
+        <span class="sec-no">{no(sections.length + 1)}</span>
+        <span lang="en">Contact</span>
+      </div>
       <h2 class="hand"><SectionTitle title={contact.title} image={contact.titleImage} /></h2>
       {contact.lead && <p class="contact-lead">{contact.lead}</p>}
       {contact.freetime && <FreeTime {...contact.freetime} />}
@@ -172,12 +194,21 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
       )}
     </section>
 
-    <p class="foot">最后更新 · {updated}</p>
+    <p class="foot">
+      <span>最后更新 · {updated}</span>
+      <span class="grid-hint"><kbd>G</kbd>显示网格</span>
+    </p>
   </main>
+
+  <div class="grid-overlay" aria-hidden="true">
+    <div class="grid-overlay-inner">{Array.from({ length: 12 }, () => <i />)}</div>
+    <span class="grid-tag" data-grid-tag>12 栏 · 栏距 24</span>
+  </div>
 
   <script>
     import "../scripts/nav.ts";
     import "../scripts/stack.ts";
     import "../scripts/freetime.ts";
+    import "../scripts/grid.ts";
   </script>
 </Base>
