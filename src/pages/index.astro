@@ -103,6 +103,46 @@ const countOf = (s: (typeof sections)[number]) =>
           </div>
         )}
 
+        {s.layout === "works" && (
+          <div class="works">
+            {s.items.map((w, i) => {
+              const primary = shown(w.links)[0];
+              const Media = primary ? "a" : "div";
+              return (
+                <article class:list={["work", { "is-featured": i === 0 && s.items.length % 2 === 1 }]}>
+                  <Media class="work-media" {...(primary ? linkAttrs(primary.href) : {})} aria-label={primary ? `${w.name}：${primary.label}` : undefined}>
+                    {w.images.slice(0, 2).map((img, k) => (
+                      <img
+                        class:list={["work-shot", { "is-alt": k === 1 }]}
+                        src={withBase(img.src)}
+                        alt={k === 0 ? img.alt || w.name : ""}
+                        aria-hidden={k === 1 ? "true" : undefined}
+                        loading={i === 0 && k === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                      />
+                    ))}
+                  </Media>
+                  <div class="work-text">
+                    <div class="work-top">
+                      <h3>{w.name}</h3>
+                      {w.role && <span class="work-role">{w.role}</span>}
+                    </div>
+                    {(w.tagline || w.summary) && <p class="work-line">{w.tagline || w.summary}</p>}
+                    {w.facts.length > 0 && (
+                      <div class="work-facts">
+                        {w.facts.map((f) => <span><strong>{f.label}</strong>{f.value}</span>)}
+                      </div>
+                    )}
+                    {shown(w.links).length > 0 && (
+                      <div class="item-links">{shown(w.links).map((l) => <a {...linkAttrs(l.href)}>{l.label} <span class="arr" aria-hidden="true">↗</span></a>)}</div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+
         {s.layout === "cards" && (
           <div class="collab-grid">
             {s.items.map((c) => (

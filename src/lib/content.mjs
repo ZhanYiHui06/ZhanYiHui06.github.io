@@ -33,6 +33,7 @@ const images = z.array(z.object({ src: text, alt: optionalText })).default([]);
 const rowItem = z.object({
   name: text,
   role: optionalText,
+  tagline: optionalText,
   summary: optionalText,
   facts: z.array(z.object({ label: text, value: text })).default([]),
   links: z.array(link).default([]),
@@ -66,6 +67,8 @@ const sectionHead = {
 
 const section = z.discriminatedUnion("layout", [
   z.object({ ...sectionHead, layout: z.literal("rows"), items: z.array(rowItem).default([]) }),
+  // image-first two-column cards; same fields as rows, plus an optional tagline
+  z.object({ ...sectionHead, layout: z.literal("works"), items: z.array(rowItem).default([]) }),
   z.object({ ...sectionHead, layout: z.literal("cards"), items: z.array(cardItem).default([]) }),
   z.object({ ...sectionHead, layout: z.literal("list"), items: z.array(listItem).default([]) }),
   z.object({

@@ -41,13 +41,14 @@ hero:
 sections:
   - id: product
     nav: 产品
-    layout: rows
+    layout: works
     title: 独立出品 # hand
     en: Products I built
     intro: 我做的产品大多始于一个具体的麻烦：自己或身边的朋友遇到了问题，市面上又没有合适的工具，于是自己动手做。
     items:
       - name: PaperPilot · 论文全生命周期管理平台
         role: 独立开发者 · 3 个月
+        tagline: 把选题进度、代码快照、实验记录、LaTeX 和投稿邮件放进同一个桌面应用，数据全部留在本地。
         summary: 写论文时，代码靠复制文件夹改名来留版本，实验数据散在好几个表格里，投稿进度要去邮箱里翻。我花了 3 个月做了这个桌面应用，把选题进度、代码快照、实验记录、LaTeX 编译和投稿邮件追踪放进同一个软件，代码改动和审稿意见也可以交给 AI 先做摘要。数据全部存在本地，未发表的成果不会外传。
         facts:
           - { label: 结果, value: TRAE AI 创造力大赛 Top 2000 · 社媒转赞评数百 }
@@ -55,13 +56,11 @@ sections:
         links:
           - { label: GitHub, href: "https://github.com/ZhanYiHui06/PaperPilot" }
         images:
-          - { src: /images/samples/sample-1.svg, alt: 示例图 }
-          - { src: /images/samples/sample-2.svg, alt: 示例图 }
-          - { src: /images/samples/sample-3.svg, alt: 示例图 }
-          - { src: /images/samples/sample-4.svg, alt: 示例图 }
-          - { src: /images/samples/sample-5.svg, alt: 示例图 }
+          - { src: /images/works/paperpilot-overview.webp, alt: PaperPilot 项目概览页：研究进度流程、实验和代码版本统计、最近活动 }
+          - { src: /images/works/paperpilot-projects.webp, alt: PaperPilot 项目列表：按选题、实验、待返修、已录用等阶段管理论文 }
       - name: Folio · Figma 印刷级 PDF 导出插件
         role: 独立开发者
+        tagline: 把 Figma 画板导出成带出血和裁切标记的印刷级 CMYK PDF，开源免费。
         summary: 身边不少朋友用 Figma 做海报和画册，但 Figma 只能导出 RGB 的 PDF，送去印刷经常出现色差。社区里的 CMYK 插件我试了一圈，有的收费，有的又慢又不能调整页面顺序。于是我写了 Folio：拖拽排好页序，按 ICC 配置转成 CMYK，自动加出血和裁切标记，导出前再逐页检查分辨率和贴边问题。开源免费。
         facts:
           - { label: 给谁, value: 用 Figma 做平面与印刷物料的设计师 }
@@ -69,19 +68,17 @@ sections:
         links:
           - { label: GitHub, href: "https://github.com/ZhanYiHui06/Folio" }
         images:
-          - { src: /images/samples/sample-2.svg, alt: 示例图 }
-          - { src: /images/samples/sample-3.svg, alt: 示例图 }
-          - { src: /images/samples/sample-4.svg, alt: 示例图 }
+          - { src: /images/works/folio-screens.webp, alt: Folio 的页面列表和色彩、出血设置界面 }
       - name: DeepLearner 社团官网
         role: 独立开发者 · 1 个月
+        tagline: 学校 AI 社团的官网，从整理资料、设计界面到写代码部署，一个人搭起来。
         summary: 筹建学校 AI 社团的时候，发现大家连个集中看社团动态和学习资料的地方都没有。于是我花了一个月，从整理资料、设计界面到写代码部署，把这个官网搭了起来。
         facts:
           - { label: 结果, value: 累计访问 10k+ · 全校第一个社团官网 }
         links:
           - { label: 访问网站, href: "https://deeplearner.netlify.app/" }
         images:
-          - { src: /images/samples/sample-3.svg, alt: 示例图 }
-          - { src: /images/samples/sample-1.svg, alt: 示例图 }
+          - { src: /images/works/deeplearner-home.webp, alt: DeepLearner 人工智能学习社官网首页 }
 
   - id: tech
     nav: 技术

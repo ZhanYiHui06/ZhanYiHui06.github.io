@@ -1,10 +1,10 @@
 /* 喜茶留白 · 手写拙趣
    Breakpoints (keep in sync with src/scripts/nav.ts):
    - ≤ 980px   narrow top bar, single-column sections
-   - ≥ 1360px  nav morphs into a left rail once you scroll. Narrower than that
-               there is not enough margin left of the 900px content for the
-               156px rail plus its 64px gap (the old page's rail covered the
-               text at 981–1243px for this reason). */
+   - ≥ 1200px  content widens from 900px to 1120px
+   - ≥ 1480px  nav morphs into a left rail once you scroll. Narrower than that
+               there is not enough margin left of the 1120px content for the
+               140px rail plus its 32px gap. */
 
 /* ——— design tokens ———
    Every size, space and duration on the homepage comes from this list.
@@ -71,6 +71,11 @@
   }
 }
 
+/* wide screens get the full 1120px grid; prose still stops at 7 columns */
+@media (min-width: 1200px) {
+  :root { --content: 1120px; }
+}
+
 @media (max-width: 980px) {
   :root { --nav-h: 56px; }
 }
@@ -89,7 +94,7 @@ html {
   scroll-padding-top: calc(var(--nav-h) + 24px);
 }
 
-@media (min-width: 1360px) {
+@media (min-width: 1480px) {
   /* anchor jumps land below the fold line, where the nav is already a rail */
   html { scroll-padding-top: 40px; }
 }
@@ -301,7 +306,7 @@ a:focus-visible {
   .top-nav a.is-active::after { bottom: -4px; }
 }
 
-@media (min-width: 1360px) {
+@media (min-width: 1480px) {
   .site-nav {
     transition:
       top var(--d-morph) var(--ease-morph),
@@ -317,9 +322,9 @@ a:focus-visible {
 
   .site-nav.is-side {
     top: 50%;
-    left: calc(50% - var(--content) / 2 - 64px - 156px);
+    left: calc(50% - var(--content) / 2 - var(--s-6) - 140px);
     right: auto;
-    width: 156px;
+    width: 140px;
     min-height: 200px;
     flex-direction: column;
     align-items: flex-start;
@@ -668,6 +673,104 @@ a:focus-visible {
 .project { align-items: start; }
 .project-body { grid-column: 1 / span 9; min-width: 0; }
 
+/* ——— works: image-first cards, two to a row ——— */
+.works {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--s-8) var(--col-gap);
+}
+
+.work { grid-column: span 6; min-width: 0; }
+.work.is-featured { grid-column: 1 / -1; }
+
+.work-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--soft);
+  transition: background var(--d-base) var(--ease-out);
+}
+
+.work.is-featured .work-media { aspect-ratio: 21 / 9; }
+
+/* the screenshot sits inside the soft frame, anchored at the top and running
+   off the bottom edge, like a window peeking out of a tray */
+.work-shot {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 11%;
+  width: 82%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 0 0.5px rgba(26, 26, 26, 0.12), 0 2px 6px rgba(26, 26, 26, 0.06), 0 18px 40px -16px rgba(26, 26, 26, 0.28);
+  transition: translate var(--d-slow) var(--ease-out), opacity var(--d-slow) var(--ease-out);
+}
+
+.work.is-featured .work-shot { left: 14%; right: 14%; width: 72%; top: 12%; }
+
+.work-shot.is-alt { opacity: 0; }
+
+@media (hover: hover) {
+  .work:hover .work-media { background: #EDE9DF; }
+  .work:hover .work-shot { translate: 0 calc(-1 * var(--s-2)); }
+  .work:hover .work-shot.is-alt { opacity: 1; }
+}
+
+.work-text { padding: var(--s-5) var(--s-1) 0; }
+
+.work-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-4);
+  flex-wrap: wrap;
+}
+
+.work h3 {
+  margin: 0;
+  font-size: var(--t-h3);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: translate var(--d-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .work:hover h3 { translate: var(--s-1) 0; }
+}
+
+.work-role {
+  font-family: var(--mono);
+  font-size: var(--t-caption);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.work-line {
+  margin: var(--s-2) 0 0;
+  max-width: 36em;
+  color: var(--body-ink);
+}
+
+.work-facts {
+  margin-top: var(--s-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-5);
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+
+.work-facts strong {
+  color: var(--ink);
+  font-weight: 600;
+  margin-right: var(--s-2);
+}
+
+.work .item-links { margin-top: var(--s-3); }
+
 .stack-wrap {
   --stack-w: 176px;
   grid-column: 10 / -1;
@@ -993,6 +1096,10 @@ html[data-grid] .grid-overlay { display: block; }
   .collab:nth-child(n) { grid-column: 1 / -1; }
 
   .collab-grid { row-gap: var(--s-6); }
+  .works > .work { grid-column: 1 / -1; }
+  .works { row-gap: var(--s-7); }
+  .work.is-featured .work-media { aspect-ratio: 4 / 3; }
+  .work.is-featured .work-shot { left: 9%; right: 9%; width: 82%; top: 11%; }
   .note-strip { row-gap: var(--s-5); }
   .research-item { row-gap: var(--s-2); }
 
