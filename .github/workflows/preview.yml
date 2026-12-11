@@ -1,0 +1,69 @@
+# Every push to a working branch (anything except main) builds the site and
+# publishes it to https://preview.ruofu.site, so changes can be checked
+# before any PR is opened. One preview slot: the latest push wins.
+# Open a PR only when a batch of changes looks right; merging to main deploys.
+# The server's Caddy serves it from <DEPLOY_PATH>/_preview with a noindex header.
+name: Preview
+
+on:
+  push:
+    branches-ignore: [main, gh-pages]
+  # manual run: re-show a branch on the preview without pushing
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch, tag or commit to preview (default = the branch selected above)
+        required: false
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: vars.DEPLOY_SERVER == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    environment:
+      name: preview
+      url: https://preview.ruofu.site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || '' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # same image cache as deploy.yml
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.astro/assets
+          key: astro-images-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-${{ hashFiles('src/assets/**') }}
+          restore-keys: |
+            astro-images-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-
+            astro-images-${{ runner.os }}-
+      - run: npm run build
+        env:
+          SITE_BASE: /
+      - name: Upload to server
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          rsync -az --delete --delay-updates \
+            -e "ssh -i ~/.ssh/deploy_key -p $SSH_PORT" \
+            dist/ "$SSH_USER@$SSH_HOST:${DEPLOY_PATH:-.}/_preview/"
+      - name: Summary
+        run: |
+          echo "### Preview deployed" >> "$GITHUB_STEP_SUMMARY"
+          echo "https://preview.ruofu.site — ${{ inputs.ref || github.ref_name }} @ \`$(git rev-parse --short HEAD)\`" >> "$GITHUB_STEP_SUMMARY"

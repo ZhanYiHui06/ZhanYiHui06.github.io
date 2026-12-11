@@ -76,6 +76,16 @@ deploy/                   服务器配置样例（Caddy / nginx）
 
 没有域名也能先跑：只开 Pages，服务器那一路等域名到位再开（`DEPLOY_SERVER` 不设就会跳过）。
 
+### 合并前预览（preview.ruofu.site）
+
+往 main 以外的任何分支 push，`preview.yml` 就构建一次并传到服务器的 `<DEPLOY_PATH>/_preview/`，
+Caddy 以 `https://preview.ruofu.site` 提供（带 `X-Robots-Tag: noindex`，canonical 仍指向正式域名，不会抢搜索排名）。
+不用开 PR 就能看效果；一批改动都满意了，再开一个 PR 合并到 main 正式发布。
+
+- 只有一个预览位：哪个分支最后 push，预览就是哪个。想切回另一个分支，在 Actions 里手动运行 Preview 并选那个分支。
+- 正式站的 rsync 带 `--exclude=/_preview/`，合并发布不会删掉预览；主域名下 `/_preview` 返回 404。
+- 一次性设置：Cloudflare 加 A 记录 `preview` → 服务器 IP（灰云，仅 DNS）；服务器 Caddyfile 加上 `deploy/Caddyfile` 里的 preview 段。
+
 ### 关于国内访问速度
 
 - 境外服务器不需要备案。韩国到国内的延迟一般在 40–80 ms，但**晚高峰质量取决于线路**（CN2 / 精品网 vs 普通 BGP）。
