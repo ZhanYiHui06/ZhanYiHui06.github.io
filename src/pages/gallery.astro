@@ -23,7 +23,7 @@ const total = pad(photos.length);
 const caption = (p: (typeof photos)[number]) => [p.place, p.date].filter(Boolean).join(" · ");
 const credits = photos.filter((p) => p.credit);
 
-const title = `${gallery.meta.title} · ${site.name}`;
+const title = `${gallery.en || gallery.meta.title} · ${site.name}`;
 const canonical = site.meta.url ? new URL("/gallery", site.meta.url).href : undefined;
 
 // Spring curves baked into CSS linear() easings; browsers without linear()
