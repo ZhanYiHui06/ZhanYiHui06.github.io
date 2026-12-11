@@ -686,7 +686,7 @@ a:focus-visible {
 .work-media {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 20px;
   background: var(--soft);
@@ -722,7 +722,7 @@ a:focus-visible {
   --delay: 0ms;
   left: 8%;
   right: auto;
-  top: 34%;
+  top: 30%;
   width: 84%;
   border-radius: 0;
   box-shadow: none;
