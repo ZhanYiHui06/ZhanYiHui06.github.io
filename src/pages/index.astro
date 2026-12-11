@@ -8,7 +8,7 @@ import { loadSite } from "../lib/content.mjs";
 import { withBase, isExternal } from "../lib/url";
 
 const site = loadSite();
-const { hero, menu, sections, note, contact } = site;
+const { hero, sections, note, contact } = site;
 
 // links with an empty href are hidden rather than rendered as dead "#" links
 const shown = (links: { label: string; href: string }[]) => links.filter((l) => l.href);
@@ -54,35 +54,6 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
       {hero.lead && <p class="hero-lead">{hero.lead}</p>}
       {hero.meta.length > 0 && <ul class="hero-meta">{hero.meta.map((m) => <li>{m}</li>)}</ul>}
     </section>
-
-    {menu && menu.items.length > 0 && (
-      <section class="menu" aria-labelledby="menu-title">
-        <svg class="menu-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M8 10 C90 4, 200 7, 300 6 C350 5, 380 8, 392 12 C396 80, 394 160, 395 220 C396 260, 394 280, 390 292 C300 297, 200 295, 120 296 C70 297, 30 295, 10 290 C5 230, 7 160, 6 100 C5 60, 6 30, 8 10 Z" />
-        </svg>
-        <div class="menu-head">
-          <h2 class="hand" id="menu-title"><HandText text={menu.title} /></h2>
-          {menu.en && <span class="en" lang="en">{menu.en}</span>}
-        </div>
-        <ol class="menu-list">
-          {menu.items.map((m) => (
-            <li>
-              <a class="menu-item" href={`#${m.target}`}>
-                <span class="menu-line">
-                  <span class="menu-name hand"><HandText text={m.name} /></span>
-                  {m.tag && <span class="menu-tag">{m.tag}</span>}
-                  <span class="menu-dots" aria-hidden="true"></span>
-                  <span class="menu-go" aria-hidden="true">→</span>
-                </span>
-                {m.desc && <span class="menu-desc">{m.desc}</span>}
-                {m.ingredients && <span class="menu-ing"><span class="menu-ing-label">配料</span>{m.ingredients}</span>}
-              </a>
-            </li>
-          ))}
-        </ol>
-        {menu.footnote && <p class="menu-foot">{menu.footnote}</p>}
-      </section>
-    )}
 
     {sections.map((s) => (
       <section class="section" id={s.id}>
