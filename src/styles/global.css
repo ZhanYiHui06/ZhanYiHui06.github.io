@@ -731,7 +731,6 @@ a:focus-visible {
   padding: var(--s-8) var(--s-4) var(--s-8) var(--s-8);
   min-width: 0;
 }
-.paper-meta { font-size: var(--t-caption); color: var(--muted); letter-spacing: 0.06em; }
 .paper h3 {
   margin: 0;
   font-size: var(--t-h3);
@@ -749,11 +748,12 @@ a:focus-visible {
   font-size: var(--t-caption);
   color: var(--accent);
 }
+.paper-author { color: var(--muted); background: rgba(255, 255, 255, 0.55); border-color: transparent; }
 .paper .item-links { margin-top: 0; }
 
 .paper-pages { position: relative; min-height: 240px; }
 .paper-page {
-  --x: 0px; --y: 0px; --r: 0deg; --s: 1; --z: 1;
+  --s: 1;
   position: absolute;
   left: calc(50% - 70px);
   top: calc(50% - 95px);
@@ -772,16 +772,9 @@ a:focus-visible {
     filter var(--d-base) ease,
     box-shadow var(--d-morph) ease;
 }
-/* at rest: eight pages tossed across the whole right side, the three key
-   pages buried somewhere in the middle of the pile */
-.paper-page[data-p="3"] { --x: -150px; --y: -46px; --r: -17deg; --z: 1; }
-.paper-page[data-p="4"] { --x: 150px;  --y: -40px; --r: 14deg;  --z: 2; }
-.paper-page[data-p="5"] { --x: -158px; --y: 58px;  --r: 8deg;   --z: 3; }
-.paper-page[data-p="6"] { --x: 160px;  --y: 62px;  --r: -11deg; --z: 4; }
-.paper-page[data-p="1"] { --x: -62px;  --y: -30px; --r: 21deg;  --z: 5; }
-.paper-page[data-p="2"] { --x: 72px;   --y: 18px;  --r: -24deg; --z: 6; }
-.paper-page[data-p="7"] { --x: 8px;    --y: 64px;  --r: 33deg;  --z: 7; }
-.paper-page[data-p="0"] { --x: -24px;  --y: 2px;   --r: -7deg;  --z: 8; }
+/* at rest: each paper's pile is laid out at build time (pileFor in index.astro)
+   and arrives as --rx/--ry/--rr/--rz on the page; hover overrides --x/--y/--r/--z */
+.paper-page { --x: var(--rx, 0px); --y: var(--ry, 0px); --r: var(--rr, 0deg); --z: var(--rz, 1); }
 
 @media (hover: hover) {
   .paper:hover { background: #EDE9DF; }

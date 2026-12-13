@@ -97,6 +97,7 @@ sections:
         name: Spectral–Spatial Synergistic Learning and Context-Aware Edge Enhancement for Efficient Oriented Object Detection in SAR Images
         venue: IEEE JSTARS
         tier: 中科院 2 区
+        author: 第一作者
         summary: SAR 雷达图像里的旋转目标检测。我负责创新点设计、实验设计与实现，以及论文撰写。
         links:
           - { label: 论文, href: "https://doi.org/10.1109/JSTARS.2026.3716641" }
@@ -113,6 +114,7 @@ sections:
         name: Two-Stage Cross-Domain Cervical Abnormality Screening with Cytopathological Image Synthesis and Knowledge Distillation
         venue: MICCAI 2026
         tier: Early Accept
+        author: 第二作者
         summary: 不同医院的宫颈细胞图像差异很大，模型换个医院就不准。我们先合成中间域缩小差异，再用知识蒸馏对齐特征。我负责实验的代码实现和验证，也参与了论文写作。
         links:
           - { label: 项目主页, href: "https://zhanyihui06.github.io/Cross-Domain-Cell-Detection/" }
@@ -130,6 +132,7 @@ sections:
         name: "PathLoop: Self-Evolving Multi-Agent Reasoning for Evidence-Grounded Whole-Slide Image Analysis"
         venue: arXiv
         tier: 预印本
+        author: 第三作者
         links:
           - { label: arXiv, href: "https://arxiv.org/abs/2611.19527" }
         images:
@@ -145,6 +148,7 @@ sections:
         name: Topology-Aware Lane Detection with Relational Reasoning and Consistency Constraints
         venue: Sensors
         tier: 中科院 3 区
+        author: 第二作者
         links:
           - { label: 论文, href: "https://doi.org/10.3390/s26134278" }
         images:
@@ -160,6 +164,7 @@ sections:
         name: "DynMultiDep: A Dynamic Multimodal Fusion and Multi-Scale Time Series Modeling Approach for Depression Detection"
         venue: Journal of Imaging
         tier: 中科院 3 区
+        author: 第三作者
         links:
           - { label: 论文, href: "https://doi.org/10.3390/jimaging12010029" }
         images:
@@ -175,6 +180,7 @@ sections:
         name: Cross-Scale Hypergraph Neural Networks with Inter–Intra Constraints for Mitosis Detection
         venue: Sensors
         tier: 中科院 3 区
+        author: 第三作者
         links:
           - { label: 论文, href: "https://doi.org/10.3390/s25144359" }
         images:

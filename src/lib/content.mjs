@@ -65,6 +65,7 @@ const listItem = z.object({
 const paperItem = listItem.extend({
   venue: optionalText, // journal or conference, e.g. IEEE JSTARS
   tier: optionalText, // its ranking, e.g. 中科院 2 区
+  author: optionalText, // my author position, e.g. 第一作者
 });
 
 const sectionHead = {
