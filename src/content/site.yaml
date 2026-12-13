@@ -133,14 +133,14 @@ sections:
         links:
           - { label: arXiv, href: "https://arxiv.org/abs/2611.19527" }
         images:
-          - { src: /images/papers/placeholder-title.svg, alt: 论文首页（占位） }
-          - { src: /images/papers/placeholder-figure.svg, alt: 论文主图页（占位） }
-          - { src: /images/papers/placeholder-table.svg, alt: 论文结果表页（占位） }
-          - { src: /images/papers/placeholder-figure.svg, alt: "" }
-          - { src: /images/papers/placeholder-table.svg, alt: "" }
-          - { src: /images/papers/placeholder-title.svg, alt: "" }
-          - { src: /images/papers/placeholder-figure.svg, alt: "" }
-          - { src: /images/papers/placeholder-table.svg, alt: "" }
+          - { src: /images/papers/pathloop-title.webp, alt: 论文首页 }
+          - { src: /images/papers/pathloop-figure.webp, alt: 论文方法框架图 }
+          - { src: /images/papers/pathloop-table.webp, alt: 论文实验结果页 }
+          - { src: /images/papers/pathloop-extra1.webp, alt: "" }
+          - { src: /images/papers/pathloop-extra2.webp, alt: "" }
+          - { src: /images/papers/pathloop-extra3.webp, alt: "" }
+          - { src: /images/papers/pathloop-extra4.webp, alt: "" }
+          - { src: /images/papers/pathloop-extra5.webp, alt: "" }
       - year: "2026"
         name: Topology-Aware Lane Detection with Relational Reasoning and Consistency Constraints
         venue: Sensors
