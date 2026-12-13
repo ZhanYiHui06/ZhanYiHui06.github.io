@@ -100,6 +100,9 @@ for (const wall of document.querySelectorAll<HTMLElement>("[data-events-wall]"))
       const c = Math.max(0, Math.min(col, cols - sc));
       t.style.gridColumn = `${c + 1} / span ${sc}`;
       t.style.gridRow = `${row + 1} / span ${sr}`;
+      // the small thumbnail would look soft when blown up: ask for the full file
+      const img = t.querySelector("img");
+      if (img && img.sizes !== "800px") img.sizes = "800px";
       t.classList.add("is-open");
       open = t;
     });

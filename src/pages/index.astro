@@ -8,6 +8,7 @@ import PdfIcon from "../components/PdfIcon.astro";
 import { loadSite } from "../lib/content.mjs";
 import { loadGallery } from "../lib/gallery";
 import { withBase, isExternal } from "../lib/url";
+import { srcsetFor, placeholder } from "../lib/img.mjs";
 
 const site = loadSite();
 const { hero, sections, contact } = site;
@@ -80,6 +81,16 @@ const countOf = (s: (typeof sections)[number]) =>
       : 0;
 
 // a light photo strip near the end of the page that leads into /gallery
+// srcset + blurred placeholder for every homepage image under public/
+const AVATAR = ["base", "blink", "happy", "wave", "tea", "tilt", "cap"].map((f) => `/images/avatar/toon-${f}.webp?v=3`);
+const imgSrcs = new Set<string>(AVATAR);
+for (const s of sections as any[]) {
+  for (const it of s.items ?? []) if (s.layout === "works") for (const im of it.images ?? []) imgSrcs.add(im.src);
+  for (const e of s.events ?? []) imgSrcs.add(e.src);
+}
+const IMG = new Map<string, { set?: string; bg: string }>();
+await Promise.all([...imgSrcs].map(async (src) => IMG.set(src, { set: await srcsetFor(src, withBase), bg: await placeholder(src) })));
+
 const gallery = await loadGallery();
 const teaser = gallery.draft
   ? []
@@ -116,7 +127,7 @@ const teaser = gallery.draft
       {/* doodle avatar: seven frames stacked, scripts/avatar.ts swaps which one is shown; hover waves */}
       <div class="hero-avatar" data-avatar>
         {["base", "blink", "happy", "wave", "tea", "tilt", "cap"].map((f, i) => (
-          <img class:list={["avatar-frame", { "is-on": i === 0 }]} data-frame={f} src={withBase(`/images/avatar/toon-${f}.webp?v=2`)} alt={i === 0 ? `${site.name}的手绘头像` : ""} aria-hidden={i === 0 ? undefined : "true"} width="800" height="800" decoding="async" fetchpriority={i === 0 ? "high" : "low"} />
+          <img class:list={["avatar-frame", { "is-on": i === 0 }]} data-frame={f} src={withBase(`/images/avatar/toon-${f}.webp?v=3`)} srcset={IMG.get(`/images/avatar/toon-${f}.webp?v=3`)?.set} sizes="(max-width: 980px) 180px, min(400px, 34vw)" alt={i === 0 ? `${site.name}的手绘头像` : ""} aria-hidden={i === 0 ? undefined : "true"} width="800" height="800" decoding="async" fetchpriority={i === 0 ? "high" : "low"} />
         ))}
       </div>
     </section>
@@ -212,6 +223,9 @@ const teaser = gallery.draft
                         class="work-shot"
                         data-depth={k}
                         src={withBase(img.src)}
+                        srcset={IMG.get(img.src)?.set}
+                        sizes="(max-width: 640px) 90vw, (max-width: 1199px) 46vw, 470px"
+                        style={IMG.get(img.src)?.bg || undefined}
                         alt={k === 0 ? img.alt || w.name : ""}
                         aria-hidden={k > 0 ? "true" : undefined}
                         loading={i === 0 && k === 0 ? "eager" : "lazy"}
@@ -264,7 +278,7 @@ const teaser = gallery.draft
             {s.events.map((e) => (
               <li class="ev">
                 <button class="ev-btn" type="button" aria-label={`${e.name}${e.date ? "，" + e.date : ""}`}>
-                  <img src={withBase(e.src)} alt={e.alt || e.name} style={e.focus ? `object-position: ${e.focus} top` : undefined} loading="lazy" decoding="async" />
+                  <img src={withBase(e.src)} srcset={IMG.get(e.src)?.set} sizes="(max-width: 640px) 25vw, (max-width: 980px) 20vw, 170px" alt={e.alt || e.name} style={[e.focus ? `object-position: ${e.focus} top` : "", IMG.get(e.src)?.bg].filter(Boolean).join(";") || undefined} loading="lazy" decoding="async" />
                   <span class="ev-cap" aria-hidden="true"><b>{e.name}</b>{e.date && <span class="mono">{e.date}</span>}</span>
                 </button>
               </li>
@@ -367,7 +381,7 @@ const teaser = gallery.draft
               <a href={withBase(`/gallery/#p${p.index}`)} aria-label={`看第 ${p.index} 张：${p.place || p.alt}`}>
                 <picture>
                   <source type="image/avif" srcset={p.avif} sizes="(max-width: 640px) 60vw, 360px" />
-                  <img src={p.fallback} srcset={p.webp} sizes="(max-width: 640px) 60vw, 360px" alt={p.alt || p.place} width={p.width} height={p.height} loading="lazy" decoding="async" style={`background:${p.color}`} />
+                  <img src={p.fallback} srcset={p.webp} sizes="(max-width: 640px) 60vw, 360px" alt={p.alt || p.place} width={p.width} height={p.height} loading="lazy" decoding="async" style={`background:${p.color} url(${p.blur}) center/cover`} />
                 </picture>
                 {p.place && <span class="pt-cap">{p.place}</span>}
               </a>
