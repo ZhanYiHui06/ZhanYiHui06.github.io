@@ -239,6 +239,7 @@ sections:
       - { src: /images/events/shine-4.webp, name: "闪光点背后的故事 · 第四期", date: "2025.12" }
       - { src: /images/events/shine-2-43.webp, name: "闪光点背后的故事 · 第二期", date: "2025.10" }
       - { src: /images/events/night-class.webp, name: "南通大学夜间兴趣课堂" }
+      - { src: /images/events/iflytek-2505.webp, name: "科大讯飞研学", date: "2025.05" }
 
   - id: taste
     nav: 品味
