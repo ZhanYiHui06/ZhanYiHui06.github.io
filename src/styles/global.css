@@ -600,6 +600,82 @@ a:focus-visible {
 .project { align-items: start; }
 .project-body { grid-column: 1 / span 9; min-width: 0; }
 
+/* ——— papers: one wide tray per paper ———
+   Title, venue and tier on the left; three pages (first page, key figure,
+   results table) stacked on the right, sinking past the bottom edge. On hover
+   the pages fan out like a hand of cards and the figure page comes forward. */
+.papers { display: grid; gap: var(--s-5); }
+
+.paper {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42%;
+  min-height: 280px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--soft);
+  transition: background var(--d-base) var(--ease-out);
+}
+
+.paper-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-8) var(--s-4) var(--s-8) var(--s-8);
+  min-width: 0;
+}
+.paper-meta { font-size: var(--t-caption); color: var(--muted); letter-spacing: 0.06em; }
+.paper h3 {
+  margin: 0;
+  font-size: var(--t-h3);
+  line-height: 1.4;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.paper-venue { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2); margin-top: auto; padding-top: var(--s-3); }
+.paper-journal { font-size: var(--t-ui); color: var(--ink); }
+.paper-tier {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(26, 26, 26, 0.14);
+  font-size: var(--t-caption);
+  color: var(--accent);
+}
+.paper .item-links { margin-top: 0; }
+
+.paper-pages { position: relative; min-height: 240px; }
+.paper-page {
+  position: absolute;
+  left: calc(50% - 90px);
+  top: 52px;
+  width: 180px;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 0 0 0.5px rgba(26, 26, 26, 0.14), 0 2px 6px rgba(26, 26, 26, 0.06), 0 16px 32px -14px rgba(26, 26, 26, 0.3);
+  transform-origin: 50% 110%;
+  transition:
+    translate var(--d-morph) var(--ease-apple),
+    rotate var(--d-morph) var(--ease-apple),
+    scale var(--d-morph) var(--ease-apple),
+    z-index 0s linear calc(var(--d-morph) * 0.35);
+}
+/* at rest: first page in front, the others tucked just behind it */
+.paper-page[data-p="0"] { z-index: 3; }
+.paper-page[data-p="1"] { z-index: 2; rotate: 4deg; translate: 10px 6px; }
+.paper-page[data-p="2"] { z-index: 1; rotate: -5deg; translate: -12px 10px; }
+
+@media (hover: hover) {
+  .paper:hover { background: #EDE9DF; }
+  .paper:hover .paper-page[data-p="0"] { z-index: 2; rotate: -11deg; translate: -64% 4px; }
+  .paper:hover .paper-page[data-p="1"] { z-index: 3; rotate: 0deg; translate: 0 -14px; scale: 1.06; }
+  .paper:hover .paper-page[data-p="2"] { z-index: 1; rotate: 11deg; translate: 64% 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-page { transition: none; }
+}
+
 /* ——— works: image-first cards, two to a row ——— */
 .works {
   display: grid;
@@ -1205,6 +1281,9 @@ html[data-grid] .grid-overlay { display: block; }
 
   .collab-grid { row-gap: var(--s-6); }
   .works > .work { grid-column: 1 / -1; }
+  .paper { grid-template-columns: 1fr; min-height: 0; }
+  .paper-text { padding: var(--s-6) var(--s-6) 0; }
+  .paper-pages { height: 220px; }
   .works { row-gap: var(--s-7); }
   .note-strip { row-gap: var(--s-5); }
   .research-item { row-gap: var(--s-2); }

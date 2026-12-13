@@ -201,6 +201,35 @@ const countOf = (s: (typeof sections)[number]) =>
           </div>
         )}
 
+        {s.layout === "papers" && (
+          <div class="papers">
+            {s.items.map((r) => (
+              <article class="paper">
+                <div class="paper-text">
+                  <div class="paper-meta mono">{r.year}</div>
+                  <h3>{r.name}</h3>
+                  <div class="paper-venue">
+                    {(r.venue || r.badge) && <span class="paper-journal">{r.venue || r.badge}</span>}
+                    {r.tier && <span class="paper-tier">{r.tier}</span>}
+                  </div>
+                  {shown(r.links).length > 0 && (
+                    <div class="item-links">{shown(r.links).map((l) => <a {...linkAttrs(l.href)}>{l.label} <span class="arr" aria-hidden="true">↗</span></a>)}</div>
+                  )}
+                </div>
+                {r.images.length > 0 && (
+                  <div class="paper-pages">
+                    {/* page 0 (first page) rests in front; on hover the hand fans
+                        out and page 1 (the key figure) comes forward */}
+                    {r.images.slice(0, 3).map((img, k) => (
+                      <img class="paper-page" data-p={k} src={withBase(img.src)} alt={k === 0 ? img.alt || r.name : ""} aria-hidden={k > 0 ? "true" : undefined} loading="lazy" decoding="async" />
+                    ))}
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+        )}
+
         {s.layout === "list" && (
           <div class="research-list">
             {s.items.map((r) => (

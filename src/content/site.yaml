@@ -86,36 +86,66 @@ sections:
 
   - id: tech
     nav: 技术
-    layout: list
+    layout: papers
     title: 实验室日常 # hand
     en: Research
     intro: 本科期间主要做计算机视觉，遥感和医学影像方向都有论文。从搭模型、调参到回复审稿意见都亲手做过，所以对算法能做到什么、在哪里容易出问题有比较实际的判断，和工程师讨论方案时能说到一起。
+    # 每篇一张卡：左边标题、期刊/会议、级别；右边三页论文截图（首页、主图页、结果表页），
+    # 悬停时像扑克牌一样展开。summary 暂不显示在卡片上，留作备注。
     items:
       - year: "2026"
         name: Spectral–Spatial Synergistic Learning and Context-Aware Edge Enhancement for Efficient Oriented Object Detection in SAR Images
+        venue: IEEE JSTARS
+        tier: 中科院 2 区
         summary: SAR 雷达图像里的旋转目标检测。我负责创新点设计、实验设计与实现，以及论文撰写。
-        badge: IEEE JSTARS · 中科院 2 区
+        links:
+          - { label: 论文, href: "https://doi.org/10.1109/JSTARS.2026.3716641" }
         images:
-          - { src: /images/samples/sample-4.svg, alt: 示例图 }
-          - { src: /images/samples/sample-5.svg, alt: 示例图 }
-          - { src: /images/samples/sample-2.svg, alt: 示例图 }
+          - { src: /images/papers/placeholder-title.svg, alt: 论文首页（占位） }
+          - { src: /images/papers/placeholder-figure.svg, alt: 论文主图页（占位） }
+          - { src: /images/papers/placeholder-table.svg, alt: 论文结果表页（占位） }
       - year: "2026"
         name: Two-Stage Cross-Domain Cervical Abnormality Screening with Cytopathological Image Synthesis and Knowledge Distillation
+        venue: MICCAI 2026
+        tier: Early Accept
         summary: 不同医院的宫颈细胞图像差异很大，模型换个医院就不准。我们先合成中间域缩小差异，再用知识蒸馏对齐特征。我负责实验的代码实现和验证，也参与了论文写作。
-        badge: MICCAI 2026 · Early Accept
         links:
           - { label: 项目主页, href: "https://zhanyihui06.github.io/Cross-Domain-Cell-Detection/" }
+          - { label: arXiv, href: "https://arxiv.org/abs/2606.27678" }
         images:
-          - { src: /images/samples/sample-1.svg, alt: 示例图 }
-          - { src: /images/samples/sample-4.svg, alt: 示例图 }
-          - { src: /images/samples/sample-5.svg, alt: 示例图 }
-          - { src: /images/samples/sample-3.svg, alt: 示例图 }
-      - year: 2025–26
-        name: 另有 3 篇期刊论文
-        summary: 车道线拓扑检测、多模态抑郁症识别、细胞有丝分裂检测，发表于 Sensors、Journal of Imaging 等期刊。这几篇里我主要负责跑实验，也参与了写作。
-        badge: 中科院 3 区
+          - { src: /images/papers/placeholder-title.svg, alt: 论文首页（占位） }
+          - { src: /images/papers/placeholder-figure.svg, alt: 论文主图页（占位） }
+          - { src: /images/papers/placeholder-table.svg, alt: 论文结果表页（占位） }
+      - year: "2026"
+        name: Topology-Aware Lane Detection with Relational Reasoning and Consistency Constraints
+        venue: Sensors
+        tier: 中科院 3 区
+        links:
+          - { label: 论文, href: "https://doi.org/10.3390/s26134278" }
         images:
-          - { src: /images/samples/sample-5.svg, alt: 示例图 }
+          - { src: /images/papers/placeholder-title.svg, alt: 论文首页（占位） }
+          - { src: /images/papers/placeholder-figure.svg, alt: 论文主图页（占位） }
+          - { src: /images/papers/placeholder-table.svg, alt: 论文结果表页（占位） }
+      - year: "2026"
+        name: "DynMultiDep: A Dynamic Multimodal Fusion and Multi-Scale Time Series Modeling Approach for Depression Detection"
+        venue: Journal of Imaging
+        tier: 中科院 3 区
+        links:
+          - { label: 论文, href: "https://doi.org/10.3390/jimaging12010029" }
+        images:
+          - { src: /images/papers/placeholder-title.svg, alt: 论文首页（占位） }
+          - { src: /images/papers/placeholder-figure.svg, alt: 论文主图页（占位） }
+          - { src: /images/papers/placeholder-table.svg, alt: 论文结果表页（占位） }
+      - year: "2025"
+        name: Cross-Scale Hypergraph Neural Networks with Inter–Intra Constraints for Mitosis Detection
+        venue: Sensors
+        tier: 中科院 3 区
+        links:
+          - { label: 论文, href: "https://doi.org/10.3390/s25144359" }
+        images:
+          - { src: /images/papers/placeholder-title.svg, alt: 论文首页（占位） }
+          - { src: /images/papers/placeholder-figure.svg, alt: 论文主图页（占位） }
+          - { src: /images/papers/placeholder-table.svg, alt: 论文结果表页（占位） }
 
   - id: campus
     nav: 校园

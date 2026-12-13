@@ -58,6 +58,12 @@ const listItem = z.object({
   images,
 });
 
+// papers layout: one wide card per paper, text left, page images fanned right
+const paperItem = listItem.extend({
+  venue: optionalText, // journal or conference, e.g. IEEE JSTARS
+  tier: optionalText, // its ranking, e.g. 中科院 2 区
+});
+
 const sectionHead = {
   id: z.string().regex(/^[a-z][a-z0-9-]*$/, "id 只能用小写字母、数字和 -"),
   nav: optionalText,
@@ -73,6 +79,7 @@ const section = z.discriminatedUnion("layout", [
   z.object({ ...sectionHead, layout: z.literal("works"), items: z.array(rowItem).default([]) }),
   z.object({ ...sectionHead, layout: z.literal("cards"), items: z.array(cardItem).default([]) }),
   z.object({ ...sectionHead, layout: z.literal("list"), items: z.array(listItem).default([]) }),
+  z.object({ ...sectionHead, layout: z.literal("papers"), items: z.array(paperItem).default([]) }),
   z.object({
     ...sectionHead,
     layout: z.literal("taste"),
