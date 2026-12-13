@@ -2,9 +2,7 @@
    Breakpoints (keep in sync with src/scripts/nav.ts):
    - ≤ 980px   narrow top bar, single-column sections
    - ≥ 1200px  content widens from 900px to 1120px
-   - ≥ 1480px  nav morphs into a left rail once you scroll. Narrower than that
-               there is not enough margin left of the 1120px content for the
-               140px rail plus its 32px gap. */
+   The nav stays a top bar at every width. */
 
 /* ——— design tokens ———
    Every size, space and duration on the homepage comes from this list.
@@ -93,11 +91,6 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 24px);
-}
-
-@media (min-width: 1480px) {
-  /* anchor jumps land below the fold line, where the nav is already a rail */
-  html { scroll-padding-top: 40px; }
 }
 
 body {
@@ -211,7 +204,11 @@ a:focus-visible {
   letter-spacing: 0;
 }
 
-/* ——— nav: top bar → left rail ——— */
+/* ——— nav: top bar with a progressive blur ———
+   No hard-edged frosted band: the blur is strongest at the top of the screen
+   and fades out over a short run below the bar. Six stacked backdrop-filter
+   layers, each doubling the radius, are masked to overlapping bands so the
+   strength ramps smoothly; a paper tint fades out with them. */
 .site-nav {
   position: fixed;
   z-index: 50;
@@ -224,10 +221,33 @@ a:focus-visible {
   gap: var(--s-4);
   min-height: var(--nav-h);
   padding: 0 max(var(--gutter), calc((100% - var(--content)) / 2));
-  background: rgba(252, 251, 248, 0.55);
-  backdrop-filter: blur(18px) saturate(1.15);
-  -webkit-backdrop-filter: blur(18px) saturate(1.15);
 }
+
+.site-nav > :not(.nav-blur) { position: relative; z-index: 1; }
+
+.nav-blur {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: calc(var(--nav-h) + 36px);
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(252, 251, 248, 0.82) 0%, rgba(252, 251, 248, 0.6) 50%, rgba(252, 251, 248, 0) 100%);
+}
+
+.nav-blur i {
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(var(--b));
+  -webkit-backdrop-filter: blur(var(--b));
+  mask-image: linear-gradient(to top, transparent var(--m0), #000 var(--m1), #000 var(--m2), transparent var(--m3));
+  -webkit-mask-image: linear-gradient(to top, transparent var(--m0), #000 var(--m1), #000 var(--m2), transparent var(--m3));
+}
+.nav-blur i:nth-child(1) { --b: 0.5px; --m0: 0%;    --m1: 14.3%; --m2: 28.6%; --m3: 42.9%; }
+.nav-blur i:nth-child(2) { --b: 1px;   --m0: 14.3%; --m1: 28.6%; --m2: 42.9%; --m3: 57.1%; }
+.nav-blur i:nth-child(3) { --b: 2px;   --m0: 28.6%; --m1: 42.9%; --m2: 57.1%; --m3: 71.4%; }
+.nav-blur i:nth-child(4) { --b: 4px;   --m0: 42.9%; --m1: 57.1%; --m2: 71.4%; --m3: 85.7%; }
+.nav-blur i:nth-child(5) { --b: 8px;   --m0: 57.1%; --m1: 71.4%; --m2: 85.7%; --m3: 100%; }
+.nav-blur i:nth-child(6) { --b: 16px;  --m0: 71.4%; --m1: 85.7%; --m2: 100%;  --m3: 100%; }
 
 .top-mark,
 .top-nav a {
@@ -275,23 +295,9 @@ a:focus-visible {
   border-radius: 2px;
 }
 
-.hand-frame { display: none; }
-
-.nav-fly {
-  position: fixed;
-  z-index: 60;
-  margin: 0;
-  padding: 0;
-  pointer-events: none;
-  white-space: nowrap;
-  will-change: transform;
-}
-
 @media (max-width: 980px) {
   .site-nav {
     gap: var(--s-3);
-    background: rgba(252, 251, 248, 0.62);
-    box-shadow: 0 1px 0 rgba(26, 26, 26, 0.04);
   }
 
   .top-nav {
@@ -305,94 +311,6 @@ a:focus-visible {
   }
 
   .top-nav a.is-active::after { bottom: -4px; }
-}
-
-@media (min-width: 1480px) {
-  .site-nav {
-    transition:
-      top var(--d-morph) var(--ease-morph),
-      left var(--d-morph) var(--ease-morph),
-      right var(--d-morph) var(--ease-morph),
-      width var(--d-morph) var(--ease-morph),
-      padding var(--d-morph) var(--ease-morph),
-      background var(--d-base) ease,
-      transform var(--d-morph) var(--ease-morph);
-  }
-
-  .site-nav.no-anim { transition: none !important; }
-
-  .site-nav.is-side {
-    top: 50%;
-    left: calc(50% - var(--content) / 2 - var(--s-6) - 140px);
-    right: auto;
-    width: 140px;
-    min-height: 200px;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: var(--s-5);
-    padding: var(--s-6) var(--s-5) var(--s-5);
-    background: rgba(252, 251, 248, 0.98);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    transform: translateY(-50%);
-  }
-
-  .site-nav.is-side .hand-frame {
-    display: block;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-    overflow: visible;
-    /* hidden until the draw starts — avoids a "large → small" flash mid-morph */
-    opacity: 0;
-  }
-
-  .site-nav.is-side .hand-frame.is-drawing,
-  .site-nav.is-side .hand-frame.is-drawn {
-    opacity: 1;
-  }
-
-  .site-nav.is-side .hand-frame path {
-    fill: rgba(252, 251, 248, 0.01);
-    stroke: var(--ink);
-    stroke-width: 1.55;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    vector-effect: non-scaling-stroke;
-  }
-
-  .site-nav.is-side .top-mark {
-    position: relative;
-    z-index: 2;
-    font-size: var(--t-small);
-    color: var(--ink);
-    letter-spacing: 0.08em;
-    max-width: 100%;
-  }
-
-  .site-nav.is-side .top-nav {
-    position: relative;
-    z-index: 2;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--s-4);
-    font-size: var(--t-small);
-  }
-
-  .site-nav.is-side .top-nav a.is-active::after {
-    left: auto;
-    right: -14px;
-    top: 50%;
-    bottom: auto;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    transform: translateY(-50%);
-  }
 }
 
 /* ——— hero ——— */

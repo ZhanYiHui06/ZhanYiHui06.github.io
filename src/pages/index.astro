@@ -57,11 +57,8 @@ const countOf = (s: (typeof sections)[number]) =>
 <Base>
   <a class="skip-link" href="#main">跳到正文</a>
 
-  <header class="site-nav is-top" id="site-nav">
-    <svg class="hand-frame" viewBox="0 0 156 220" preserveAspectRatio="none" aria-hidden="true">
-      <!-- irregular hand-drawn frame, inset so the stroke never sits under glyphs -->
-      <path d="M10 14 C30 7, 55 9, 78 8 C102 7, 128 10, 146 16 C150 50, 149 90, 148 120 C147 150, 150 178, 144 204 C120 212, 95 215, 78 216 C55 217, 28 212, 12 202 C8 170, 9 140, 8 112 C7 80, 6 42, 10 14 Z" />
-    </svg>
+  <header class="site-nav" id="site-nav">
+    <span class="nav-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <a class="top-mark hand" href="#top"><HandText text={site.name} /></a>
     <nav class="top-nav" aria-label="导航">
       {site.nav.map((item) =>
