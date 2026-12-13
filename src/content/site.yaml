@@ -7,7 +7,7 @@
 #  - 文字里有冒号、# 等符号时，用英文双引号包起来："像这样：没问题"
 #  - 想隐藏某个链接，把它的 href 留空即可；整条删掉也行。
 #  - 标记为 hand 的文字会用手写体渲染，字体会在构建时自动按需裁剪。
-#  - 某个板块的 items（或摄影、歌单）是空的，整个板块连同导航和菜单里的入口都不显示。
+#  - 某个板块的 items（或摄影、歌单）是空的，整个板块连同导航里的入口都不显示。
 # ============================================================
 
 meta:
@@ -26,38 +26,11 @@ hero:
   kicker: AI PRODUCT · RESEARCH · CAMPUS
   greeting: 你好，我是 # hand，后面会自动接上 name
   tagline: 做好看又好用的产品 # hand
-  lead: 南通大学计算机 2024 级，也可以叫我若甫。过去两年我主要在做三件事：开发能真正用起来的独立软件，在实验室做计算机视觉研究（发表了 MICCAI 和 JSTARS），以及在学校里组织 AI 社团和大厂的活动。
+  lead: "南通大学计算机 2024 级，也可以叫我若甫。我是白羊座，INFJ，感性>理性。喜欢体验新产品、探索美食、摄影扫街……过去两年我主要在做三件事：开发能真正用起来的独立软件，在实验室做计算机视觉研究并发表了一些成果，以及在学校里组织 AI 社团和大厂的活动。"
   meta:
     - 想做：AI 产品经理 / 产品运营 / 用户研究
     - 南通大学 · 计算机科学与技术 2024 级
     - 2027.01 起可实习 · 上海 / 杭州 / 远程
-
-# 首屏下面那张「今日菜单」，每一项点进去是对应的板块（target 填板块的 id）
-menu:
-  title: 今日菜单 # hand，name 也是手写体
-  en: Menu
-  items:
-    - name: 独立出品
-      tag: 招牌
-      ingredients: 找需求 · 交互视觉 · 独立开发 · 宣发运营
-      desc: 自己当自己的产品经理、设计师和程序员，上线了 3 个产品。
-      target: product
-    - name: 实验室日常
-      tag: 硬核
-      ingredients: 计算机科班 · 计算机视觉 · 论文发表
-      desc: 在实验室写代码、调模型，发表了 5 篇论文。
-      target: tech
-    - name: 线下主理
-      tag: 人气
-      ingredients: 活动统筹 · 社群运营 · 企业建联
-      desc: 参与筹建学校的 AI 社团，也把字节和美团的活动办进了南通大学。
-      target: campus
-    - name: 一点私心
-      tag: 季节限定
-      ingredients: 摄影 · 歌单
-      desc: 我觉得好看、好听的东西。
-      target: taste
-  footnote: 规格：大三 · 少糖 · INFJ
 
 # 板块按这里的顺序显示。layout 决定长相：
 #   rows  大行（适合项目）   cards  两列卡片（适合经历）
@@ -68,105 +41,205 @@ menu:
 sections:
   - id: product
     nav: 产品
-    layout: rows
-    title: 独立出品 # hand
+    layout: works
+    title: 做过的产品 # hand
     en: Products I built
     intro: 我做的产品大多始于一个具体的麻烦：自己或身边的朋友遇到了问题，市面上又没有合适的工具，于是自己动手做。
     items:
       - name: PaperPilot · 论文全生命周期管理平台
-        role: 独立开发者 · 3 个月
-        summary: 写论文时，代码靠复制文件夹改名来留版本，实验数据散在好几个表格里，投稿进度要去邮箱里翻。我花了 3 个月做了这个桌面应用，把选题进度、代码快照、实验记录、LaTeX 编译和投稿邮件追踪放进同一个软件，代码改动和审稿意见也可以交给 AI 先做摘要。数据全部存在本地，未发表的成果不会外传。
-        facts:
-          - { label: 结果, value: TRAE AI 创造力大赛 Top 2000 · 社媒转赞评数百 }
-          - { label: 意义, value: 我第一个正式上线的产品 }
+        tagline: 把选题进度、代码快照、实验记录、LaTeX 和投稿邮件放进同一个桌面应用。
+        summary: 写论文时，代码靠复制文件夹改名来留版本，实验数据散在好几个表格里，投稿进度要去邮箱里翻。我花了 3 个月做了这个桌面应用，把选题进度、代码快照、实验记录、LaTeX 编译和投稿邮件追踪放进同一个软件，代码改动和审稿意见也可以交给 AI 先做摘要。
         links:
           - { label: GitHub, href: "https://github.com/ZhanYiHui06/PaperPilot" }
         images:
-          - { src: /images/samples/sample-1.svg, alt: 示例图 }
-          - { src: /images/samples/sample-2.svg, alt: 示例图 }
-          - { src: /images/samples/sample-3.svg, alt: 示例图 }
-          - { src: /images/samples/sample-4.svg, alt: 示例图 }
-          - { src: /images/samples/sample-5.svg, alt: 示例图 }
+          - { src: /images/works/paperpilot-1-projects.webp, alt: PaperPilot 项目列表：按选题、实验、待返修、已录用等阶段管理论文 }
+          - { src: /images/works/paperpilot-2-overview.webp, alt: PaperPilot 项目概览：研究进度流程和 Agent 改动记录 }
+          - { src: /images/works/paperpilot-3-experiments.webp, alt: PaperPilot 实验页：每组实验的数据集和各方法结果 }
       - name: Folio · Figma 印刷级 PDF 导出插件
-        role: 独立开发者
+        tagline: 把 Figma 画板导出成带出血和裁切标记的印刷级 CMYK PDF，开源免费。
+        media: panel # 第一张是插件面板（自带圆角和描边，只加投影），第二张是它后面的印刷页
         summary: 身边不少朋友用 Figma 做海报和画册，但 Figma 只能导出 RGB 的 PDF，送去印刷经常出现色差。社区里的 CMYK 插件我试了一圈，有的收费，有的又慢又不能调整页面顺序。于是我写了 Folio：拖拽排好页序，按 ICC 配置转成 CMYK，自动加出血和裁切标记，导出前再逐页检查分辨率和贴边问题。开源免费。
-        facts:
-          - { label: 给谁, value: 用 Figma 做平面与印刷物料的设计师 }
-          - { label: 现状, value: 刚上线，数据还在攒 }
         links:
+          - { label: Figma 社区, href: "https://www.figma.com/community/plugin/1694012558884472724" }
           - { label: GitHub, href: "https://github.com/ZhanYiHui06/Folio" }
         images:
-          - { src: /images/samples/sample-2.svg, alt: 示例图 }
-          - { src: /images/samples/sample-3.svg, alt: 示例图 }
-          - { src: /images/samples/sample-4.svg, alt: 示例图 }
+          - { src: /images/works/folio-panel-settings.webp, alt: Folio 插件面板：CMYK 色彩、FOGRA39 配置文件、纯黑文字转单 K、3mm 出血和裁切标记 }
+          - { src: /images/works/folio-poster.jpg, alt: 一张跑步主题的海报 }
       - name: DeepLearner 社团官网
-        role: 独立开发者 · 1 个月
+        tagline: 社团的线上门面：活动、影像、合作伙伴和入社入口收进一个站，中英双语。信息架构、视觉、前端到部署都由我一个人完成。
+        media: browser
         summary: 筹建学校 AI 社团的时候，发现大家连个集中看社团动态和学习资料的地方都没有。于是我花了一个月，从整理资料、设计界面到写代码部署，把这个官网搭了起来。
-        facts:
-          - { label: 结果, value: 累计访问 10k+ · 全校第一个社团官网 }
         links:
           - { label: 访问网站, href: "https://deeplearner.netlify.app/" }
         images:
-          - { src: /images/samples/sample-3.svg, alt: 示例图 }
-          - { src: /images/samples/sample-1.svg, alt: 示例图 }
+          - { src: /images/works/deeplearner-scroll.webp, alt: DeepLearner 人工智能学习社官网首页长图 }
+      - name: Hackathon Wall · 黑客松现场全流程平台
+        tagline: 一场线下黑客松从签到、组队、抽题、提交作品到评委打分，全在一个网站里跑完，投影大屏实时同步。
+        summary: 办线下黑客松时，签到靠表格、组队靠喊、作品靠群里发链接，评委打分最后还得手动汇总。我做了这个平台把整条流程串起来：选手扫码签到后，头像会实时出现在大屏的 3D 地球上；组队和抽题在网页里完成；提交的作品在大屏上轮播展示；评委在工作台里打分，后台直接出榜单。现场还接了实时同声传译字幕。
+        links:
+          - { label: 在线体验, href: "https://demowall.ruofu.site" }
+          - { label: GitHub, href: "https://github.com/ZhanYiHui06/TRAE-Hackathon-Wall" }
+        images:
+          - { src: /images/works/hackwall-live-poster.webp?v=3, video: /images/works/hackwall-live.mp4?v=3, alt: 投影大屏：闪电开发倒计时，签到选手的头像在 3D 地球上转动（演示版虚构数据） }
+          - { src: /images/works/hackwall-demo-coverflow.webp?v=3, alt: 投影大屏作品轮播：左边是作品封面，右边是抽到的主题和玩法 }
+          - { src: /images/works/hackwall-demo-showcase.webp?v=3, alt: 全场作品展廊 }
 
   - id: tech
-    nav: 技术
-    layout: list
-    title: 实验室日常 # hand
+    nav: 研究
+    layout: papers
+    title: 论文与研究 # hand
     en: Research
-    intro: 本科期间主要做计算机视觉，遥感和医学影像方向都有论文。从搭模型、调参到回复审稿意见都亲手做过，所以对算法能做到什么、在哪里容易出问题有比较实际的判断，和工程师讨论方案时能说到一起。
+    intro: 本科期间主要做计算机视觉，遥感和医学影像方向都有涉及。从改模型框架、调参到回复审稿意见都亲手做过，所以对算法的能力边界以及在哪里容易出问题有比较实际的判断，有一定的技术背景。
+    # 每篇一张卡：左边标题、期刊/会议、级别；右边最多八页论文截图，像随手摊在桌上。
+    # 前三张是重点页（首页、主图页、结果表页），悬停时排正并按顺序摆开；后面几张是补充页，只用来铺满桌面。summary 暂不显示在卡片上，留作备注。
     items:
       - year: "2026"
         name: Spectral–Spatial Synergistic Learning and Context-Aware Edge Enhancement for Efficient Oriented Object Detection in SAR Images
+        venue: IEEE JSTARS
+        tier: 中科院 2 区
+        author: 第一作者
         summary: SAR 雷达图像里的旋转目标检测。我负责创新点设计、实验设计与实现，以及论文撰写。
-        badge: IEEE JSTARS · 中科院 2 区
+        links:
+          - { label: 论文, href: "https://doi.org/10.1109/JSTARS.2026.3716641" }
         images:
-          - { src: /images/samples/sample-4.svg, alt: 示例图 }
-          - { src: /images/samples/sample-5.svg, alt: 示例图 }
-          - { src: /images/samples/sample-2.svg, alt: 示例图 }
+          - { src: /images/papers/sar-title.webp, alt: 论文首页 }
+          - { src: /images/papers/sar-figure.webp, alt: 论文方法框架图 }
+          - { src: /images/papers/sar-table.webp, alt: 论文实验结果页 }
+          - { src: /images/papers/sar-extra1.webp, alt: "" }
+          - { src: /images/papers/sar-extra2.webp, alt: "" }
+          - { src: /images/papers/sar-extra3.webp, alt: "" }
+          - { src: /images/papers/sar-extra4.webp, alt: "" }
+          - { src: /images/papers/sar-extra5.webp, alt: "" }
       - year: "2026"
         name: Two-Stage Cross-Domain Cervical Abnormality Screening with Cytopathological Image Synthesis and Knowledge Distillation
+        venue: MICCAI 2026
+        tier: Early Accept
+        author: 第二作者
         summary: 不同医院的宫颈细胞图像差异很大，模型换个医院就不准。我们先合成中间域缩小差异，再用知识蒸馏对齐特征。我负责实验的代码实现和验证，也参与了论文写作。
-        badge: MICCAI 2026 · Early Accept
         links:
           - { label: 项目主页, href: "https://zhanyihui06.github.io/Cross-Domain-Cell-Detection/" }
+          - { label: arXiv, href: "https://arxiv.org/abs/2606.27678" }
         images:
-          - { src: /images/samples/sample-1.svg, alt: 示例图 }
-          - { src: /images/samples/sample-4.svg, alt: 示例图 }
-          - { src: /images/samples/sample-5.svg, alt: 示例图 }
-          - { src: /images/samples/sample-3.svg, alt: 示例图 }
-      - year: 2025–26
-        name: 另有 3 篇期刊论文
-        summary: 车道线拓扑检测、多模态抑郁症识别、细胞有丝分裂检测，发表于 Sensors、Journal of Imaging 等期刊。这几篇里我主要负责跑实验，也参与了写作。
-        badge: 中科院 3 区
+          - { src: /images/papers/miccai-title.webp, alt: 论文首页 }
+          - { src: /images/papers/miccai-figure.webp, alt: 论文方法框架图 }
+          - { src: /images/papers/miccai-table.webp, alt: 论文实验结果页 }
+          - { src: /images/papers/miccai-extra1.webp, alt: "" }
+          - { src: /images/papers/miccai-extra2.webp, alt: "" }
+          - { src: /images/papers/miccai-extra3.webp, alt: "" }
+          - { src: /images/papers/miccai-extra4.webp, alt: "" }
+          - { src: /images/papers/miccai-extra5.webp, alt: "" }
+      - year: "2026"
+        name: "PathLoop: Self-Evolving Multi-Agent Reasoning for Evidence-Grounded Whole-Slide Image Analysis"
+        venue: arXiv
+        tier: 预印本
+        author: 第四作者
+        links:
+          - { label: arXiv, href: "https://arxiv.org/abs/2611.19527" }
         images:
-          - { src: /images/samples/sample-5.svg, alt: 示例图 }
+          - { src: /images/papers/pathloop-title.webp, alt: 论文首页 }
+          - { src: /images/papers/pathloop-figure.webp, alt: 论文方法框架图 }
+          - { src: /images/papers/pathloop-table.webp, alt: 论文实验结果页 }
+          - { src: /images/papers/pathloop-extra1.webp, alt: "" }
+          - { src: /images/papers/pathloop-extra2.webp, alt: "" }
+          - { src: /images/papers/pathloop-extra3.webp, alt: "" }
+          - { src: /images/papers/pathloop-extra4.webp, alt: "" }
+          - { src: /images/papers/pathloop-extra5.webp, alt: "" }
+      - year: "2026"
+        name: Topology-Aware Lane Detection with Relational Reasoning and Consistency Constraints
+        venue: Sensors
+        tier: 中科院 3 区
+        author: 第二作者
+        links:
+          - { label: 论文, href: "https://doi.org/10.3390/s26134278" }
+        images:
+          - { src: /images/papers/lane-title.webp, alt: 论文首页 }
+          - { src: /images/papers/lane-figure.webp, alt: 论文方法框架图 }
+          - { src: /images/papers/lane-table.webp, alt: 论文实验结果页 }
+          - { src: /images/papers/lane-extra1.webp, alt: "" }
+          - { src: /images/papers/lane-extra2.webp, alt: "" }
+          - { src: /images/papers/lane-extra3.webp, alt: "" }
+          - { src: /images/papers/lane-extra4.webp, alt: "" }
+          - { src: /images/papers/lane-extra5.webp, alt: "" }
+      - year: "2026"
+        name: "DynMultiDep: A Dynamic Multimodal Fusion and Multi-Scale Time Series Modeling Approach for Depression Detection"
+        venue: Journal of Imaging
+        tier: 中科院 3 区
+        author: 第三作者
+        links:
+          - { label: 论文, href: "https://doi.org/10.3390/jimaging12010029" }
+        images:
+          - { src: /images/papers/depression-title.webp, alt: 论文首页 }
+          - { src: /images/papers/depression-figure.webp, alt: 论文方法框架图 }
+          - { src: /images/papers/depression-table.webp, alt: 论文实验结果页 }
+          - { src: /images/papers/depression-extra1.webp, alt: "" }
+          - { src: /images/papers/depression-extra2.webp, alt: "" }
+          - { src: /images/papers/depression-extra3.webp, alt: "" }
+          - { src: /images/papers/depression-extra4.webp, alt: "" }
+          - { src: /images/papers/depression-extra5.webp, alt: "" }
+      - year: "2025"
+        name: Cross-Scale Hypergraph Neural Networks with Inter–Intra Constraints for Mitosis Detection
+        venue: Sensors
+        tier: 中科院 3 区
+        author: 第三作者
+        links:
+          - { label: 论文, href: "https://doi.org/10.3390/s25144359" }
+        images:
+          - { src: /images/papers/mitosis-title.webp, alt: 论文首页 }
+          - { src: /images/papers/mitosis-figure.webp, alt: 论文方法框架图 }
+          - { src: /images/papers/mitosis-table.webp, alt: 论文实验结果页 }
+          - { src: /images/papers/mitosis-extra1.webp, alt: "" }
+          - { src: /images/papers/mitosis-extra2.webp, alt: "" }
+          - { src: /images/papers/mitosis-extra3.webp, alt: "" }
+          - { src: /images/papers/mitosis-extra4.webp, alt: "" }
+          - { src: /images/papers/mitosis-extra5.webp, alt: "" }
 
   - id: campus
     nav: 校园
     layout: cards
-    title: 线下主理 # hand
-    en: Campus & community
-    intro: 南通不是一线城市，大厂的活动和 AI 相关的交流很少主动来到学校。与其等，不如自己把它们请进来。
+    title: 社团与活动 # hand
+    en: Clubs & events
+    intro: 南通不是一线城市，互联网就业资源有限，大厂的活动和 AI 相关的交流机会很少主动来到南通大学。与其等，不如自己主动尝试建联。
     items:
-      - name: 字节跳动 TRAE 校园大使
-        when: 2025.04 — 至今
+      - name: TRAE 校园大使
+        org: 字节跳动
+        # logo 放进 public/images/logos/（横版字标，透明底），写 /images/logos/文件名；不写就显示首字母占位
+        logo: /images/logos/trae.png
+        when: 2026.04 — 至今
         summary: 我是南通大学唯一的 TRAE 校园大使。从向学校申请场地、组建技术社群到举办 Hackathon 都由我推进，这也是南通大学第一次举办互联网大厂的线下活动。
         points:
           - 落地 TRAE on Campus @南通大学 AI Coding Hackathon
-      - name: 美团 Tabbit 校园大使
-        when: 2025.06 — 至今
-        summary: 在校内发起并组织了 Tabbit 妙招大赛，邀请不同专业的同学分享自己使用 AI 工具的方法，也借此了解大家日常用 AI 做什么。
+      - name: Tabbit 校园大使
+        org: 美团
+        logo: /images/logos/tabbit.png
+        when: 2026.06 — 至今
+        summary: 和另一位校园大使一起，在校内发起了全国首场高校 Tabbit 妙招大赛，从策划到落地全程参与。现场收获了数十件参赛妙招，也让我近距离看到同学们每天都在用 AI 做什么。
         points:
           - 落地 Tabbit 妙招大赛 @南通大学
-      - name: DeepLearner 人工智能学习社 · 负责人
+      - name: 社团负责人
+        org: DeepLearner 人工智能学习社
+        logo: /images/logos/deeplearner.svg
         when: 2025.05 — 至今
-        summary: 我从筹建阶段就参与了社团，之后担任支书兼负责人。社团的所有活动都由我策划，包括校级人工智能挑战赛；日常运营和企业合作也由我负责。
+        summary: 从社团筹建起就参与其中，先后任团支书和负责人。社团的绝大部分活动由我策划，日常运营和企业合作也由我牵头。
         points:
           - 落地校级活动 20+ 场
           - 促成社团与 6 家企业合作
-          - 与观猹建立长期合作
+    # 照片墙：每张一个活动。照片放进 public/images/events/（先裁成 4:3，放大后正好填满 4×3 格），name 写活动名，date 写时间；左上角有 logo 的加 focus: left，裁切时保住左边。
+    # 平时都是小方块，悬停（手机上点一下）时放大成 3×3，其余照片被挤开。date 不知道可以不写。
+    events:
+      - { src: /images/events/shine-1-43.webp, name: "闪光点背后的故事 · 第一期", date: "2025.09.14" }
+      - { src: /images/events/club-fair-2026-43.webp, name: "2026 百团大战招新", date: "2026.10", focus: left }
+      - { src: /images/events/trae-hackathon-2605.webp, name: "TRAE on Campus @南通大学 黑客松", date: "2026.05", focus: left }
+      - { src: /images/events/tabbit-2606.webp, name: "美团 Tabbit 妙招大赛 @南通大学", date: "2026.06.14", focus: left }
+      - { src: /images/events/trae-hackathon-2611.webp, name: "TRAE on Campus @南通大学 黑客松", date: "2026.11", focus: left }
+      - { src: /images/events/club-fair-2025.webp, name: "2025 百团大战招新", date: "2025.10" }
+      - { src: /images/events/sci-clubs.webp, name: "南通大学科技社团联合科普活动", date: "2025.11.02" }
+      - { src: /images/events/ai-challenge.webp, name: "首届南通大学人工智能挑战赛", date: "2025.11.07" }
+      - { src: /images/events/3d-design-fest.webp, name: "全国三维数字化创新设计大赛暨科技文化节", date: "2026.03" }
+      - { src: /images/events/shine-3.webp, name: "闪光点背后的故事 · 第三期", date: "2025.11.12" }
+      - { src: /images/events/shine-4.webp, name: "闪光点背后的故事 · 第四期", date: "2025.12" }
+      - { src: /images/events/shine-2-43.webp, name: "闪光点背后的故事 · 第二期", date: "2025.10" }
+      - { src: /images/events/night-class.webp, name: "南通大学夜间兴趣课堂" }
+      - { src: /images/events/iflytek-2505.webp, name: "科大讯飞研学", date: "2025.05" }
 
   - id: taste
     nav: 品味
@@ -180,13 +253,6 @@ sections:
     tracks: []
     #  - { title: 歌名, artist: 歌手, note: 一句话为什么喜欢, href: "歌曲链接，可空" }
     # playlist: { label: 整张歌单, href: "歌单链接" }
-
-note:
-  title: 工作习惯 # hand
-  en: How I work
-  paragraphs:
-    - 我平时用软件比较挑剔，字重不统一的弹窗、点了没有反馈的按钮，都会让我觉得别扭，忍不住去想换作我会怎么改。
-    - 我做的不少东西都是从这种别扭开始的。无论是写插件还是做社团网站，我都会先以用户的身份完整走一遍流程，再把不顺的地方逐个改掉。另外我很喜欢把零散的信息整理成清楚的文档和看板，这大概也是 INFJ 的习惯。
 
 contact:
   title: 联系我！ # hand

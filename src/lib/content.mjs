@@ -27,12 +27,15 @@ const optionalText = z.string().trim().optional().default("");
 const link = z.object({ label: text, href: optionalText });
 // Pictures stacked beside an item; only the first three show, the rest wait
 // behind the stack and come forward as the visitor clicks through.
-const images = z.array(z.object({ src: text, alt: optionalText })).default([]);
+const images = z.array(z.object({ src: text, alt: optionalText, video: optionalText })).default([]);
 
 // Each layout keeps the look of one block of the original page.
 const rowItem = z.object({
   name: text,
   role: optionalText,
+  tagline: optionalText,
+  // works layout: "panel" shows a single tall UI panel centred in the tray
+  media: z.enum(["shot", "panel", "browser"]).default("shot"),
   summary: optionalText,
   facts: z.array(z.object({ label: text, value: text })).default([]),
   links: z.array(link).default([]),
@@ -41,6 +44,9 @@ const rowItem = z.object({
 
 const cardItem = z.object({
   name: text,
+  // small line above the name (company / club), and a logo image shown at the card's top-left
+  org: optionalText,
+  logo: optionalText,
   when: optionalText,
   summary: optionalText,
   points: z.array(text).default([]),
@@ -55,6 +61,13 @@ const listItem = z.object({
   images,
 });
 
+// papers layout: one wide card per paper, text left, page images fanned right
+const paperItem = listItem.extend({
+  venue: optionalText, // journal or conference, e.g. IEEE JSTARS
+  tier: optionalText, // its ranking, e.g. 中科院 2 区
+  author: optionalText, // my author position, e.g. 第一作者
+});
+
 const sectionHead = {
   id: z.string().regex(/^[a-z][a-z0-9-]*$/, "id 只能用小写字母、数字和 -"),
   nav: optionalText,
@@ -66,8 +79,13 @@ const sectionHead = {
 
 const section = z.discriminatedUnion("layout", [
   z.object({ ...sectionHead, layout: z.literal("rows"), items: z.array(rowItem).default([]) }),
-  z.object({ ...sectionHead, layout: z.literal("cards"), items: z.array(cardItem).default([]) }),
+  // image-first two-column cards; same fields as rows, plus an optional tagline
+  z.object({ ...sectionHead, layout: z.literal("works"), items: z.array(rowItem).default([]) }),
+  z.object({ ...sectionHead, layout: z.literal("cards"), items: z.array(cardItem).default([]),
+    // photo wall of events under the cards; hover/tap grows one thumbnail to 3×3
+    events: z.array(z.object({ src: z.string(), name: z.string(), date: optionalText, alt: optionalText, focus: z.enum(["left", "right", "center"]).optional() })).default([]) }),
   z.object({ ...sectionHead, layout: z.literal("list"), items: z.array(listItem).default([]) }),
+  z.object({ ...sectionHead, layout: z.literal("papers"), items: z.array(paperItem).default([]) }),
   z.object({
     ...sectionHead,
     layout: z.literal("taste"),
@@ -114,30 +132,7 @@ const schema = z.object({
     lead: optionalText,
     meta: z.array(text).default([]),
   }),
-  menu: z
-    .object({
-      title: text,
-      en: optionalText,
-      items: z
-        .array(
-          z.object({
-            name: text,
-            tag: optionalText,
-            ingredients: optionalText,
-            desc: optionalText,
-            target: text,
-          })
-        )
-        .default([]),
-      footnote: optionalText,
-    })
-    .optional(),
   sections: z.array(section).min(1),
-  note: z.object({
-    title: text,
-    en: optionalText,
-    paragraphs: z.array(text).default([]),
-  }),
   contact: z.object({
     title: text,
     titleImage: z.string().optional(),
@@ -147,8 +142,7 @@ const schema = z.object({
   }),
 });
 
-// A section with nothing in it is left off the page, along with its nav
-// entry and any menu item pointing at it.
+// A section with nothing in it is left off the page, along with its nav entry.
 function hasContent(s) {
   if (s.layout === "taste") return s.photos.length > 0 || s.tracks.length > 0;
   return s.items.length > 0;
@@ -165,8 +159,6 @@ export function loadSite() {
   }
   const site = result.data;
   site.sections = site.sections.filter(hasContent);
-  const shown = new Set(site.sections.map((s) => s.id));
-  if (site.menu) site.menu.items = site.menu.items.filter((m) => shown.has(m.target));
   site.nav = [
     ...site.sections.filter((s) => s.nav).map((s) => ({ label: s.nav, href: `#${s.id}` })),
     ...galleryNav(),
@@ -182,11 +174,9 @@ export function handTexts(site) {
     site.name,
     site.hero.greeting,
     site.hero.tagline,
-    site.note.title,
     site.contact.title,
     site.contact.freetime?.title || "",
     ...site.sections.map((s) => s.title),
-    ...(site.menu ? [site.menu.title, ...site.menu.items.map((m) => m.name)] : []),
     "404找不到这一页回首页", // src/pages/404.astro
   ];
 }

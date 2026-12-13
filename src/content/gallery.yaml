@@ -20,52 +20,84 @@ draft: false
 
 title: 若甫影集
 en: ruofu photo
-intro: 走路时停下来的那几秒。
+intro: |
+  你好👋我是若甫，欢迎来到我的照片墙。
+  初一那年有了自己的手机，我就开始用镜头记日子，放学路上的云、晚自习窗外的灯，都被我悄悄存了下来。高二，我终于等到了第一部相机：一台松下 GX9，配一支 12-60 的变焦狗头。从那以后，出门前我总会把它挂上肩。
+  青岛的海风，上海的黄昏，啬园落了一地的梧桐，还有几卷一次性胶片里冲洗前谁也猜不到的颜色，都在这里了。
+  按下快门的那一刻，就是我在回忆录上写下的一个顿点。
+  希望你能喜欢我的照片。我们一起走得慢一些，保持对生活的好奇。
+
+# 首页「社团与活动」下面那条横滑预览用哪几张，写 file 名，按顺序显示。留空就不显示。
+featured:
+  - qd-01-marina.jpg
+  - sh-10-window.jpg
+  - film-02-blossom.jpg
+  - qd-02-watcher.jpg
+  - sh-09-map.jpg
+  - film-08-leaves.jpg
 
 photos:
   # file 必填；其余都可以省略
   #   place  地点        date  时间（随便写，如 2025 秋）
   #   全屏看大图时，下方会显示器材和参数，空着的项不显示：
-  #   camera 相机型号      lens 镜头型号
+  #   camera 相机型号      lens 镜头型号      scan 冲扫方式（胶片用）
   #   focal  焦段，如 "25mm"   aperture 光圈，如 "f/2.8"   shutter 快门，如 "1/250s"   iso 如 "200"
   #   alt    给读屏软件的画面描述
   #   credit / source  图片作者和出处（用别人的图时写，自己拍的不用）
 
-  # 2026.04 · 青岛（这组原图的 EXIF 里没有器材和参数）
+  # 2026.04 · 青岛（原图 EXIF 里没有参数；器材是本人补充的：GX9 + 12-60）
   - file: qd-01-marina.jpg
-    place: 青岛
+    place: 青岛 奥帆中心
     date: "2026.04"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
     alt: 黄昏的游艇港，桅杆和远处的高楼倒映在平静的水面上
   - file: qd-02-watcher.jpg
-    place: 青岛
+    place: 青岛 奥帆中心 情人坝
     date: "2026.04"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
     alt: 傍晚的海边栏杆旁，一个戴帽子的人背着相机望向海面，对岸是一排高楼
   - file: qd-03-sentry.jpg
-    place: 青岛
+    place: 青岛 奥帆中心
     date: "2026.04"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
     alt: 逆光的码头上，一名穿白色水兵服的士兵站在栏杆后
   - file: qd-04-deck.jpg
-    place: 青岛
+    place: 青岛 奥帆中心
     date: "2026.04"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
     alt: 军舰甲板上两名白衣水兵并肩站着，头顶挂着彩色信号旗
   - file: qd-05-buoy.jpg
-    place: 青岛
+    place: 青岛 奥帆中心
     date: "2026.04"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
     alt: 暮色里平静的海面，远处一排高楼，中间立着一个小小的浮标
   - file: qd-06-118.jpg
-    place: 青岛
+    place: 青岛 奥帆中心
     date: "2026.04"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
     alt: 近处一个举着相机的模糊背影，远处是舷号 118 的军舰和高楼
   - file: qd-07-angler.jpg
-    place: 青岛
+    place: 青岛 奥帆中心
     date: "2026.04"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
     alt: 戴宽檐帽的人站在长满青苔的礁石上，身后是泛着光的海面
   - file: qd-08-night.jpg
+    place: 青岛
     date: "2026.04"
+    camera: Panasonic LUMIX GX9
+    lens: LUMIX G VARIO 12-60mm F3.5-5.6
     alt: 夜晚的路口，路灯下一辆车开过，留下一道红色的光
 
   # 2026
   - file: 2026-07-afterglow.jpg
+    place: 南通大学 啬园校区
     date: "2026.07"
     camera: Panasonic LUMIX GX9
     lens: LUMIX G VARIO 12-60mm F3.5-5.6
@@ -75,6 +107,7 @@ photos:
     iso: "1250"
     alt: 晚霞把云烧成橙色，下面是一栋圆柱形高楼和一片树林
   - file: 2026-11-cup.jpg
+    place: 上海人工智能实验室 楼顶
     date: "2026.11"
     camera: Panasonic LUMIX GX9
     lens: LUMIX G VARIO 12-60mm F3.5-5.6
@@ -106,6 +139,7 @@ photos:
     iso: "200"
     alt: 从天桥俯看通往静安寺的马路，车道一直延伸到金色的寺庙
   - file: sh-03-red-gate.jpg
+    place: 上海交通大学 徐汇校区
     date: "2024.07"
     camera: Panasonic LUMIX GX9
     lens: LUMIX G VARIO 12-60mm F3.5-5.6
@@ -115,6 +149,7 @@ photos:
     iso: "200"
     alt: 一个穿紫色上衣的男孩骑着共享单车经过一座绿瓦红柱的大门
   - file: sh-04-dome.jpg
+    place: 上海 静安 Apple Store
     date: "2024.07"
     camera: Panasonic LUMIX GX9
     lens: LUMIX G VARIO 12-60mm F3.5-5.6
@@ -124,6 +159,7 @@ photos:
     iso: "200"
     alt: 俯看一家店的圆形天井，金色立柱下人来人往
   - file: sh-05-red-car.jpg
+    place: 上海 浦东美术馆
     date: "2024.07"
     camera: Panasonic LUMIX GX9
     lens: LUMIX G VARIO 12-60mm F3.5-5.6
@@ -133,6 +169,7 @@ photos:
     iso: "3200"
     alt: 夜晚街口，一辆红色出租车停在路边，远处是路灯和行人
   - file: sh-06-white-room.jpg
+    place: 上海 浦东美术馆
     date: "2024.07"
     camera: Panasonic LUMIX GX9
     lens: LUMIX G VARIO 12-60mm F3.5-5.6
@@ -142,6 +179,7 @@ photos:
     iso: "200"
     alt: 一间几乎全白的空房间，墙上一扇小窗，地面倒映着窗格
   - file: sh-07-balcony.jpg
+    place: 上海 浦东美术馆
     date: "2024.07"
     camera: Panasonic LUMIX GX9
     lens: LUMIX G VARIO 12-60mm F3.5-5.6
@@ -180,55 +218,63 @@ photos:
 
   # 2025 春
   - file: 2025-01-flag.jpg
+    place: 南通大学 啬园校区
     date: "2025.04"
     camera: Panasonic LUMIX GX9
     shutter: "1/4000s"
     iso: "200"
     alt: 树干上系着一面小小的红色三角旗，背景是一片虚化的绿
   - file: 2025-02-cedar.jpg
+    place: 南通大学 啬园校区
     date: "2025.04"
     camera: Panasonic LUMIX GX9
     shutter: "1/640s"
     iso: "200"
     alt: 逆光里雪松垂下的枝叶
   - file: 2025-03-cyclist.jpg
+    place: 南通大学 啬园校区
     date: "2025.04"
     camera: Panasonic LUMIX GX9
     shutter: "1/125s"
     iso: "400"
     alt: 戴遮阳帽的女生骑着自行车从树下经过
   - file: 2025-04-familymart.jpg
+    place: 南通大学 啬园校区
     date: "2025.04"
     camera: Panasonic LUMIX GX9
     shutter: "1/2000s"
     iso: "200"
     alt: 便利店绿白蓝的招牌，上面是一树新绿
   - file: 2025-05-bridge.jpg
+    place: 南通大学 啬园校区
     date: "2025.04"
     camera: Panasonic LUMIX GX9
     shutter: "1/4000s"
     iso: "200"
     alt: 树丛和小石桥后面一栋白色的楼
   - file: 2025-06-software-park.jpg
+    place: 南通大学 啬园校区
     date: "2025.04"
     camera: Panasonic LUMIX GX9
     shutter: "1/3200s"
     iso: "200"
     alt: 树叶缝隙里露出一栋写着“上海软件园”的大楼
   - file: 2025-07-tower.jpg
-    place: 南通
+    place: 南通大学 啬园校区
     date: "2025.04"
     camera: Panasonic LUMIX GX9
     shutter: "1/4000s"
     iso: "200"
     alt: 树影后面的楼顶上立着一座铁塔
   - file: 2025-08-arbor.jpg
+    place: 南通大学 啬园校区
     date: "2025.04"
     camera: Panasonic LUMIX GX9
     shutter: "1/800s"
     iso: "200"
     alt: 石板小路尽头一座木头花架门
   - file: 2025-09-cedar-building.jpg
+    place: 南通大学 啬园校区
     date: "2025.04"
     camera: Panasonic LUMIX GX9
     lens: LUMIX G VARIO 12-60mm F3.5-5.6
@@ -238,52 +284,72 @@ photos:
     iso: "200"
     alt: 蓝天下一棵雪松立在白色楼房前
   - file: 2025-10-meadow.jpg
+    place: 南通大学 啬园校区
     date: "2025.04"
     camera: Panasonic LUMIX GX9
     shutter: "1/4000s"
     iso: "200"
     alt: 草地上开满细碎的白色小花
   - file: 2025-11-wildflower.jpg
+    place: 南通大学 啬园校区
     date: "2025.04"
     camera: Panasonic LUMIX GX9
     shutter: "1/4000s"
     iso: "800"
     alt: 落叶和草丛里伸出一枝白色的小野花
   - file: 2025-12-fleabane.jpg
+    place: 南通大学 啬园校区
     date: "2025.04"
     camera: Panasonic LUMIX GX9
     shutter: "1/4000s"
     iso: "200"
     alt: 虚化的背景前，一枝开着的一年蓬
   - file: 2025-13-little-door.jpg
+    place: 南通大学 啬园校区
     date: "2025.05"
     camera: Panasonic LUMIX GX9
     shutter: "1/500s"
     iso: "200"
     alt: 石墩下一扇打开的绿色小木门，里面画着穿学士服的小动物
 
-  # 胶片（扫描件没有 EXIF；camera 可以换成具体的相机和胶卷，日期也可以补上）
+  # 胶片：富士一次性相机拍摄，富士 SP3000 冲扫（扫描件没有 EXIF，日期可以补上）
   - file: film-01-bikes.jpg
-    camera: 胶片
+    place: 南通大学 啬园校区
+    camera: 富士一次性胶片相机
+    scan: 富士 SP3000 扫描
     alt: 路边整整齐齐排成一长排的青绿色共享单车
   - file: film-02-blossom.jpg
-    camera: 胶片
+    place: 南通大学 啬园校区
+    camera: 富士一次性胶片相机
+    scan: 富士 SP3000 扫描
     alt: 开满白花和粉花的树下停着两辆自行车，有人坐着看手机
   - file: film-03-balustrade.jpg
-    camera: 胶片
+    place: 南通大学 啬园校区
+    camera: 富士一次性胶片相机
+    scan: 富士 SP3000 扫描
     alt: 河边的石栏杆，旁边开着粉色的花
   - file: film-04-path.jpg
-    camera: 胶片
+    place: 南通大学 啬园校区
+    camera: 富士一次性胶片相机
+    scan: 富士 SP3000 扫描
     alt: 一条弯弯的小路沿着草坪和河，旁边是教学楼
   - file: film-05-river.jpg
-    camera: 胶片
+    place: 南通大学 啬园校区
+    camera: 富士一次性胶片相机
+    scan: 富士 SP3000 扫描
     alt: 阳光下泛着波光的河，近处是绿色的栏杆
   - file: film-06-lifebuoy.jpg
-    camera: 胶片
+    place: 南通大学 啬园校区
+    camera: 富士一次性胶片相机
+    scan: 富士 SP3000 扫描
     alt: 木栈道栏杆上挂着一个橙色救生圈，远处是高楼
   - file: film-07-gate-building.jpg
-    camera: 胶片
+    place: 南通大学 啬园校区
+    camera: 富士一次性胶片相机
+    scan: 富士 SP3000 扫描
     alt: 光秃秃的树后面，一栋中间架空的大楼
   - file: film-08-leaves.jpg
-    camera: 胶片
+    place: 南通大学 啬园校区
+    camera: 富士一次性胶片相机
+    scan: 富士 SP3000 扫描
     alt: 林荫道下的草地铺满了落叶

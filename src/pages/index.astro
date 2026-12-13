@@ -4,32 +4,92 @@ import HandText from "../components/HandText.astro";
 import SectionTitle from "../components/SectionTitle.astro";
 import ImageStack from "../components/ImageStack.astro";
 import FreeTime from "../components/FreeTime.astro";
+import PdfIcon from "../components/PdfIcon.astro";
 import { loadSite } from "../lib/content.mjs";
+import { loadGallery } from "../lib/gallery";
 import { withBase, isExternal } from "../lib/url";
 
 const site = loadSite();
-const { hero, menu, sections, note, contact } = site;
+const { hero, sections, contact } = site;
 
 // links with an empty href are hidden rather than rendered as dead "#" links
+// each paper's page pile gets its own scatter, seeded by the paper's position so
+// it is stable between builds: a jittered 4×2 grid of spots, shuffled, with random
+// tilt and stacking order
+const pileFor = (seed: number, n: number) => {
+  let t = seed * 2654435761 + 1;
+  const rnd = () => {
+    t = (t + 0x6d2b79f5) | 0;
+    let r = Math.imul(t ^ (t >>> 15), 1 | t);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+  const spots = Array.from({ length: 8 }, (_, i) => ({ x: -150 + (i % 4) * 100, y: i < 4 ? -42 : 52 }));
+  for (let i = spots.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [spots[i], spots[j]] = [spots[j], spots[i]]; }
+  const order = spots.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  return Array.from({ length: n }, (_, k) => {
+    const sp = spots[k % spots.length];
+    const x = Math.round(sp.x + (rnd() - 0.5) * 44);
+    const y = Math.round(sp.y + (rnd() - 0.5) * 36);
+    const r = Math.round((rnd() < 0.5 ? -1 : 1) * (4 + rnd() * 26));
+    return `--rx:${x}px;--ry:${y}px;--rr:${r}deg;--rz:${order[k % 8] + 1}`;
+  });
+};
+
 const shown = (links: { label: string; href: string }[]) => links.filter((l) => l.href);
 const contactLinks = shown(contact.links);
 const linkAttrs = (href: string) =>
   isExternal(href) ? { href, target: "_blank", rel: "noopener" } : { href: withBase(href) };
 
-const updated = new Intl.DateTimeFormat("zh-CN", {
+const updatedParts = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Shanghai",
   year: "numeric",
   month: "2-digit",
-}).format(new Date());
+}).formatToParts(new Date());
+const part = (t: string) => updatedParts.find((p) => p.type === t)?.value ?? "";
+const updated = `${part("year")}.${part("month")}`;
+
+// Folio card hover burst: PDF icons scatter out from behind the panel.
+// Hand-placed (not random) so every visit looks the same. All start together
+// and land at different times (d = duration). x / y: landing centre, % of the
+// tray; r: tilt; s: size. All of them stay behind the images.
+const burst = [
+  { x: 8, y: 15, r: -28, s: 1, d: 560, shape: "doc", paper: "#fff", band: "#E5484D", ink: "#fff" },
+  { x: 23, y: 7, r: 17, s: 0.85, d: 720, shape: "app", paper: "#E5484D", ink: "#fff", edge: "rgba(0,0,0,0.06)" },
+  { x: 37, y: 11, r: -9, s: 1.15, d: 500, shape: "doc", paper: "#1A1A1A", band: "#fff", ink: "#1A1A1A", edge: "rgba(255,255,255,0.18)" },
+  { x: 51, y: 6, r: 34, s: 0.8, d: 820, shape: "pill", paper: "#E5484D", ink: "#fff", edge: "rgba(0,0,0,0.06)" },
+  { x: 65, y: 12, r: -16, s: 1.05, d: 610, shape: "doc", paper: "#fff", band: "#00A3E0", ink: "#fff", label: "C" },
+  { x: 81, y: 7, r: 26, s: 0.9, d: 760, shape: "app", paper: "#1A1A1A", ink: "#E5484D", edge: "rgba(255,255,255,0.12)" },
+  { x: 93, y: 23, r: -38, s: 0.85, d: 660, shape: "doc", paper: "#FBF4E4", band: "#D6336C", ink: "#fff", label: "M" },
+  { x: 7, y: 55, r: 13, s: 1.1, d: 880, shape: "doc", paper: "#fff", band: "#F2C230", ink: "#1A1A1A", label: "Y" },
+  { x: 93, y: 60, r: -22, s: 0.95, d: 700, shape: "round", paper: "#E5484D", ink: "#fff", edge: "rgba(0,0,0,0.06)" },
+  { x: 10, y: 86, r: 41, s: 0.8, d: 940, shape: "doc", paper: "#F3F0E8", band: "#1A1A1A", ink: "#fff", label: "K" },
+  { x: 90, y: 89, r: -9, s: 0.9, d: 590, shape: "pill", paper: "#fff", ink: "#E5484D", edge: "rgba(229,72,77,0.45)" },
+  { x: 5, y: 36, r: -31, s: 0.75, d: 780, shape: "app", paper: "#E5484D", ink: "#fff", edge: "rgba(0,0,0,0.06)" },
+  { x: 73, y: 5, r: 22, s: 0.7, d: 860, shape: "doc", paper: "#fff", ink: "#E5484D", edge: "rgba(229,72,77,0.5)" },
+];
+
+// section numbers run 01, 02, … through the sections and contact
+const no = (i: number) => String(i + 1).padStart(2, "0");
+const countOf = (s: (typeof sections)[number]) =>
+  "items" in s && Array.isArray(s.items) && s.items.length > 0
+    ? s.items.length
+    : "photos" in s && Array.isArray(s.photos) && s.photos.length > 0
+      ? s.photos.length
+      : 0;
+
+// a light photo strip near the end of the page that leads into /gallery
+const gallery = await loadGallery();
+const teaser = gallery.draft
+  ? []
+  : gallery.featured.map((f) => gallery.photos.find((p) => p.file === f)).filter((p) => p !== undefined);
 ---
 <Base>
   <a class="skip-link" href="#main">跳到正文</a>
 
-  <header class="site-nav is-top" id="site-nav">
-    <svg class="hand-frame" viewBox="0 0 156 220" preserveAspectRatio="none" aria-hidden="true">
-      <!-- irregular hand-drawn frame, inset so the stroke never sits under glyphs -->
-      <path d="M10 14 C30 7, 55 9, 78 8 C102 7, 128 10, 146 16 C150 50, 149 90, 148 120 C147 150, 150 178, 144 204 C120 212, 95 215, 78 216 C55 217, 28 212, 12 202 C8 170, 9 140, 8 112 C7 80, 6 42, 10 14 Z" />
-    </svg>
+  <header class="site-nav" id="site-nav">
+    <span class="nav-blur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <a class="top-mark hand" href="#top"><HandText text={site.name} /></a>
     <nav class="top-nav" aria-label="导航">
       {site.nav.map((item) =>
@@ -53,42 +113,23 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
       </h1>
       {hero.lead && <p class="hero-lead">{hero.lead}</p>}
       {hero.meta.length > 0 && <ul class="hero-meta">{hero.meta.map((m) => <li>{m}</li>)}</ul>}
+      {/* doodle avatar: seven frames stacked, scripts/avatar.ts swaps which one is shown; hover waves */}
+      <div class="hero-avatar" data-avatar>
+        {["base", "blink", "happy", "wave", "tea", "tilt", "cap"].map((f, i) => (
+          <img class:list={["avatar-frame", { "is-on": i === 0 }]} data-frame={f} src={withBase(`/images/avatar/toon-${f}.webp?v=2`)} alt={i === 0 ? `${site.name}的手绘头像` : ""} aria-hidden={i === 0 ? undefined : "true"} width="800" height="800" decoding="async" fetchpriority={i === 0 ? "high" : "low"} />
+        ))}
+      </div>
     </section>
 
-    {menu && menu.items.length > 0 && (
-      <section class="menu" aria-labelledby="menu-title">
-        <svg class="menu-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M8 10 C90 4, 200 7, 300 6 C350 5, 380 8, 392 12 C396 80, 394 160, 395 220 C396 260, 394 280, 390 292 C300 297, 200 295, 120 296 C70 297, 30 295, 10 290 C5 230, 7 160, 6 100 C5 60, 6 30, 8 10 Z" />
-        </svg>
-        <div class="menu-head">
-          <h2 class="hand" id="menu-title"><HandText text={menu.title} /></h2>
-          {menu.en && <span class="en" lang="en">{menu.en}</span>}
-        </div>
-        <ol class="menu-list">
-          {menu.items.map((m) => (
-            <li>
-              <a class="menu-item" href={`#${m.target}`}>
-                <span class="menu-line">
-                  <span class="menu-name hand"><HandText text={m.name} /></span>
-                  {m.tag && <span class="menu-tag">{m.tag}</span>}
-                  <span class="menu-dots" aria-hidden="true"></span>
-                  <span class="menu-go" aria-hidden="true">→</span>
-                </span>
-                {m.desc && <span class="menu-desc">{m.desc}</span>}
-                {m.ingredients && <span class="menu-ing"><span class="menu-ing-label">配料</span>{m.ingredients}</span>}
-              </a>
-            </li>
-          ))}
-        </ol>
-        {menu.footnote && <p class="menu-foot">{menu.footnote}</p>}
-      </section>
-    )}
-
-    {sections.map((s) => (
+    {sections.map((s, i) => (
       <section class="section" id={s.id}>
         <div class="section-head">
+          <div class="sec-meta">
+            <span class="sec-no">{no(i)}</span>
+            {s.en && <span lang="en">{s.en}</span>}
+            {countOf(s) > 0 && <span class="sec-count">{countOf(s)} 项</span>}
+          </div>
           <h2 class="hand"><SectionTitle title={s.title} image={s.titleImage} /></h2>
-          {s.en && <div class="en" lang="en">{s.en}</div>}
         </div>
         {s.intro && <p class="section-intro">{s.intro}</p>}
 
@@ -108,7 +149,7 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
                     </div>
                   )}
                   {shown(p.links).length > 0 && (
-                    <div class="item-links">{shown(p.links).map((l) => <a {...linkAttrs(l.href)}>{l.label} ↗</a>)}</div>
+                    <div class="item-links">{shown(p.links).map((l) => <a {...linkAttrs(l.href)}>{l.label} <span class="arr" aria-hidden="true">↗</span></a>)}</div>
                   )}
                 </div>
                 <ImageStack images={p.images} label={p.name} />
@@ -117,14 +158,145 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
           </div>
         )}
 
+        {s.layout === "works" && (
+          <div class="works">
+            {s.items.map((w, i) => {
+              const primary = shown(w.links)[0];
+              const Media = primary ? "a" : "div";
+              return (
+                <article class="work">
+                  <Media
+                    class:list={["work-media", { "is-stack": w.images.length > 1 && w.media === "shot", "is-panel": w.media === "panel", "is-browser": w.media === "browser" }]}
+                    {...(primary ? linkAttrs(primary.href) : {})}
+                    aria-label={primary ? `${w.name}：${primary.label}` : undefined}
+                  >
+                    {w.media === "panel" && (
+                      <span class="work-burst" aria-hidden="true">
+                        {burst.map((b) => (
+                          <span class="pdf-ico" style={`--x:${b.x}%;--y:${b.y}%;--r:${b.r}deg;--s:${b.s};--d:${b.d}ms`}>
+                            <PdfIcon shape={b.shape as any} paper={b.paper} band={b.band} ink={b.ink} label={b.label} edge={b.edge} />
+                          </span>
+                        ))}
+                      </span>
+                    )}
+                    {w.media === "browser" && w.images[0] && (
+                      <span class="browser">
+                        <span class="bw-bar" aria-hidden="true">
+                          <i></i><i></i><i></i>
+                          <span class="bw-url mono">{primary ? new URL(primary.href).host : ""}</span>
+                        </span>
+                        <span class="bw-view">
+                          <img class="bw-page" src={withBase(w.images[0].src)} alt={w.images[0].alt || w.name} loading="lazy" decoding="async" />
+                        </span>
+                      </span>
+                    )}
+                    {/* two or more pictures pile up like stacked notifications:
+                        the first in front, the rest peeking out above it */}
+                    {w.media !== "browser" && w.images.slice(0, 3).map((img, k) => img.video ? (
+                      <span class="work-shot is-video" data-depth={k}>
+                        <video
+                          data-autoplay
+                          src={withBase(img.video)}
+                          poster={withBase(img.src)}
+                          muted
+                          loop
+                          playsinline
+                          preload="none"
+                          width="1280"
+                          height="800"
+                          aria-label={img.alt || w.name}
+                        ></video>
+                      </span>
+                    ) : (
+                      <img
+                        class="work-shot"
+                        data-depth={k}
+                        src={withBase(img.src)}
+                        alt={k === 0 ? img.alt || w.name : ""}
+                        aria-hidden={k > 0 ? "true" : undefined}
+                        loading={i === 0 && k === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                      />
+                    )).reverse()}
+                  </Media>
+                  <div class="work-text">
+                    <div class="work-top">
+                      <h3>{w.name}</h3>
+                      {w.role && <span class="work-role">{w.role}</span>}
+                    </div>
+                    {(w.tagline || w.summary) && <p class="work-line">{w.tagline || w.summary}</p>}
+                    {w.facts.length > 0 && (
+                      <div class="work-facts">
+                        {w.facts.map((f) => <span><strong>{f.label}</strong>{f.value}</span>)}
+                      </div>
+                    )}
+                    {shown(w.links).length > 0 && (
+                      <div class="item-links">{shown(w.links).map((l) => <a {...linkAttrs(l.href)}>{l.label} <span class="arr" aria-hidden="true">↗</span></a>)}</div>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+
         {s.layout === "cards" && (
           <div class="collab-grid">
             {s.items.map((c) => (
               <article class="collab">
+                <div class="collab-head">
+                  <span class:list={["collab-logo", { "is-empty": !c.logo }]} aria-hidden={c.logo ? undefined : "true"}>
+                    {c.logo ? <img src={withBase(c.logo)} alt={`${c.org || c.name} logo`} loading="lazy" decoding="async" /> : (`${c.org || ""} ${c.name}`.match(/[A-Za-z]+/)?.[0] || c.name).slice(0, 1)}
+                  </span>
+                  {c.when && <div class="when mono">{c.when}</div>}
+                </div>
+                {c.org && <div class="collab-org">{c.org}</div>}
                 <h3>{c.name}</h3>
-                {c.when && <div class="when">{c.when}</div>}
                 {c.summary && <p>{c.summary}</p>}
                 {c.points.length > 0 && <ul>{c.points.map((pt) => <li>{pt}</li>)}</ul>}
+              </article>
+            ))}
+          </div>
+        )}
+
+        {s.layout === "cards" && s.events.length > 0 && (
+          <ul class="events-wall" data-events-wall>
+            {s.events.map((e) => (
+              <li class="ev">
+                <button class="ev-btn" type="button" aria-label={`${e.name}${e.date ? "，" + e.date : ""}`}>
+                  <img src={withBase(e.src)} alt={e.alt || e.name} style={e.focus ? `object-position: ${e.focus} top` : undefined} loading="lazy" decoding="async" />
+                  <span class="ev-cap" aria-hidden="true"><b>{e.name}</b>{e.date && <span class="mono">{e.date}</span>}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {s.layout === "papers" && (
+          <div class="papers">
+            {s.items.map((r, pi) => (
+              <article class="paper">
+                <div class="paper-text">
+                  <h3>{r.name}</h3>
+                  <div class="paper-venue">
+                    {(r.venue || r.badge) && <span class="paper-journal">{r.venue || r.badge}</span>}
+                    {r.tier && <span class="paper-tier">{r.tier}</span>}
+                    {r.author && <span class="paper-tier paper-author">{r.author}</span>}
+                  </div>
+                  {shown(r.links).length > 0 && (
+                    <div class="item-links">{shown(r.links).map((l) => <a {...linkAttrs(l.href)}>{l.label} <span class="arr" aria-hidden="true">↗</span></a>)}</div>
+                  )}
+                </div>
+                {r.images.length > 0 && (
+                  <div class="paper-pages">
+                    {/* up to eight pages lie scattered across the desk; on hover the
+                        first three lift out of the pile, straighten and line up
+                        (first page at left, on top); the rest stay put behind */}
+                    {(() => { const pile = pileFor(pi + 1, Math.min(8, r.images.length)); return r.images.slice(0, 8).map((img, k) => (
+                      <img class="paper-page" data-p={k} style={pile[k]} src={withBase(img.src)} alt={k === 0 ? img.alt || r.name : ""} aria-hidden={k > 0 ? "true" : undefined} loading="lazy" decoding="async" />
+                    )); })()}
+                  </div>
+                )}
               </article>
             ))}
           </div>
@@ -134,13 +306,13 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
           <div class="research-list">
             {s.items.map((r) => (
               <article class:list={["research-item", { "has-stack": r.images.length > 0 }]}>
-                <div class="year">{r.year}</div>
+                <div class="year mono">{r.year}</div>
                 <div class="research-body">
                   {r.badge && <div class="badge">{r.badge}</div>}
                   <h3>{r.name}</h3>
                   {r.summary && <p>{r.summary}</p>}
                   {shown(r.links).length > 0 && (
-                    <div class="item-links">{shown(r.links).map((l) => <a {...linkAttrs(l.href)}>{l.label} ↗</a>)}</div>
+                    <div class="item-links">{shown(r.links).map((l) => <a {...linkAttrs(l.href)}>{l.label} <span class="arr" aria-hidden="true">↗</span></a>)}</div>
                   )}
                 </div>
                 <ImageStack images={r.images} label={r.name} />
@@ -174,7 +346,7 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
                     </li>
                   ))}
                 </ol>
-                {s.playlist?.href && <div class="item-links"><a {...linkAttrs(s.playlist.href)}>{s.playlist.label} ↗</a></div>}
+                {s.playlist?.href && <div class="item-links"><a {...linkAttrs(s.playlist.href)}>{s.playlist.label} <span class="arr" aria-hidden="true">↗</span></a></div>}
               </div>
             )}
           </div>
@@ -182,15 +354,34 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
       </section>
     ))}
 
-    <section class="note-strip" aria-labelledby="note-title">
-      <div>
-        <h2 class="title hand" id="note-title"><HandText text={note.title} /></h2>
-        {note.en && <div class="en" lang="en">{note.en}</div>}
-      </div>
-      <div>{note.paragraphs.map((t) => <p>{t}</p>)}</div>
-    </section>
+    {teaser.length > 0 && (
+      <aside class="photo-teaser" aria-label="摄影">
+        <p class="pt-omt" lang="en">one more thing…</p>
+        <div class="pt-head">
+          <span class="pt-title">{gallery.title}<span class="mono"> · {gallery.photos.length} 张</span></span>
+          <a class="pt-more" href={withBase("/gallery")}>进入影集 <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="pt-row">
+          {teaser.map((p) => (
+            <li style={`--ar:${p.width / p.height}`}>
+              <a href={withBase(`/gallery/#p${p.index}`)} aria-label={`看第 ${p.index} 张：${p.place || p.alt}`}>
+                <picture>
+                  <source type="image/avif" srcset={p.avif} sizes="(max-width: 640px) 60vw, 360px" />
+                  <img src={p.fallback} srcset={p.webp} sizes="(max-width: 640px) 60vw, 360px" alt={p.alt || p.place} width={p.width} height={p.height} loading="lazy" decoding="async" style={`background:${p.color}`} />
+                </picture>
+                {p.place && <span class="pt-cap">{p.place}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
 
     <section class="contact" id="contact">
+      <div class="sec-meta">
+        <span class="sec-no">{no(sections.length)}</span>
+        <span lang="en">Contact</span>
+      </div>
       <h2 class="hand"><SectionTitle title={contact.title} image={contact.titleImage} /></h2>
       {contact.lead && <p class="contact-lead">{contact.lead}</p>}
       {contact.freetime && <FreeTime {...contact.freetime} />}
@@ -201,12 +392,25 @@ const updated = new Intl.DateTimeFormat("zh-CN", {
       )}
     </section>
 
-    <p class="foot">最后更新 · {updated}</p>
+    <p class="foot">
+      <span>最后更新 · {updated}</span>
+      <span class="grid-hint"><kbd>G</kbd>显示网格</span>
+    </p>
   </main>
+
+  <div class="grid-overlay" aria-hidden="true">
+    <div class="grid-overlay-inner">{Array.from({ length: 12 }, () => <i />)}</div>
+    <span class="grid-tag" data-grid-tag>12 栏 · 栏距 24</span>
+  </div>
 
   <script>
     import "../scripts/nav.ts";
     import "../scripts/stack.ts";
     import "../scripts/freetime.ts";
+    import "../scripts/grid.ts";
+    import "../scripts/events.ts";
+    import "../scripts/avatar.ts";
+    import "../scripts/live.ts";
+    import "../scripts/videos.ts";
   </script>
 </Base>

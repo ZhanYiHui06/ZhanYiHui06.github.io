@@ -22,6 +22,8 @@ const schema = z.object({
   title: text,
   en: optionalText,
   intro: optionalText,
+  // file names of the few photos previewed on the homepage, in this order
+  featured: z.array(text).default([]),
   photos: z
     .array(
       z.object({
@@ -30,6 +32,7 @@ const schema = z.object({
         date: optionalText,
         camera: optionalText,
         lens: optionalText,
+        scan: optionalText,
         focal: optionalText,
         aperture: optionalText,
         shutter: optionalText,
@@ -54,6 +57,7 @@ const WIDTHS = [480, 800, 1200, 1600, 2400];
 
 export interface Photo {
   index: number;
+  file: string;
   place: string;
   date: string;
   camera: string;
@@ -62,7 +66,7 @@ export interface Photo {
   aperture: string;
   shutter: string;
   iso: string;
-  gear: string; // "camera · lens", shown under the enlarged photo
+  gear: string; // "camera · lens · scan", shown under the enlarged photo
   exposure: string; // "focal · aperture · shutter · ISO"
   alt: string;
   credit: string;
@@ -102,7 +106,7 @@ async function build(entry: z.infer<typeof schema>["photos"][number], index: num
   return {
     index: index + 1,
     ...entry,
-    gear: [entry.camera, entry.lens].filter(Boolean).join(" · "),
+    gear: [entry.camera, entry.lens, entry.scan].filter(Boolean).join(" · "),
     exposure: [entry.focal, entry.aperture, entry.shutter, iso].filter(Boolean).join(" · "),
     width: meta.width,
     height: meta.height,
