@@ -42,7 +42,7 @@ sections:
   - id: product
     nav: 产品
     layout: works
-    title: 独立出品 # hand
+    title: 做过的产品 # hand
     en: Products I built
     intro: 我做的产品大多始于一个具体的麻烦：自己或身边的朋友遇到了问题，市面上又没有合适的工具，于是自己动手做。
     items:
@@ -85,9 +85,9 @@ sections:
           - { src: /images/works/deeplearner-scroll.webp, alt: DeepLearner 人工智能学习社官网首页长图 }
 
   - id: tech
-    nav: 技术
+    nav: 研究
     layout: papers
-    title: 实验室日常 # hand
+    title: 论文与研究 # hand
     en: Research
     intro: 本科期间主要做计算机视觉，遥感和医学影像方向都有论文。从搭模型、调参到回复审稿意见都亲手做过，所以对算法能做到什么、在哪里容易出问题有比较实际的判断，和工程师讨论方案时能说到一起。
     # 每篇一张卡：左边标题、期刊/会议、级别；右边最多八页论文截图，像随手摊在桌上。
@@ -196,8 +196,8 @@ sections:
   - id: campus
     nav: 校园
     layout: cards
-    title: 线下主理 # hand
-    en: Campus & community
+    title: 社团与活动 # hand
+    en: Clubs & events
     intro: 南通不是一线城市，大厂的活动和 AI 相关的交流很少主动来到学校。与其等，不如自己把它们请进来。
     items:
       - name: TRAE 校园大使
