@@ -95,9 +95,9 @@ sections:
           - { label: 在线体验, href: "https://demowall.ruofu.site" }
           - { label: GitHub, href: "https://github.com/ZhanYiHui06/TRAE-Hackathon-Wall" }
         images:
-          - { src: /images/works/hackwall-live-poster.webp, video: /images/works/hackwall-live.mp4, alt: 投影大屏：闪电开发倒计时，签到选手的头像在 3D 地球上转动（演示版虚构数据） }
-          - { src: /images/works/hackwall-demo-coverflow.webp, alt: 投影大屏作品轮播：左边是作品封面，右边是抽到的主题和玩法 }
-          - { src: /images/works/hackwall-demo-showcase.webp, alt: 全场作品展廊 }
+          - { src: /images/works/hackwall-live-poster.webp?v=2, video: /images/works/hackwall-live.mp4?v=2, alt: 投影大屏：闪电开发倒计时，签到选手的头像在 3D 地球上转动（演示版虚构数据） }
+          - { src: /images/works/hackwall-demo-coverflow.webp?v=2, alt: 投影大屏作品轮播：左边是作品封面，右边是抽到的主题和玩法 }
+          - { src: /images/works/hackwall-demo-showcase.webp?v=2, alt: 全场作品展廊 }
 
   - id: tech
     nav: 研究
