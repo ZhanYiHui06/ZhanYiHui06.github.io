@@ -109,7 +109,7 @@ const countOf = (s: (typeof sections)[number]) =>
       {/* doodle avatar: seven frames stacked, scripts/avatar.ts swaps which one is shown; hover waves */}
       <div class="hero-avatar" data-avatar>
         {["base", "blink", "happy", "wave", "tea", "tilt", "cap"].map((f, i) => (
-          <img class:list={["avatar-frame", { "is-on": i === 0 }]} data-frame={f} src={withBase(`/images/avatar/toon-${f}.webp`)} alt={i === 0 ? `${site.name}的手绘头像` : ""} aria-hidden={i === 0 ? undefined : "true"} width="800" height="800" decoding="async" fetchpriority={i === 0 ? "high" : "low"} />
+          <img class:list={["avatar-frame", { "is-on": i === 0 }]} data-frame={f} src={withBase(`/images/avatar/toon-${f}.webp?v=2`)} alt={i === 0 ? `${site.name}的手绘头像` : ""} aria-hidden={i === 0 ? undefined : "true"} width="800" height="800" decoding="async" fetchpriority={i === 0 ? "high" : "low"} />
         ))}
       </div>
     </section>
