@@ -198,7 +198,7 @@ sections:
     layout: cards
     title: 社团与活动 # hand
     en: Clubs & events
-    intro: 南通不是一线城市，也没有互联网就业资源，大厂的活动和 AI 相关的交流机会很少主动来到南通大学。与其等，不如自己主动尝试建联。
+    intro: 南通不是一线城市，互联网就业资源很少，大厂的活动和 AI 相关的交流机会很少主动来到南通大学。与其等，不如自己主动尝试建联。
     items:
       - name: TRAE 校园大使
         org: 字节跳动
