@@ -407,7 +407,14 @@ em { font-style: normal; color: var(--ink); }
   display: block;
   overflow: hidden;
   font: italic 400 clamp(64px, 7vw, 112px) / 0.8 var(--serif);
-  padding: 0.06em 0.04em 0.04em;
+  /* italic glyphs (the 7's top bar especially) overhang their advance width;
+     pad the right so overflow never clips them, and pull the gap back in */
+  padding: 0.06em 0.2em 0.04em 0.04em;
+  margin-right: -0.12em;
+}
+/* where supported, clip only vertically (for the rolling counter) */
+@supports (overflow: clip) {
+  .view-num { overflow: visible; overflow-y: clip; }
 }
 .view-num { flex-shrink: 0; }
 .view-num > span { display: block; }
