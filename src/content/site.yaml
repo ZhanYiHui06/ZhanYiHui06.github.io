@@ -211,7 +211,7 @@ sections:
           - 落地校级活动 20+ 场
           - 促成社团与 6 家企业合作
           - 与观猹建立长期合作
-    # 照片墙：每张一个活动。照片放进 public/images/events/，name 写活动名，date 写时间。
+    # 照片墙：每张一个活动。照片放进 public/images/events/（先裁成 4:3，放大后正好填满 4×3 格），name 写活动名，date 写时间。
     # 平时都是小方块，悬停（手机上点一下）时放大成 3×3，其余照片被挤开。date 不知道可以不写。
     events:
       - { src: /images/events/shine-1.webp, name: "闪光点背后的故事 · 第一期", date: "2025.09.14" }

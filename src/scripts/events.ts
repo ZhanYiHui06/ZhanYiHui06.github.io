@@ -32,6 +32,9 @@ for (const wall of document.querySelectorAll<HTMLElement>("[data-events-wall]"))
   // the open photo keeps its own aspect ratio: fit it inside its grid block
   const fit = (t: HTMLElement) => {
     const W = t.clientWidth, H = t.clientHeight, ar = ratio(t);
+    // photos are cropped to the block's shape (4:3), so a near match just fills it;
+    // anything far off is letterboxed rather than cropped
+    if (Math.abs(W / H / ar - 1) < 0.04) return unfit(t);
     const w = W / H > ar ? H * ar : W, h = w / ar;
     Object.assign(btnOf(t).style, { left: `${(W - w) / 2}px`, top: `${(H - h) / 2}px`, width: `${w}px`, height: `${h}px` });
   };
