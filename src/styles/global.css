@@ -229,7 +229,7 @@ a:focus-visible {
   position: absolute;
   z-index: 0;
   inset: 0 0 auto;
-  height: calc(var(--nav-h) + 36px);
+  height: calc(var(--nav-h) + 48px);
   pointer-events: none;
   background: linear-gradient(to bottom, rgba(252, 251, 248, 0.82) 0%, rgba(252, 251, 248, 0.6) 50%, rgba(252, 251, 248, 0) 100%);
 }
@@ -237,17 +237,25 @@ a:focus-visible {
 .nav-blur i {
   position: absolute;
   inset: 0;
-  backdrop-filter: blur(var(--b));
-  -webkit-backdrop-filter: blur(var(--b));
   mask-image: linear-gradient(to top, transparent var(--m0), #000 var(--m1), #000 var(--m2), transparent var(--m3));
   -webkit-mask-image: linear-gradient(to top, transparent var(--m0), #000 var(--m1), #000 var(--m2), transparent var(--m3));
 }
-.nav-blur i:nth-child(1) { --b: 0.5px; --m0: 0%;    --m1: 14.3%; --m2: 28.6%; --m3: 42.9%; }
-.nav-blur i:nth-child(2) { --b: 1px;   --m0: 14.3%; --m1: 28.6%; --m2: 42.9%; --m3: 57.1%; }
-.nav-blur i:nth-child(3) { --b: 2px;   --m0: 28.6%; --m1: 42.9%; --m2: 57.1%; --m3: 71.4%; }
-.nav-blur i:nth-child(4) { --b: 4px;   --m0: 42.9%; --m1: 57.1%; --m2: 71.4%; --m3: 85.7%; }
-.nav-blur i:nth-child(5) { --b: 8px;   --m0: 57.1%; --m1: 71.4%; --m2: 85.7%; --m3: 100%; }
-.nav-blur i:nth-child(6) { --b: 16px;  --m0: 71.4%; --m1: 85.7%; --m2: 100%;  --m3: 100%; }
+/* literal radii: the minifier merges a standard + -webkit- pair in one rule
+   and keeps only the last, which left Chrome with no blur at all */
+.nav-blur i:nth-child(1) { --m0: 0%; --m1: 14.3%; --m2: 28.6%; --m3: 42.9%; backdrop-filter: blur(1px); }
+.nav-blur i:nth-child(2) { --m0: 14.3%; --m1: 28.6%; --m2: 42.9%; --m3: 57.1%; backdrop-filter: blur(2px); }
+.nav-blur i:nth-child(3) { --m0: 28.6%; --m1: 42.9%; --m2: 57.1%; --m3: 71.4%; backdrop-filter: blur(4px); }
+.nav-blur i:nth-child(4) { --m0: 42.9%; --m1: 57.1%; --m2: 71.4%; --m3: 85.7%; backdrop-filter: blur(8px); }
+.nav-blur i:nth-child(5) { --m0: 57.1%; --m1: 71.4%; --m2: 85.7%; --m3: 100%; backdrop-filter: blur(14px); }
+.nav-blur i:nth-child(6) { --m0: 71.4%; --m1: 85.7%; --m2: 100%; --m3: 100%; backdrop-filter: blur(24px); }
+/* older Safari wants the prefix; kept in its own rules so the minifier
+   does not merge it over the standard property */
+.nav-blur i:nth-child(1) { -webkit-backdrop-filter: blur(1px); }
+.nav-blur i:nth-child(2) { -webkit-backdrop-filter: blur(2px); }
+.nav-blur i:nth-child(3) { -webkit-backdrop-filter: blur(4px); }
+.nav-blur i:nth-child(4) { -webkit-backdrop-filter: blur(8px); }
+.nav-blur i:nth-child(5) { -webkit-backdrop-filter: blur(14px); }
+.nav-blur i:nth-child(6) { -webkit-backdrop-filter: blur(24px); }
 
 .top-mark,
 .top-nav a {
