@@ -730,39 +730,50 @@ a:focus-visible {
 
 .paper-pages { position: relative; min-height: 240px; }
 .paper-page {
-  --x: 0px; --y: 0px; --r: 0deg; --z: 1;
+  --x: 0px; --y: 0px; --r: 0deg; --s: 1; --z: 1;
   position: absolute;
-  left: calc(50% - 75px);
-  top: 34px;
-  width: 150px;
+  left: calc(50% - 70px);
+  top: calc(50% - 95px);
+  width: 140px;
   height: auto;
   z-index: var(--z);
   border-radius: 3px;
-  box-shadow: 0 0 0 0.5px rgba(26, 26, 26, 0.14), 0 1px 3px rgba(26, 26, 26, 0.06), 0 12px 26px -12px rgba(26, 26, 26, 0.3);
+  box-shadow: 0 0 0 0.5px rgba(26, 26, 26, 0.14), 0 1px 3px rgba(26, 26, 26, 0.06), 0 10px 22px -12px rgba(26, 26, 26, 0.3);
   translate: var(--x) var(--y);
   rotate: var(--r);
+  scale: var(--s);
   transition:
     translate var(--d-morph) var(--ease-apple) var(--delay, 0ms),
     rotate var(--d-morph) var(--ease-apple) var(--delay, 0ms),
-    opacity var(--d-base) ease var(--delay, 0ms),
-    box-shadow var(--d-base) ease;
+    scale var(--d-morph) var(--ease-apple) var(--delay, 0ms),
+    filter var(--d-base) ease,
+    box-shadow var(--d-morph) ease;
 }
-/* at rest: tossed on the desk, overlapping at odd angles */
-.paper-page[data-p="0"] { --x: -62px; --y: 8px;  --r: -9deg;  --z: 5; }
-.paper-page[data-p="1"] { --x: 46px;  --y: -4px; --r: 12deg;  --z: 3; }
-.paper-page[data-p="2"] { --x: 4px;   --y: 30px; --r: 3deg;   --z: 4; }
-.paper-page[data-p="3"] { --x: -128px; --y: 42px; --r: -21deg; --z: 1; }
-.paper-page[data-p="4"] { --x: 112px; --y: 40px; --r: 24deg;  --z: 2; }
+/* at rest: eight pages tossed across the whole right side, the three key
+   pages buried somewhere in the middle of the pile */
+.paper-page[data-p="3"] { --x: -150px; --y: -46px; --r: -17deg; --z: 1; }
+.paper-page[data-p="4"] { --x: 150px;  --y: -40px; --r: 14deg;  --z: 2; }
+.paper-page[data-p="5"] { --x: -158px; --y: 58px;  --r: 8deg;   --z: 3; }
+.paper-page[data-p="6"] { --x: 160px;  --y: 62px;  --r: -11deg; --z: 4; }
+.paper-page[data-p="1"] { --x: -62px;  --y: -30px; --r: 21deg;  --z: 5; }
+.paper-page[data-p="2"] { --x: 72px;   --y: 18px;  --r: -24deg; --z: 6; }
+.paper-page[data-p="7"] { --x: 8px;    --y: 64px;  --r: 33deg;  --z: 7; }
+.paper-page[data-p="0"] { --x: -24px;  --y: 2px;   --r: -7deg;  --z: 8; }
 
 @media (hover: hover) {
   .paper:hover { background: #EDE9DF; }
-  /* on hover: the three key pages straighten and line up, first page at the
-     left and each next one tucked a little lower behind it */
-  .paper:hover .paper-page[data-p="0"] { --x: -150px; --y: -8px; --r: 0deg; --delay: 0ms; }
-  .paper:hover .paper-page[data-p="1"] { --x: -8px;   --y: 4px;  --r: 0deg; --delay: 50ms; }
-  .paper:hover .paper-page[data-p="2"] { --x: 134px;  --y: 16px; --r: 0deg; --delay: 100ms; }
-  .paper:hover .paper-page[data-p="3"] { --x: -70px;  --y: 70px; --r: -4deg; opacity: 0; }
-  .paper:hover .paper-page[data-p="4"] { --x: 70px;   --y: 70px; --r: 4deg;  opacity: 0; }
+  /* on hover: the three key pages rise out of the pile, straighten, grow, and
+     line up on one baseline, centred, each overlapping the next (first on top) */
+  .paper:hover .paper-page[data-p="0"],
+  .paper:hover .paper-page[data-p="1"],
+  .paper:hover .paper-page[data-p="2"] {
+    --r: 0deg; --s: 1.22; --y: 0px;
+    box-shadow: 0 0 0 0.5px rgba(26, 26, 26, 0.14), 0 2px 4px rgba(26, 26, 26, 0.06), 0 22px 40px -16px rgba(26, 26, 26, 0.4);
+  }
+  .paper:hover .paper-page[data-p="0"] { --x: -118px; --z: 13; --delay: 0ms; }
+  .paper:hover .paper-page[data-p="1"] { --x: 0px;    --z: 12; --delay: 45ms; }
+  .paper:hover .paper-page[data-p="2"] { --x: 118px;  --z: 11; --delay: 90ms; }
+  .paper:hover .paper-page:nth-child(n + 4) { filter: blur(1.5px) brightness(0.97); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1376,7 +1387,8 @@ html[data-grid] .grid-overlay { display: block; }
   .works > .work { grid-column: 1 / -1; }
   .paper { grid-template-columns: 1fr; min-height: 0; }
   .paper-text { padding: var(--s-6) var(--s-6) 0; }
-  .paper-pages { height: 220px; }
+  .paper-pages { height: 260px; margin-top: var(--s-4); }
+  .paper-pages .paper-page { scale: calc(var(--s) * 0.72); }
   .works { row-gap: var(--s-7); }
   .note-strip { row-gap: var(--s-5); }
   .research-item { row-gap: var(--s-2); }
