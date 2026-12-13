@@ -79,7 +79,7 @@ const section = z.discriminatedUnion("layout", [
   z.object({ ...sectionHead, layout: z.literal("works"), items: z.array(rowItem).default([]) }),
   z.object({ ...sectionHead, layout: z.literal("cards"), items: z.array(cardItem).default([]),
     // photo wall of events under the cards; hover/tap grows one thumbnail to 3×3
-    events: z.array(z.object({ src: z.string(), name: z.string(), date: optionalText, alt: optionalText })).default([]) }),
+    events: z.array(z.object({ src: z.string(), name: z.string(), date: optionalText, alt: optionalText, focus: z.enum(["left", "right", "center"]).optional() })).default([]) }),
   z.object({ ...sectionHead, layout: z.literal("list"), items: z.array(listItem).default([]) }),
   z.object({ ...sectionHead, layout: z.literal("papers"), items: z.array(paperItem).default([]) }),
   z.object({

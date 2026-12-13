@@ -206,7 +206,7 @@ const countOf = (s: (typeof sections)[number]) =>
             {s.events.map((e) => (
               <li class="ev">
                 <button class="ev-btn" type="button" aria-label={`${e.name}${e.date ? "，" + e.date : ""}`}>
-                  <img src={withBase(e.src)} alt={e.alt || e.name} loading="lazy" decoding="async" />
+                  <img src={withBase(e.src)} alt={e.alt || e.name} style={e.focus ? `object-position: ${e.focus} top` : undefined} loading="lazy" decoding="async" />
                   <span class="ev-cap" aria-hidden="true"><b>{e.name}</b>{e.date && <span class="mono">{e.date}</span>}</span>
                 </button>
               </li>

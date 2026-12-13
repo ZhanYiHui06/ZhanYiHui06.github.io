@@ -1,6 +1,6 @@
 // Event photo wall. Hover (after a short intent delay) or tap a thumbnail and it
-// grows from its corner to a block of about --grow cells, shown at the photo's own
-// aspect ratio; the other thumbnails reflow around it. All movement is FLIP:
+// grows from its corner to a 4×3 block (3×4 for portrait) that it fills edge to
+// edge; the other thumbnails reflow around it. All movement is FLIP:
 // measure, change the grid, measure again, then animate from where things were.
 const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 const DUR = 560;
@@ -29,15 +29,8 @@ for (const wall of document.querySelectorAll<HTMLElement>("[data-events-wall]"))
     const img = t.querySelector("img");
     return img && img.naturalWidth ? img.naturalWidth / img.naturalHeight : 4 / 3;
   };
-  // the open photo keeps its own aspect ratio: fit it inside its grid block
-  const fit = (t: HTMLElement) => {
-    const W = t.clientWidth, H = t.clientHeight, ar = ratio(t);
-    // photos are cropped to the block's shape (4:3), so a near match just fills it;
-    // anything far off is letterboxed rather than cropped
-    if (Math.abs(W / H / ar - 1) < 0.04) return unfit(t);
-    const w = W / H > ar ? H * ar : W, h = w / ar;
-    Object.assign(btnOf(t).style, { left: `${(W - w) / 2}px`, top: `${(H - h) / 2}px`, width: `${w}px`, height: `${h}px` });
-  };
+  // the open photo always fills its whole grid block edge to edge (photos are
+  // pre-cropped to 4:3, object-fit: cover absorbs the few pixels of gap maths)
   const unfit = (t: HTMLElement) => {
     const st = btnOf(t).style;
     st.left = st.top = st.width = st.height = "";
@@ -108,11 +101,9 @@ for (const wall of document.querySelectorAll<HTMLElement>("[data-events-wall]"))
       t.style.gridColumn = `${c + 1} / span ${sc}`;
       t.style.gridRow = `${row + 1} / span ${sr}`;
       t.classList.add("is-open");
-      fit(t);
       open = t;
     });
   };
-  new ResizeObserver(() => open && fit(open)).observe(wall);
 
   const hover = matchMedia("(hover: hover) and (pointer: fine)");
   wall.addEventListener("pointermove", (e) => { lastX = e.clientX; lastY = e.clientY; });
