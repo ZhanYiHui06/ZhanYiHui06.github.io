@@ -363,6 +363,7 @@ a:focus-visible {
 }
 @media (max-width: 980px) {
   /* on narrow screens the drawing sits above the greeting, in the hero's top space */
+  .hero { min-height: 0; padding-top: var(--s-4); }
   .hero-avatar { position: relative; grid-row: 1; right: auto; top: auto; translate: none; width: 180px; margin: calc(-1 * var(--s-5)) 0 -8px -24px; }
 }
 
