@@ -132,7 +132,7 @@ const countOf = (s: (typeof sections)[number]) =>
               return (
                 <article class="work">
                   <Media
-                    class:list={["work-media", { "is-stack": w.images.length > 1 && w.media !== "panel", "is-panel": w.media === "panel" }]}
+                    class:list={["work-media", { "is-stack": w.images.length > 1 && w.media === "shot", "is-panel": w.media === "panel", "is-browser": w.media === "browser" }]}
                     {...(primary ? linkAttrs(primary.href) : {})}
                     aria-label={primary ? `${w.name}：${primary.label}` : undefined}
                   >
@@ -145,9 +145,20 @@ const countOf = (s: (typeof sections)[number]) =>
                         ))}
                       </span>
                     )}
+                    {w.media === "browser" && w.images[0] && (
+                      <span class="browser">
+                        <span class="bw-bar" aria-hidden="true">
+                          <i></i><i></i><i></i>
+                          <span class="bw-url mono">{primary ? new URL(primary.href).host : ""}</span>
+                        </span>
+                        <span class="bw-view">
+                          <img class="bw-page" src={withBase(w.images[0].src)} alt={w.images[0].alt || w.name} loading="lazy" decoding="async" />
+                        </span>
+                      </span>
+                    )}
                     {/* two or more pictures pile up like stacked notifications:
                         the first in front, the rest peeking out above it */}
-                    {w.images.slice(0, 3).map((img, k) => (
+                    {w.media !== "browser" && w.images.slice(0, 3).map((img, k) => (
                       <img
                         class="work-shot"
                         data-depth={k}

@@ -74,14 +74,15 @@ sections:
           - { src: /images/works/folio-poster.jpg, alt: 一张跑步主题的海报 }
       - name: DeepLearner 社团官网
         role: 独立开发者 · 1 个月
-        tagline: 学校 AI 社团的官网，从整理资料、设计界面到写代码部署，一个人搭起来。
+        tagline: 社团的线上门面：活动、影像、合作伙伴和入社入口收进一个站，中英双语。信息架构、视觉、前端到部署都由我一个人完成。
+        media: browser
         summary: 筹建学校 AI 社团的时候，发现大家连个集中看社团动态和学习资料的地方都没有。于是我花了一个月，从整理资料、设计界面到写代码部署，把这个官网搭了起来。
         facts:
           - { label: 结果, value: 累计访问 10k+ · 全校第一个社团官网 }
         links:
           - { label: 访问网站, href: "https://deeplearner.netlify.app/" }
         images:
-          - { src: /images/works/deeplearner-home.webp, alt: DeepLearner 人工智能学习社官网首页 }
+          - { src: /images/works/deeplearner-scroll.webp, alt: DeepLearner 人工智能学习社官网首页长图 }
 
   - id: tech
     nav: 技术

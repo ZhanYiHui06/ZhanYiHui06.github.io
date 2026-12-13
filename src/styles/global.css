@@ -798,6 +798,71 @@ a:focus-visible {
    edge of the tray, and the cards behind peek out above the front one.
    The screenshots carry their own rounded, transparent window corners, so the
    shadow is a drop-shadow that follows them rather than a square box-shadow. */
+/* a website shown in a browser window that runs off the bottom of the tray.
+   On hover the page scrolls itself from top to bottom, slowly enough to read,
+   and snaps back quickly when the pointer leaves. */
+.work-media.is-browser .browser {
+  position: absolute;
+  left: 9%;
+  width: 82%;
+  top: 11%;
+  bottom: -14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgba(26, 26, 26, 0.14), 0 2px 6px rgba(26, 26, 26, 0.06), 0 18px 40px -16px rgba(26, 26, 26, 0.3);
+  transition: translate var(--d-slow) var(--ease-apple);
+}
+.bw-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  background: #F6F4EF;
+  border-bottom: 0.5px solid rgba(26, 26, 26, 0.1);
+}
+.bw-bar i { width: 8px; height: 8px; border-radius: 50%; background: #FF5F57; }
+.bw-bar i:nth-child(2) { background: #FEBC2E; }
+.bw-bar i:nth-child(3) { background: #28C840; }
+.bw-url {
+  flex: 0 1 46%;
+  margin: 0 auto;
+  translate: -15px 0;
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: rgba(26, 26, 26, 0.05);
+  color: var(--muted, #8a8580);
+  font-size: var(--t-micro);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bw-view {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  container-type: size;
+  background: #000;
+}
+.bw-page {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: translate 0.9s var(--ease-apple);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work:hover .work-media.is-browser .browser { translate: 0 calc(-1 * var(--s-2)); }
+  .work:hover .bw-page {
+    translate: 0 calc(-100% + 100cqh);
+    transition: translate 10s cubic-bezier(0.45, 0, 0.55, 1) 0.2s;
+  }
+}
+
 .work-media.is-stack .work-shot {
   --shadow: drop-shadow(0 1px 1px rgba(26, 26, 26, 0.10)) drop-shadow(0 16px 28px rgba(26, 26, 26, 0.16));
   --blur: 0px;
