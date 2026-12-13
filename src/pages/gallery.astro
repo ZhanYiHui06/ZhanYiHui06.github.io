@@ -131,7 +131,7 @@ const words = (s: string) => s.split(/(\s+)/).filter(Boolean);
       <div class="g-info-inner">
         <button class="g-info-close" type="button" aria-label="关闭">关闭 <span aria-hidden="true">✕</span></button>
         <p class="g-info-title">{gallery.title}{gallery.en && <span lang="en"> · {gallery.en}</span>}</p>
-        {gallery.intro && <p class="g-info-lead">{gallery.intro}</p>}
+        {gallery.intro && <div class="g-info-lead">{gallery.intro.split(/\n+/).filter((l) => l.trim()).map((l) => <p>{l.trim()}</p>)}</div>}
         {gallery.draft && <p class="g-info-draft">这里暂时是示例照片，真实作品稍后替换。</p>}
         {credits.length > 0 && (
           <ol class="g-credits">
