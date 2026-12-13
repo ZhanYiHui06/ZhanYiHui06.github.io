@@ -27,6 +27,15 @@ intro: |
   按下快门的那一刻，就是我在回忆录上写下的一个顿点。
   希望你能喜欢我的照片。我们一起走得慢一些，保持对生活的好奇。
 
+# 首页「社团与活动」下面那条横滑预览用哪几张，写 file 名，按顺序显示。留空就不显示。
+featured:
+  - qd-01-marina.jpg
+  - sh-10-window.jpg
+  - film-02-blossom.jpg
+  - qd-02-watcher.jpg
+  - sh-09-map.jpg
+  - film-08-leaves.jpg
+
 photos:
   # file 必填；其余都可以省略
   #   place  地点        date  时间（随便写，如 2025 秋）

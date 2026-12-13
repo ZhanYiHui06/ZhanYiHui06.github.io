@@ -22,6 +22,8 @@ const schema = z.object({
   title: text,
   en: optionalText,
   intro: optionalText,
+  // file names of the few photos previewed on the homepage, in this order
+  featured: z.array(text).default([]),
   photos: z
     .array(
       z.object({
@@ -55,6 +57,7 @@ const WIDTHS = [480, 800, 1200, 1600, 2400];
 
 export interface Photo {
   index: number;
+  file: string;
   place: string;
   date: string;
   camera: string;

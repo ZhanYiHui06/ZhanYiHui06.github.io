@@ -6,6 +6,7 @@ import ImageStack from "../components/ImageStack.astro";
 import FreeTime from "../components/FreeTime.astro";
 import PdfIcon from "../components/PdfIcon.astro";
 import { loadSite } from "../lib/content.mjs";
+import { loadGallery } from "../lib/gallery";
 import { withBase, isExternal } from "../lib/url";
 
 const site = loadSite();
@@ -77,6 +78,12 @@ const countOf = (s: (typeof sections)[number]) =>
     : "photos" in s && Array.isArray(s.photos) && s.photos.length > 0
       ? s.photos.length
       : 0;
+
+// a light photo strip near the end of the page that leads into /gallery
+const gallery = await loadGallery();
+const teaser = gallery.draft
+  ? []
+  : gallery.featured.map((f) => gallery.photos.find((p) => p.file === f)).filter((p) => p !== undefined);
 ---
 <Base>
   <a class="skip-link" href="#main">跳到正文</a>
@@ -331,6 +338,28 @@ const countOf = (s: (typeof sections)[number]) =>
         )}
       </section>
     ))}
+
+    {teaser.length > 0 && (
+      <aside class="photo-teaser" aria-label="摄影">
+        <div class="pt-head">
+          <span class="pt-title">{gallery.title}<span class="mono"> · {gallery.photos.length} 张</span></span>
+          <a class="pt-more" href={withBase("/gallery")}>进入影集 <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="pt-row">
+          {teaser.map((p) => (
+            <li style={`--ar:${p.width / p.height}`}>
+              <a href={withBase(`/gallery/#p${p.index}`)} aria-label={`看第 ${p.index} 张：${p.place || p.alt}`}>
+                <picture>
+                  <source type="image/avif" srcset={p.avif} sizes="(max-width: 640px) 60vw, 360px" />
+                  <img src={p.fallback} srcset={p.webp} sizes="(max-width: 640px) 60vw, 360px" alt={p.alt || p.place} width={p.width} height={p.height} loading="lazy" decoding="async" style={`background:${p.color}`} />
+                </picture>
+                {p.place && <span class="pt-cap">{p.place}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    )}
 
     <section class="contact" id="contact">
       <div class="sec-meta">
