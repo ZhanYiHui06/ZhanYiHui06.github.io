@@ -1037,6 +1037,11 @@ a:focus-visible {
     opacity var(--d-slow) var(--ease-apple) var(--delay);
 }
 
+/* screenshots without their own window corners get rounded here; the
+   clip happens before the drop-shadow filter, so the shadow follows it */
+.work-media.is-rounded .work-shot { border-radius: 10px; }
+video.work-shot { display: block; aspect-ratio: 16 / 10; object-fit: cover; background: #050807; }
+
 /* at rest the cards behind are out of focus, the deeper one more so */
 .work-media.is-stack .work-shot[data-depth="1"] { --blur: 2px; translate: 0 -10%; scale: 0.92; opacity: 0.85; }
 .work-media.is-stack .work-shot[data-depth="2"] { --blur: 4px; translate: 0 -19%; scale: 0.84; opacity: 0.65; }

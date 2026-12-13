@@ -27,7 +27,7 @@ const optionalText = z.string().trim().optional().default("");
 const link = z.object({ label: text, href: optionalText });
 // Pictures stacked beside an item; only the first three show, the rest wait
 // behind the stack and come forward as the visitor clicks through.
-const images = z.array(z.object({ src: text, alt: optionalText })).default([]);
+const images = z.array(z.object({ src: text, alt: optionalText, video: optionalText })).default([]);
 
 // Each layout keeps the look of one block of the original page.
 const rowItem = z.object({
@@ -36,6 +36,7 @@ const rowItem = z.object({
   tagline: optionalText,
   // works layout: "panel" shows a single tall UI panel centred in the tray
   media: z.enum(["shot", "panel", "browser"]).default("shot"),
+  rounded: z.boolean().default(false),
   summary: optionalText,
   facts: z.array(z.object({ label: text, value: text })).default([]),
   links: z.array(link).default([]),

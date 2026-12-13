@@ -166,7 +166,7 @@ const teaser = gallery.draft
               return (
                 <article class="work">
                   <Media
-                    class:list={["work-media", { "is-stack": w.images.length > 1 && w.media === "shot", "is-panel": w.media === "panel", "is-browser": w.media === "browser" }]}
+                    class:list={["work-media", { "is-stack": w.images.length > 1 && w.media === "shot", "is-panel": w.media === "panel", "is-browser": w.media === "browser", "is-rounded": w.rounded }]}
                     {...(primary ? linkAttrs(primary.href) : {})}
                     aria-label={primary ? `${w.name}：${primary.label}` : undefined}
                   >
@@ -192,7 +192,22 @@ const teaser = gallery.draft
                     )}
                     {/* two or more pictures pile up like stacked notifications:
                         the first in front, the rest peeking out above it */}
-                    {w.media !== "browser" && w.images.slice(0, 3).map((img, k) => (
+                    {w.media !== "browser" && w.images.slice(0, 3).map((img, k) => img.video ? (
+                      <video
+                        class="work-shot"
+                        data-depth={k}
+                        data-autoplay
+                        src={withBase(img.video)}
+                        poster={withBase(img.src)}
+                        muted
+                        loop
+                        playsinline
+                        preload="none"
+                        width="1280"
+                        height="800"
+                        aria-label={img.alt || w.name}
+                      ></video>
+                    ) : (
                       <img
                         class="work-shot"
                         data-depth={k}
@@ -396,5 +411,6 @@ const teaser = gallery.draft
     import "../scripts/events.ts";
     import "../scripts/avatar.ts";
     import "../scripts/live.ts";
+    import "../scripts/videos.ts";
   </script>
 </Base>
