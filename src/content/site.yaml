@@ -204,14 +204,14 @@ sections:
         org: 字节跳动
         # logo 放进 public/images/logos/（横版字标，透明底），写 /images/logos/文件名；不写就显示首字母占位
         logo: /images/logos/trae.png
-        when: 2025.04 — 至今
+        when: 2026.04 — 至今
         summary: 我是南通大学唯一的 TRAE 校园大使。从向学校申请场地、组建技术社群到举办 Hackathon 都由我推进，这也是南通大学第一次举办互联网大厂的线下活动。
         points:
           - 落地 TRAE on Campus @南通大学 AI Coding Hackathon
       - name: Tabbit 校园大使
         org: 美团
         logo: /images/logos/tabbit.png
-        when: 2025.06 — 至今
+        when: 2026.06 — 至今
         summary: 和另一位校园大使一起，在校内发起了全国首场高校 Tabbit 妙招大赛，从策划到落地全程参与。现场收获了数十件参赛妙招，也让我近距离看到同学们每天都在用 AI 做什么。
         points:
           - 落地 Tabbit 妙招大赛 @南通大学
