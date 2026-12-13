@@ -192,8 +192,14 @@ const countOf = (s: (typeof sections)[number]) =>
           <div class="collab-grid">
             {s.items.map((c) => (
               <article class="collab">
+                <div class="collab-head">
+                  <span class:list={["collab-logo", { "is-empty": !c.logo }]} aria-hidden={c.logo ? undefined : "true"}>
+                    {c.logo ? <img src={withBase(c.logo)} alt={`${c.org || c.name} logo`} loading="lazy" decoding="async" /> : (`${c.org || ""} ${c.name}`.match(/[A-Za-z]+/)?.[0] || c.name).slice(0, 1)}
+                  </span>
+                  {c.when && <div class="when mono">{c.when}</div>}
+                </div>
+                {c.org && <div class="collab-org">{c.org}</div>}
                 <h3>{c.name}</h3>
-                {c.when && <div class="when mono">{c.when}</div>}
                 {c.summary && <p>{c.summary}</p>}
                 {c.points.length > 0 && <ul>{c.points.map((pt) => <li>{pt}</li>)}</ul>}
               </article>

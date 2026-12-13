@@ -44,6 +44,9 @@ const rowItem = z.object({
 
 const cardItem = z.object({
   name: text,
+  // small line above the name (company / club), and a logo image shown at the card's top-left
+  org: optionalText,
+  logo: optionalText,
   when: optionalText,
   summary: optionalText,
   points: z.array(text).default([]),
