@@ -101,9 +101,9 @@ sections:
         links:
           - { label: 论文, href: "https://doi.org/10.1109/JSTARS.2026.3716641" }
         images:
-          - { src: /images/papers/placeholder-title.svg, alt: 论文首页（占位） }
-          - { src: /images/papers/placeholder-figure.svg, alt: 论文主图页（占位） }
-          - { src: /images/papers/placeholder-table.svg, alt: 论文结果表页（占位） }
+          - { src: /images/papers/sar-title.webp, alt: 论文首页 }
+          - { src: /images/papers/sar-figure.webp, alt: 论文方法框架图 }
+          - { src: /images/papers/sar-table.webp, alt: 论文实验结果页 }
       - year: "2026"
         name: Two-Stage Cross-Domain Cervical Abnormality Screening with Cytopathological Image Synthesis and Knowledge Distillation
         venue: MICCAI 2026
@@ -112,6 +112,16 @@ sections:
         links:
           - { label: 项目主页, href: "https://zhanyihui06.github.io/Cross-Domain-Cell-Detection/" }
           - { label: arXiv, href: "https://arxiv.org/abs/2606.27678" }
+        images:
+          - { src: /images/papers/miccai-title.webp, alt: 论文首页 }
+          - { src: /images/papers/miccai-figure.webp, alt: 论文方法框架图 }
+          - { src: /images/papers/miccai-table.webp, alt: 论文实验结果页 }
+      - year: "2026"
+        name: "PathLoop: Self-Evolving Multi-Agent Reasoning for Evidence-Grounded Whole-Slide Image Analysis"
+        venue: arXiv
+        tier: 预印本
+        links:
+          - { label: arXiv, href: "https://arxiv.org/abs/2611.19527" }
         images:
           - { src: /images/papers/placeholder-title.svg, alt: 论文首页（占位） }
           - { src: /images/papers/placeholder-figure.svg, alt: 论文主图页（占位） }
@@ -123,9 +133,9 @@ sections:
         links:
           - { label: 论文, href: "https://doi.org/10.3390/s26134278" }
         images:
-          - { src: /images/papers/placeholder-title.svg, alt: 论文首页（占位） }
-          - { src: /images/papers/placeholder-figure.svg, alt: 论文主图页（占位） }
-          - { src: /images/papers/placeholder-table.svg, alt: 论文结果表页（占位） }
+          - { src: /images/papers/lane-title.webp, alt: 论文首页 }
+          - { src: /images/papers/lane-figure.webp, alt: 论文方法框架图 }
+          - { src: /images/papers/lane-table.webp, alt: 论文实验结果页 }
       - year: "2026"
         name: "DynMultiDep: A Dynamic Multimodal Fusion and Multi-Scale Time Series Modeling Approach for Depression Detection"
         venue: Journal of Imaging
@@ -133,9 +143,9 @@ sections:
         links:
           - { label: 论文, href: "https://doi.org/10.3390/jimaging12010029" }
         images:
-          - { src: /images/papers/placeholder-title.svg, alt: 论文首页（占位） }
-          - { src: /images/papers/placeholder-figure.svg, alt: 论文主图页（占位） }
-          - { src: /images/papers/placeholder-table.svg, alt: 论文结果表页（占位） }
+          - { src: /images/papers/depression-title.webp, alt: 论文首页 }
+          - { src: /images/papers/depression-figure.webp, alt: 论文方法框架图 }
+          - { src: /images/papers/depression-table.webp, alt: 论文实验结果页 }
       - year: "2025"
         name: Cross-Scale Hypergraph Neural Networks with Inter–Intra Constraints for Mitosis Detection
         venue: Sensors
@@ -143,9 +153,9 @@ sections:
         links:
           - { label: 论文, href: "https://doi.org/10.3390/s25144359" }
         images:
-          - { src: /images/papers/placeholder-title.svg, alt: 论文首页（占位） }
-          - { src: /images/papers/placeholder-figure.svg, alt: 论文主图页（占位） }
-          - { src: /images/papers/placeholder-table.svg, alt: 论文结果表页（占位） }
+          - { src: /images/papers/mitosis-title.webp, alt: 论文首页 }
+          - { src: /images/papers/mitosis-figure.webp, alt: 论文方法框架图 }
+          - { src: /images/papers/mitosis-table.webp, alt: 论文实验结果页 }
 
   - id: campus
     nav: 校园
