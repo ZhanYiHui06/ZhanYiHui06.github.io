@@ -96,7 +96,7 @@ const words = (s: string) => s.split(/(\s+)/).filter(Boolean);
       <p class="g-hero-zh">{gallery.title}</p>
     </div>
 
-    <p class="g-hint" aria-hidden="true"><span class="g-hint-drag">拖动 · 滚动</span>浏览，点开任意一张</p>
+    <p class="g-hint" aria-hidden="true"><span class="g-hint-drag">拖动 · 滚动</span><span class="g-hint-drag g-hint-touch">滑动</span>浏览，点开任意一张</p>
 
     <main class="g-main">
       <h1 class="g-sr">{gallery.title}{gallery.en && ` · ${gallery.en}`}</h1>

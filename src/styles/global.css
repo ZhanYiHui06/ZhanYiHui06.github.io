@@ -1425,7 +1425,63 @@ html[data-grid] .grid-overlay { display: block; }
 }
 
 @media (max-width: 640px) {
+  .paper-text { padding: var(--s-5) var(--s-5) 0; }
+  .paper h3 { font-size: 19px; }
+  .paper-pages { height: 236px; margin-top: var(--s-2); }
+  .paper-pages .paper-page { scale: calc(var(--s) * 0.66); }
+  .collab { padding: var(--s-5); }
   .events-wall { --cols: 4; gap: 6px; }
   .ev-cap { padding: 24px 10px 8px; }
   .ev-cap b { font-size: 13px; }
 }
+
+/* touch screens have no hover: scripts/live.ts marks a works card or paper card
+   .is-live while it is mostly on screen (or after a tap), and it plays the same
+   motion the mouse would trigger */
+@media (hover: none) {
+  .paper.is-live { background: #EDE9DF; }
+  /* on hover: the three key pages rise out of the pile, straighten, grow, and
+     line up on one baseline, centred, each overlapping the next (first on top) */
+  .paper.is-live .paper-page[data-p="0"],
+  .paper.is-live .paper-page[data-p="1"],
+  .paper.is-live .paper-page[data-p="2"] { --r: 0deg; --s: 1.22; --y: 0px;
+    box-shadow: 0 0 0 0.5px rgba(26, 26, 26, 0.14), 0 2px 4px rgba(26, 26, 26, 0.06), 0 22px 40px -16px rgba(26, 26, 26, 0.4); }
+  .paper.is-live .paper-page[data-p="0"] { --x: -118px; --z: 13; --delay: 0ms; }
+  .paper.is-live .paper-page[data-p="1"] { --x: 0px;    --z: 12; --delay: 45ms; }
+  .paper.is-live .paper-page[data-p="2"] { --x: 118px;  --z: 11; --delay: 90ms; }
+  .paper.is-live .paper-page:nth-child(n + 4) { filter: blur(1.5px) brightness(0.97); }
+  .work.is-live .work-media { background: #EDE9DF; }
+  .work.is-live .work-media:not(.is-stack) .work-shot { translate: 0 calc(-1 * var(--s-2)); }
+  .work.is-live .work-media.is-panel .work-shot[data-depth="1"] { translate: var(--s-2) calc(-1 * var(--s-1));
+    rotate: 4deg;
+    filter: blur(0) drop-shadow(0 1px 1px rgba(26, 26, 26, 0.08)) drop-shadow(0 10px 22px rgba(26, 26, 26, 0.12)); }
+  .work.is-live .work-media.is-stack .work-shot[data-depth="0"] { translate: 0 2%; }
+  .work.is-live .work-media.is-stack .work-shot[data-depth="1"] { --blur: 0px; --delay: 30ms; translate: 0 -16%; opacity: 1; }
+  .work.is-live .work-media.is-stack .work-shot[data-depth="2"] { --blur: 0px; --delay: 60ms; translate: 0 -31%; opacity: 1; }
+  .work.is-live h3 { translate: var(--s-1) 0; }
+}
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .work.is-live .pdf-ico { left: var(--x);
+    top: var(--y);
+    scale: var(--s, 1);
+    rotate: var(--r);
+    opacity: 1; }
+  .work.is-live .work-media.is-browser .browser { translate: 0 calc(-1 * var(--s-2)); }
+  .work.is-live .bw-page { translate: 0 calc(-100% + 100cqh);
+    transition: translate 10s cubic-bezier(0.45, 0, 0.55, 1) 0.2s; }
+}
+
+/* finger-sized hit areas for the small text links on touch screens */
+@media (pointer: coarse) {
+  .top-nav a, .item-links a, .contact-links a { position: relative; }
+  .top-nav a::after, .item-links a::after, .contact-links a::after {
+    content: "";
+    position: absolute;
+    inset: -10px -6px;
+  }
+}
+@media (hover: none) and (max-width: 640px) {
+  .paper.is-live .paper-page[data-p="0"] { --x: -94px; }
+  .paper.is-live .paper-page[data-p="2"] { --x: 94px; }
+}
+@media (max-width: 640px) { .collab-logo { height: 22px; } }

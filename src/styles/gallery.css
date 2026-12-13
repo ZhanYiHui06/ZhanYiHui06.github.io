@@ -497,3 +497,12 @@ em { font-style: normal; color: var(--ink); }
 
 /* without JS the wall, its title overlay and drag hint have nothing to do */
 .no-js .g-hero, .no-js .g-hint { display: none; }
+
+/* ——— touch: say "滑动", and give the bar's two links a finger-sized hit area ——— */
+.g-hint-touch { display: none; }
+@media (pointer: coarse) {
+  .g-hint-drag:not(.g-hint-touch) { display: none; }
+  .g-hint-touch { display: inline; }
+  .g-home, .g-info-btn { position: relative; }
+  .g-home::after, .g-info-btn::after { content: ""; position: absolute; inset: -16px -10px; }
+}
