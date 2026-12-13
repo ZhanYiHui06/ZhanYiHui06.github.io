@@ -187,8 +187,7 @@ a:focus-visible {
 .contact,
 .project,
 .research-item,
-.collab-grid,
-.note-strip {
+.collab-grid {
   display: grid;
   grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
   column-gap: var(--col-gap);
@@ -1250,31 +1249,6 @@ a:focus-visible {
   color: var(--muted);
 }
 
-/* ——— soft note strip ——— */
-.note-strip {
-  margin-top: var(--s-9);
-  padding: var(--s-6) 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  row-gap: var(--s-5);
-  align-items: start;
-}
-
-.note-strip > :first-child { grid-column: 1 / span 4; }
-.note-strip > :last-child { grid-column: 6 / -1; }
-
-.note-strip .title {
-  margin: 0;
-  font-size: var(--t-d3);
-}
-
-.note-strip p {
-  margin: 0;
-  color: var(--muted);
-}
-
-.note-strip p + p { margin-top: var(--s-3); }
-
 /* ——— contact ——— */
 .contact {
   margin-top: var(--sec);
@@ -1393,7 +1367,6 @@ html[data-grid] .grid-overlay { display: block; }
   .project > *,
   .research-item > *,
   .collab-grid > *,
-  .note-strip > *,
   .section > .section-intro,
   .contact > .contact-lead,
   .research-item.has-stack .research-body,
@@ -1406,7 +1379,6 @@ html[data-grid] .grid-overlay { display: block; }
   .paper-pages { height: 260px; margin-top: var(--s-4); }
   .paper-pages .paper-page { scale: calc(var(--s) * 0.72); }
   .works { row-gap: var(--s-7); }
-  .note-strip { row-gap: var(--s-5); }
   .research-item { row-gap: var(--s-2); }
 
   /* stacks drop below the text, left-aligned with it */

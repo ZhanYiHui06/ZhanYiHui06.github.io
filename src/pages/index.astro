@@ -9,7 +9,7 @@ import { loadSite } from "../lib/content.mjs";
 import { withBase, isExternal } from "../lib/url";
 
 const site = loadSite();
-const { hero, sections, note, contact } = site;
+const { hero, sections, contact } = site;
 
 // links with an empty href are hidden rather than rendered as dead "#" links
 // each paper's page pile gets its own scatter, seeded by the paper's position so
@@ -69,7 +69,7 @@ const burst = [
   { x: 73, y: 5, r: 22, s: 0.7, d: 860, shape: "doc", paper: "#fff", ink: "#E5484D", edge: "rgba(229,72,77,0.5)" },
 ];
 
-// section numbers run 01, 02, … through the sections, the note strip and contact
+// section numbers run 01, 02, … through the sections and contact
 const no = (i: number) => String(i + 1).padStart(2, "0");
 const countOf = (s: (typeof sections)[number]) =>
   "items" in s && Array.isArray(s.items) && s.items.length > 0
@@ -326,20 +326,9 @@ const countOf = (s: (typeof sections)[number]) =>
       </section>
     ))}
 
-    <section class="note-strip" aria-labelledby="note-title">
-      <div>
-        <div class="sec-meta">
-          <span class="sec-no">{no(sections.length)}</span>
-          {note.en && <span lang="en">{note.en}</span>}
-        </div>
-        <h2 class="title hand" id="note-title"><HandText text={note.title} /></h2>
-      </div>
-      <div>{note.paragraphs.map((t) => <p>{t}</p>)}</div>
-    </section>
-
     <section class="contact" id="contact">
       <div class="sec-meta">
-        <span class="sec-no">{no(sections.length + 1)}</span>
+        <span class="sec-no">{no(sections.length)}</span>
         <span lang="en">Contact</span>
       </div>
       <h2 class="hand"><SectionTitle title={contact.title} image={contact.titleImage} /></h2>

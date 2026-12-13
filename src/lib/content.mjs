@@ -133,11 +133,6 @@ const schema = z.object({
     meta: z.array(text).default([]),
   }),
   sections: z.array(section).min(1),
-  note: z.object({
-    title: text,
-    en: optionalText,
-    paragraphs: z.array(text).default([]),
-  }),
   contact: z.object({
     title: text,
     titleImage: z.string().optional(),
@@ -179,7 +174,6 @@ export function handTexts(site) {
     site.name,
     site.hero.greeting,
     site.hero.tagline,
-    site.note.title,
     site.contact.title,
     site.contact.freetime?.title || "",
     ...site.sections.map((s) => s.title),
