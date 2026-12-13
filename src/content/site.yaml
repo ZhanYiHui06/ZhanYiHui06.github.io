@@ -60,6 +60,7 @@ sections:
         media: panel # 第一张是插件面板（自带圆角和描边，只加投影），第二张是它后面的印刷页
         summary: 身边不少朋友用 Figma 做海报和画册，但 Figma 只能导出 RGB 的 PDF，送去印刷经常出现色差。社区里的 CMYK 插件我试了一圈，有的收费，有的又慢又不能调整页面顺序。于是我写了 Folio：拖拽排好页序，按 ICC 配置转成 CMYK，自动加出血和裁切标记，导出前再逐页检查分辨率和贴边问题。开源免费。
         links:
+          - { label: Figma 社区, href: "https://www.figma.com/community/plugin/1694012558884472724" }
           - { label: GitHub, href: "https://github.com/ZhanYiHui06/Folio" }
         images:
           - { src: /images/works/folio-panel-settings.webp, alt: Folio 插件面板：CMYK 色彩、FOGRA39 配置文件、纯黑文字转单 K、3mm 出血和裁切标记 }
@@ -73,16 +74,15 @@ sections:
         images:
           - { src: /images/works/deeplearner-scroll.webp, alt: DeepLearner 人工智能学习社官网首页长图 }
       - name: Hackathon Wall · 黑客松现场全流程平台
-        rounded: true
         tagline: 一场线下黑客松从签到、组队、抽题、提交作品到评委打分，全在一个网站里跑完，投影大屏实时同步。
         summary: 办线下黑客松时，签到靠表格、组队靠喊、作品靠群里发链接，评委打分最后还得手动汇总。我做了这个平台把整条流程串起来：选手扫码签到后，头像会实时出现在大屏的 3D 地球上；组队和抽题在网页里完成；提交的作品在大屏上轮播展示；评委在工作台里打分，后台直接出榜单。现场还接了实时同声传译字幕。
         links:
           - { label: 在线体验, href: "https://demowall.ruofu.site" }
           - { label: GitHub, href: "https://github.com/ZhanYiHui06/TRAE-Hackathon-Wall" }
         images:
-          - { src: /images/works/hackwall-live-poster.webp?v=2, video: /images/works/hackwall-live.mp4?v=2, alt: 投影大屏：闪电开发倒计时，签到选手的头像在 3D 地球上转动（演示版虚构数据） }
-          - { src: /images/works/hackwall-demo-coverflow.webp?v=2, alt: 投影大屏作品轮播：左边是作品封面，右边是抽到的主题和玩法 }
-          - { src: /images/works/hackwall-demo-showcase.webp?v=2, alt: 全场作品展廊 }
+          - { src: /images/works/hackwall-live-poster.webp?v=3, video: /images/works/hackwall-live.mp4?v=3, alt: 投影大屏：闪电开发倒计时，签到选手的头像在 3D 地球上转动（演示版虚构数据） }
+          - { src: /images/works/hackwall-demo-coverflow.webp?v=3, alt: 投影大屏作品轮播：左边是作品封面，右边是抽到的主题和玩法 }
+          - { src: /images/works/hackwall-demo-showcase.webp?v=3, alt: 全场作品展廊 }
 
   - id: tech
     nav: 研究

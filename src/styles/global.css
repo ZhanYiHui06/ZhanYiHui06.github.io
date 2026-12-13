@@ -1037,10 +1037,20 @@ a:focus-visible {
     opacity var(--d-slow) var(--ease-apple) var(--delay);
 }
 
-/* screenshots without their own window corners get rounded here; the
-   clip happens before the drop-shadow filter, so the shadow follows it */
-.work-media.is-rounded .work-shot { border-radius: 10px; }
-video.work-shot { display: block; aspect-ratio: 16 / 10; object-fit: cover; background: #050807; }
+/* a looping clip in the stack: the wrapper carries the shadow filter, the
+   video inside gets the same 60%-smoothed corners as the screenshots (a mask
+   on the wrapper itself would clip its own drop shadow) */
+.work-shot.is-video { display: block; height: auto; }
+.work-shot.is-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #050807;
+  -webkit-mask: url("/images/works/squircle-16x10.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("/images/works/squircle-16x10.svg") 0 0 / 100% 100% no-repeat;
+}
 
 /* at rest the cards behind are out of focus, the deeper one more so */
 .work-media.is-stack .work-shot[data-depth="1"] { --blur: 2px; translate: 0 -10%; scale: 0.92; opacity: 0.85; }
