@@ -646,30 +646,39 @@ a:focus-visible {
 
 .paper-pages { position: relative; min-height: 240px; }
 .paper-page {
+  --x: 0px; --y: 0px; --r: 0deg; --z: 1;
   position: absolute;
-  left: calc(50% - 90px);
-  top: 52px;
-  width: 180px;
+  left: calc(50% - 75px);
+  top: 34px;
+  width: 150px;
   height: auto;
-  border-radius: 4px;
-  box-shadow: 0 0 0 0.5px rgba(26, 26, 26, 0.14), 0 2px 6px rgba(26, 26, 26, 0.06), 0 16px 32px -14px rgba(26, 26, 26, 0.3);
-  transform-origin: 50% 110%;
+  z-index: var(--z);
+  border-radius: 3px;
+  box-shadow: 0 0 0 0.5px rgba(26, 26, 26, 0.14), 0 1px 3px rgba(26, 26, 26, 0.06), 0 12px 26px -12px rgba(26, 26, 26, 0.3);
+  translate: var(--x) var(--y);
+  rotate: var(--r);
   transition:
-    translate var(--d-morph) var(--ease-apple),
-    rotate var(--d-morph) var(--ease-apple),
-    scale var(--d-morph) var(--ease-apple),
-    z-index 0s linear calc(var(--d-morph) * 0.35);
+    translate var(--d-morph) var(--ease-apple) var(--delay, 0ms),
+    rotate var(--d-morph) var(--ease-apple) var(--delay, 0ms),
+    opacity var(--d-base) ease var(--delay, 0ms),
+    box-shadow var(--d-base) ease;
 }
-/* at rest: first page in front, the others tucked just behind it */
-.paper-page[data-p="0"] { z-index: 3; }
-.paper-page[data-p="1"] { z-index: 2; rotate: 4deg; translate: 10px 6px; }
-.paper-page[data-p="2"] { z-index: 1; rotate: -5deg; translate: -12px 10px; }
+/* at rest: tossed on the desk, overlapping at odd angles */
+.paper-page[data-p="0"] { --x: -62px; --y: 8px;  --r: -9deg;  --z: 5; }
+.paper-page[data-p="1"] { --x: 46px;  --y: -4px; --r: 12deg;  --z: 3; }
+.paper-page[data-p="2"] { --x: 4px;   --y: 30px; --r: 3deg;   --z: 4; }
+.paper-page[data-p="3"] { --x: -128px; --y: 42px; --r: -21deg; --z: 1; }
+.paper-page[data-p="4"] { --x: 112px; --y: 40px; --r: 24deg;  --z: 2; }
 
 @media (hover: hover) {
   .paper:hover { background: #EDE9DF; }
-  .paper:hover .paper-page[data-p="0"] { z-index: 2; rotate: -11deg; translate: -64% 4px; }
-  .paper:hover .paper-page[data-p="1"] { z-index: 3; rotate: 0deg; translate: 0 -14px; scale: 1.06; }
-  .paper:hover .paper-page[data-p="2"] { z-index: 1; rotate: 11deg; translate: 64% 4px; }
+  /* on hover: the three key pages straighten and line up, first page at the
+     left and each next one tucked a little lower behind it */
+  .paper:hover .paper-page[data-p="0"] { --x: -150px; --y: -8px; --r: 0deg; --delay: 0ms; }
+  .paper:hover .paper-page[data-p="1"] { --x: -8px;   --y: 4px;  --r: 0deg; --delay: 50ms; }
+  .paper:hover .paper-page[data-p="2"] { --x: 134px;  --y: 16px; --r: 0deg; --delay: 100ms; }
+  .paper:hover .paper-page[data-p="3"] { --x: -70px;  --y: 70px; --r: -4deg; opacity: 0; }
+  .paper:hover .paper-page[data-p="4"] { --x: 70px;   --y: 70px; --r: 4deg;  opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

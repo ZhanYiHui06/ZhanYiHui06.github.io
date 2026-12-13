@@ -90,8 +90,8 @@ sections:
     title: 实验室日常 # hand
     en: Research
     intro: 本科期间主要做计算机视觉，遥感和医学影像方向都有论文。从搭模型、调参到回复审稿意见都亲手做过，所以对算法能做到什么、在哪里容易出问题有比较实际的判断，和工程师讨论方案时能说到一起。
-    # 每篇一张卡：左边标题、期刊/会议、级别；右边三页论文截图（首页、主图页、结果表页），
-    # 悬停时像扑克牌一样展开。summary 暂不显示在卡片上，留作备注。
+    # 每篇一张卡：左边标题、期刊/会议、级别；右边最多五页论文截图，像随手摊在桌上。
+    # 前三张是重点页（首页、主图页、结果表页），悬停时排正并按顺序摆开；后两张是补充的大图/大表页。summary 暂不显示在卡片上，留作备注。
     items:
       - year: "2026"
         name: Spectral–Spatial Synergistic Learning and Context-Aware Edge Enhancement for Efficient Oriented Object Detection in SAR Images
@@ -104,6 +104,8 @@ sections:
           - { src: /images/papers/sar-title.webp, alt: 论文首页 }
           - { src: /images/papers/sar-figure.webp, alt: 论文方法框架图 }
           - { src: /images/papers/sar-table.webp, alt: 论文实验结果页 }
+          - { src: /images/papers/sar-extra1.webp, alt: "" }
+          - { src: /images/papers/sar-extra2.webp, alt: "" }
       - year: "2026"
         name: Two-Stage Cross-Domain Cervical Abnormality Screening with Cytopathological Image Synthesis and Knowledge Distillation
         venue: MICCAI 2026
@@ -116,6 +118,8 @@ sections:
           - { src: /images/papers/miccai-title.webp, alt: 论文首页 }
           - { src: /images/papers/miccai-figure.webp, alt: 论文方法框架图 }
           - { src: /images/papers/miccai-table.webp, alt: 论文实验结果页 }
+          - { src: /images/papers/miccai-extra1.webp, alt: "" }
+          - { src: /images/papers/miccai-extra2.webp, alt: "" }
       - year: "2026"
         name: "PathLoop: Self-Evolving Multi-Agent Reasoning for Evidence-Grounded Whole-Slide Image Analysis"
         venue: arXiv
@@ -126,6 +130,8 @@ sections:
           - { src: /images/papers/placeholder-title.svg, alt: 论文首页（占位） }
           - { src: /images/papers/placeholder-figure.svg, alt: 论文主图页（占位） }
           - { src: /images/papers/placeholder-table.svg, alt: 论文结果表页（占位） }
+          - { src: /images/papers/placeholder-figure.svg, alt: "" }
+          - { src: /images/papers/placeholder-table.svg, alt: "" }
       - year: "2026"
         name: Topology-Aware Lane Detection with Relational Reasoning and Consistency Constraints
         venue: Sensors
@@ -136,6 +142,8 @@ sections:
           - { src: /images/papers/lane-title.webp, alt: 论文首页 }
           - { src: /images/papers/lane-figure.webp, alt: 论文方法框架图 }
           - { src: /images/papers/lane-table.webp, alt: 论文实验结果页 }
+          - { src: /images/papers/lane-extra1.webp, alt: "" }
+          - { src: /images/papers/lane-extra2.webp, alt: "" }
       - year: "2026"
         name: "DynMultiDep: A Dynamic Multimodal Fusion and Multi-Scale Time Series Modeling Approach for Depression Detection"
         venue: Journal of Imaging
@@ -146,6 +154,8 @@ sections:
           - { src: /images/papers/depression-title.webp, alt: 论文首页 }
           - { src: /images/papers/depression-figure.webp, alt: 论文方法框架图 }
           - { src: /images/papers/depression-table.webp, alt: 论文实验结果页 }
+          - { src: /images/papers/depression-extra1.webp, alt: "" }
+          - { src: /images/papers/depression-extra2.webp, alt: "" }
       - year: "2025"
         name: Cross-Scale Hypergraph Neural Networks with Inter–Intra Constraints for Mitosis Detection
         venue: Sensors
@@ -156,6 +166,8 @@ sections:
           - { src: /images/papers/mitosis-title.webp, alt: 论文首页 }
           - { src: /images/papers/mitosis-figure.webp, alt: 论文方法框架图 }
           - { src: /images/papers/mitosis-table.webp, alt: 论文实验结果页 }
+          - { src: /images/papers/mitosis-extra1.webp, alt: "" }
+          - { src: /images/papers/mitosis-extra2.webp, alt: "" }
 
   - id: campus
     nav: 校园

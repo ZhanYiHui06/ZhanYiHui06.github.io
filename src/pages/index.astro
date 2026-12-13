@@ -218,9 +218,10 @@ const countOf = (s: (typeof sections)[number]) =>
                 </div>
                 {r.images.length > 0 && (
                   <div class="paper-pages">
-                    {/* page 0 (first page) rests in front; on hover the hand fans
-                        out and page 1 (the key figure) comes forward */}
-                    {r.images.slice(0, 3).map((img, k) => (
+                    {/* up to five pages lie scattered like papers on a desk; on hover
+                        the first three straighten into a row (first page at left)
+                        and the rest tuck away underneath */}
+                    {r.images.slice(0, 5).map((img, k) => (
                       <img class="paper-page" data-p={k} src={withBase(img.src)} alt={k === 0 ? img.alt || r.name : ""} aria-hidden={k > 0 ? "true" : undefined} loading="lazy" decoding="async" />
                     ))}
                   </div>
