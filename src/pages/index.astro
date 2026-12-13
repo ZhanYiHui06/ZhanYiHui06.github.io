@@ -201,6 +201,19 @@ const countOf = (s: (typeof sections)[number]) =>
           </div>
         )}
 
+        {s.layout === "cards" && s.events.length > 0 && (
+          <ul class="events-wall" data-events-wall>
+            {s.events.map((e) => (
+              <li class:list={["ev", e.span && `ev-${e.span}`]}>
+                <button class="ev-btn" type="button" aria-label={`${e.name}${e.date ? "，" + e.date : ""}`}>
+                  <img src={withBase(e.src)} alt={e.alt || e.name} loading="lazy" decoding="async" />
+                  <span class="ev-cap" aria-hidden="true"><b>{e.name}</b>{e.date && <span class="mono">{e.date}</span>}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
         {s.layout === "papers" && (
           <div class="papers">
             {s.items.map((r) => (
@@ -325,5 +338,6 @@ const countOf = (s: (typeof sections)[number]) =>
     import "../scripts/stack.ts";
     import "../scripts/freetime.ts";
     import "../scripts/grid.ts";
+    import "../scripts/events.ts";
   </script>
 </Base>
