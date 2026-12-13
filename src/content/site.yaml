@@ -83,6 +83,19 @@ sections:
           - { label: 访问网站, href: "https://deeplearner.netlify.app/" }
         images:
           - { src: /images/works/deeplearner-scroll.webp, alt: DeepLearner 人工智能学习社官网首页长图 }
+      - name: Hackathon Wall · 黑客松现场全流程平台
+        role: 独立开发者
+        tagline: 一场线下黑客松从签到、组队、抽题、提交作品到评委打分，全在一个网站里跑完，投影大屏实时同步。
+        summary: 办线下黑客松时，签到靠表格、组队靠喊、作品靠群里发链接，评委打分最后还得手动汇总。我做了这个平台把整条流程串起来：选手扫码签到后，头像会实时出现在大屏的 3D 地球上；组队和抽题在网页里完成；提交的作品在大屏上轮播展示；评委在工作台里打分，后台直接出榜单。现场还接了实时同声传译字幕。
+        facts:
+          - { label: 结果, value: 47 人签到 · 34 支队伍 · 32 件作品 · 384 条评分 }
+          - { label: 技术, value: React + Fastify + SQLite，SSE 实时推送 }
+        links:
+          - { label: GitHub, href: "https://github.com/ZhanYiHui06/TRAE-Hackathon-Wall" }
+        images:
+          - { src: /images/works/hackwall-1-screen.webp, alt: 投影大屏：倒计时和 3D 地球上实时出现的签到选手头像 }
+          - { src: /images/works/hackwall-2-coverflow.webp, alt: 投影大屏作品轮播：左边是作品演示，右边是抽到的主题和玩法 }
+          - { src: /images/works/hackwall-3-showcase.webp, alt: 全场作品展廊：32 个参赛作品卡片 }
 
   - id: tech
     nav: 研究
