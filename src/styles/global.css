@@ -341,10 +341,10 @@ a:focus-visible {
   bottom: 0;
   width: min(400px, 34vw);
   aspect-ratio: 1;
-  pointer-events: none;
-  /* the drawing is cut off at the chest: let it fade into the paper */
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
-  mask-image: linear-gradient(to bottom, #000 72%, transparent 98%);
+  /* the doodle stops at the chest: soften just the last few lines into the paper */
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 86%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 86%);
+  cursor: default;
 }
 .avatar-frame {
   position: absolute;
@@ -352,7 +352,7 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 90ms linear;
+  transition: none;
 }
 .avatar-frame.is-on { opacity: 1; }
 @media (min-width: 981px) {
@@ -361,7 +361,7 @@ a:focus-visible {
 }
 @media (max-width: 980px) {
   /* on narrow screens the drawing sits above the greeting, in the hero's top space */
-  .hero-avatar { position: relative; grid-row: 1; right: auto; width: 200px; margin: 0 0 var(--s-4) -10px; }
+  .hero-avatar { position: relative; grid-row: 1; right: auto; width: 180px; margin: calc(-1 * var(--s-5)) 0 -8px -24px; }
 }
 
 .hero-kicker {
