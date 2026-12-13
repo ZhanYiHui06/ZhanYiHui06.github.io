@@ -1,8 +1,7 @@
 // Event photo wall. Hover (after a short intent delay) or tap a thumbnail and it
-// grows from its corner to a --grow × --grow block; the other thumbnails reflow
-// around it. All movement is FLIP: measure, change the grid, measure again, then
-// animate each tile from where it was. Tiles are square and stay square, so the
-// scale never distorts a photo.
+// grows from its corner to a block of about --grow cells, shown at the photo's own
+// aspect ratio; the other thumbnails reflow around it. All movement is FLIP:
+// measure, change the grid, measure again, then animate from where things were.
 const EASE = "cubic-bezier(0.32, 0.72, 0, 1)";
 const DUR = 560;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -25,50 +24,92 @@ for (const wall of document.querySelectorAll<HTMLElement>("[data-events-wall]"))
   sizeCells();
   new ResizeObserver(sizeCells).observe(wall);
 
+  const btnOf = (t: HTMLElement) => t.querySelector<HTMLElement>(".ev-btn")!;
+  const ratio = (t: HTMLElement) => {
+    const img = t.querySelector("img");
+    return img && img.naturalWidth ? img.naturalWidth / img.naturalHeight : 4 / 3;
+  };
+  // the open photo keeps its own aspect ratio: fit it inside its grid block
+  const fit = (t: HTMLElement) => {
+    const W = t.clientWidth, H = t.clientHeight, ar = ratio(t);
+    const w = W / H > ar ? H * ar : W, h = w / ar;
+    Object.assign(btnOf(t).style, { left: `${(W - w) / 2}px`, top: `${(H - h) / 2}px`, width: `${w}px`, height: `${h}px` });
+  };
+  const unfit = (t: HTMLElement) => {
+    const st = btnOf(t).style;
+    st.left = st.top = st.width = st.height = "";
+  };
+
+  // FLIP: tiles that only move get a translate; the tile whose size changes
+  // animates its photo frame's box instead, so the photo never stretches
   const flip = (change: () => void) => {
-    const first = new Map(tiles.map((t) => [t, t.getBoundingClientRect()]));
-    for (const t of tiles) for (const a of t.getAnimations()) a.cancel();
+    const firstTile = new Map(tiles.map((t) => [t, t.getBoundingClientRect()]));
+    const firstBtn = new Map(tiles.map((t) => [t, btnOf(t).getBoundingClientRect()]));
+    for (const t of tiles) {
+      for (const a of t.getAnimations()) a.cancel();
+      for (const a of btnOf(t).getAnimations()) a.cancel();
+    }
     change();
     if (reduce.matches) return;
     for (const t of tiles) {
-      const f = first.get(t)!, l = t.getBoundingClientRect();
-      const dx = f.left - l.left, dy = f.top - l.top, s = f.width / l.width;
-      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5 && Math.abs(s - 1) < 0.01) continue;
-      t.animate(
-        [{ transformOrigin: "0 0", transform: `translate(${dx}px, ${dy}px) scale(${s})` }, { transformOrigin: "0 0", transform: "none" }],
-        { duration: DUR, easing: EASE },
-      );
+      const f = firstTile.get(t)!, l = t.getBoundingClientRect();
+      const resized = Math.abs(f.width - l.width) > 0.5 || Math.abs(f.height - l.height) > 0.5;
+      if (resized) {
+        const fb = firstBtn.get(t)!, btn = btnOf(t), cs = getComputedStyle(btn);
+        btn.animate(
+          [
+            { left: `${fb.left - l.left}px`, top: `${fb.top - l.top}px`, width: `${fb.width}px`, height: `${fb.height}px` },
+            { left: cs.left, top: cs.top, width: cs.width, height: cs.height },
+          ],
+          { duration: DUR, easing: EASE },
+        );
+        continue;
+      }
+      const dx = f.left - l.left, dy = f.top - l.top;
+      if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) continue;
+      t.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], { duration: DUR, easing: EASE });
     }
     settledAt = performance.now() + DUR;
     flipX = lastX; flipY = lastY;
+  };
+
+  const shut = (t: HTMLElement) => {
+    t.classList.remove("is-open");
+    t.style.gridColumn = t.style.gridRow = "";
+    unfit(t);
   };
 
   const collapse = () => {
     if (!open) return;
     const t = open;
     open = null;
-    flip(() => { t.classList.remove("is-open"); t.style.gridColumn = t.style.gridRow = ""; });
+    flip(() => shut(t));
   };
 
   const expand = (t: HTMLElement) => {
     if (open === t) return;
     flip(() => {
-      if (open) { open.classList.remove("is-open"); open.style.gridColumn = open.style.gridRow = ""; }
+      if (open) shut(open);
       // where the thumbnail sits right now (after undoing any previous expansion)
       const { cols, grow, gap } = vars();
       const W = wall.getBoundingClientRect(), r = t.getBoundingClientRect();
       const cell = (W.width - gap * (cols - 1)) / cols;
       const col = Math.round((r.left - W.left) / (cell + gap));
       const row = Math.round((r.top - W.top) / (cell + gap));
+      // landscape photos get a (grow+1) × grow block, portrait grow × (grow+1)
+      const land = ratio(t) >= 1;
+      const sc = Math.min(cols, land ? grow + 1 : grow), sr = land ? grow : grow + 1;
       // grow right/down from this cell; near the right edge grow left instead,
       // so the original cell (under the cursor) is always inside the block
-      const c = Math.max(0, Math.min(col, cols - grow));
-      t.style.gridColumn = `${c + 1} / span ${grow}`;
-      t.style.gridRow = `${row + 1} / span ${grow}`;
+      const c = Math.max(0, Math.min(col, cols - sc));
+      t.style.gridColumn = `${c + 1} / span ${sc}`;
+      t.style.gridRow = `${row + 1} / span ${sr}`;
       t.classList.add("is-open");
+      fit(t);
       open = t;
     });
   };
+  new ResizeObserver(() => open && fit(open)).observe(wall);
 
   const hover = matchMedia("(hover: hover) and (pointer: fine)");
   wall.addEventListener("pointermove", (e) => { lastX = e.clientX; lastY = e.clientY; });

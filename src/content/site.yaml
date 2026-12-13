@@ -215,17 +215,17 @@ sections:
     # 平时都是小方块，悬停（手机上点一下）时放大成 3×3，其余照片被挤开。date 不知道可以不写。
     events:
       - { src: /images/events/shine-1.webp, name: "闪光点背后的故事 · 第一期", date: "2025.09.14" }
-      - { src: /images/events/club-fair-2026.webp, name: "2026 百团大战招新", date: "2026" }
+      - { src: /images/events/club-fair-2026.webp, name: "2026 百团大战招新", date: "2026.10" }
       - { src: /images/events/trae-hackathon-2605.webp, name: "TRAE on Campus @南通大学 黑客松", date: "2026.05" }
       - { src: /images/events/tabbit-2606.webp, name: "美团 Tabbit 妙招大赛 @南通大学", date: "2026.06.14" }
       - { src: /images/events/trae-hackathon-2611.webp, name: "TRAE on Campus @南通大学 黑客松", date: "2026.11" }
-      - { src: /images/events/club-fair-2025.webp, name: "2025 百团大战招新", date: "2025" }
+      - { src: /images/events/club-fair-2025.webp, name: "2025 百团大战招新", date: "2025.10" }
       - { src: /images/events/sci-clubs.webp, name: "南通大学科技社团联合科普活动", date: "2025.11.02" }
       - { src: /images/events/ai-challenge.webp, name: "首届南通大学人工智能挑战赛", date: "2025.11.07" }
-      - { src: /images/events/3d-design-fest.webp, name: "全国三维数字化创新设计大赛暨科技文化节", date: "2026" }
+      - { src: /images/events/3d-design-fest.webp, name: "全国三维数字化创新设计大赛暨科技文化节", date: "2026.03" }
       - { src: /images/events/shine-3.webp, name: "闪光点背后的故事 · 第三期", date: "2025.11.12" }
-      - { src: /images/events/shine-4.webp, name: "闪光点背后的故事 · 第四期" }
-      - { src: /images/events/shine-2.webp, name: "闪光点背后的故事 · 第二期", date: "2025" }
+      - { src: /images/events/shine-4.webp, name: "闪光点背后的故事 · 第四期", date: "2025.12" }
+      - { src: /images/events/shine-2.webp, name: "闪光点背后的故事 · 第二期", date: "2025.10" }
       - { src: /images/events/night-class.webp, name: "南通大学夜间兴趣课堂" }
 
   - id: taste
