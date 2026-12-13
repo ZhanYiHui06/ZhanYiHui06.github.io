@@ -106,6 +106,12 @@ const countOf = (s: (typeof sections)[number]) =>
       </h1>
       {hero.lead && <p class="hero-lead">{hero.lead}</p>}
       {hero.meta.length > 0 && <ul class="hero-meta">{hero.meta.map((m) => <li>{m}</li>)}</ul>}
+      {/* hand-drawn avatar: six frames stacked, scripts/avatar.ts swaps which one is shown */}
+      <div class="hero-avatar" data-avatar>
+        {["base", "blink", "smile", "tilt", "wave", "cap"].map((f, i) => (
+          <img class:list={["avatar-frame", { "is-on": i === 0 }]} data-frame={f} src={withBase(`/images/avatar/${f}.webp`)} alt={i === 0 ? `${site.name}的手绘头像` : ""} aria-hidden={i === 0 ? undefined : "true"} width="800" height="800" decoding="async" fetchpriority={i === 0 ? "high" : "low"} />
+        ))}
+      </div>
     </section>
 
     {sections.map((s, i) => (
@@ -358,5 +364,6 @@ const countOf = (s: (typeof sections)[number]) =>
     import "../scripts/freetime.ts";
     import "../scripts/grid.ts";
     import "../scripts/events.ts";
+    import "../scripts/avatar.ts";
   </script>
 </Base>
