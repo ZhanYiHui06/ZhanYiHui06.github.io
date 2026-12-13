@@ -212,18 +212,18 @@ sections:
           - 促成社团与 6 家企业合作
           - 与观猹建立长期合作
     # 照片墙：每张一个活动。照片放进 public/images/events/，name 写活动名，date 写时间。
-    # span: wide（横跨两格）/ tall（竖跨两格）/ big（2×2），不写就是一格。下面都是占位，换成真实照片即可。
+    # 平时都是小方块，悬停（手机上点一下）时放大成 3×3，其余照片被挤开。下面都是占位，换成真实照片即可。
     events:
-      - { src: /images/events/placeholder-1.svg, name: "TRAE on Campus · AI Coding Hackathon", date: "2025.11", span: big }
+      - { src: /images/events/placeholder-1.svg, name: "TRAE on Campus · AI Coding Hackathon", date: "2025.11" }
       - { src: /images/events/placeholder-2.svg, name: "Tabbit 妙招大赛", date: "2025.10" }
-      - { src: /images/events/placeholder-3.svg, name: "校级人工智能挑战赛", date: "2025.12", span: wide }
+      - { src: /images/events/placeholder-3.svg, name: "校级人工智能挑战赛", date: "2025.12" }
       - { src: /images/events/placeholder-4.svg, name: "DeepLearner 招新宣讲", date: "2025.09" }
       - { src: /images/events/placeholder-5.svg, name: "观猹 × DeepLearner 分享会", date: "2025.11" }
-      - { src: /images/events/placeholder-6.svg, name: "TRAE 技术沙龙", date: "2025.06", span: tall }
+      - { src: /images/events/placeholder-6.svg, name: "TRAE 技术沙龙", date: "2025.06" }
       - { src: /images/events/placeholder-1.svg, name: "企业开放日", date: "2025.07" }
       - { src: /images/events/placeholder-2.svg, name: "AI 工具工作坊", date: "2025.10" }
       - { src: /images/events/placeholder-3.svg, name: "Hackathon 颁奖", date: "2025.11" }
-      - { src: /images/events/placeholder-4.svg, name: "社团年度分享会", date: "2025.12", span: wide }
+      - { src: /images/events/placeholder-4.svg, name: "社团年度分享会", date: "2025.12" }
       - { src: /images/events/placeholder-5.svg, name: "Prompt 工作坊", date: "2025.05" }
       - { src: /images/events/placeholder-6.svg, name: "AI 产品体验日", date: "2026.03" }
       - { src: /images/events/placeholder-1.svg, name: "学长学姐经验分享", date: "2026.04" }
