@@ -394,20 +394,13 @@ const teaser = gallery.draft
 
     <p class="foot">
       <span>最后更新 · {updated}</span>
-      <span class="grid-hint"><kbd>G</kbd>显示网格</span>
     </p>
   </main>
-
-  <div class="grid-overlay" aria-hidden="true">
-    <div class="grid-overlay-inner">{Array.from({ length: 12 }, () => <i />)}</div>
-    <span class="grid-tag" data-grid-tag>12 栏 · 栏距 24</span>
-  </div>
 
   <script>
     import "../scripts/nav.ts";
     import "../scripts/stack.ts";
     import "../scripts/freetime.ts";
-    import "../scripts/grid.ts";
     import "../scripts/events.ts";
     import "../scripts/avatar.ts";
     import "../scripts/live.ts";
